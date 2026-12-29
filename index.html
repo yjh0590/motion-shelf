@@ -10644,7 +10644,7 @@ $('#q').addEventListener('input', filter);
 // 오픈소스
 $('#ossList').innerHTML = OSS.map(([title, items]) =>
   `<div><h3>${title}</h3><ul>${items.map(([n, url, lic, note]) =>
-    `<li><a href="${url}" target="_blank" rel="noopener">${n} ↗</a><code>${lic}</code>${note}</li>`).join('')}</ul></div>`).join('');
+    `<li><a href="${url}" target="_blank" rel="noopener">${n}&nbsp;↗</a> <code>${lic}</code>${note}</li>`).join('')}</ul></div>`).join('');
 
 // 레퍼런스
 $('#refList').innerHTML = REFS.map(([title, items]) =>
