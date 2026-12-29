@@ -34,7 +34,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .meta h3{margin:0;font-size:16px}
 .ko{margin:-6px 0 0;color:var(--accent2);font-size:13px;font-weight:700}
 .ko:empty{display:none}
-.tabs small,.guide h2 small,.guide h3 small,#v-refs h2 small,.formula b small,.row-head h2 em{font:500 11px "JetBrains Mono",monospace;color:var(--muted);margin-left:4px;font-style:normal}
+.tabs small,.guide h2 small,.guide h3 small,#v-refs h2 small,#v-oss h2 small,.formula b small,.row-head h2 em{font:500 11px "JetBrains Mono",monospace;color:var(--muted);margin-left:4px;font-style:normal}
 .tag{font:500 11px "JetBrains Mono",monospace;color:var(--accent2);border:1px solid var(--line);padding:2px 8px;border-radius:6px;white-space:nowrap}
 .desc{margin:0;color:var(--muted);font-size:14px}
 .kw{display:flex;flex-wrap:wrap;gap:4px}
@@ -51,7 +51,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .tabs a{padding:10px clamp(8px,2.4vw,14px);color:var(--muted);font-weight:700;text-decoration:none;white-space:nowrap}
 .tabs a:hover{color:var(--text)}
 .tabs a[aria-current]{color:var(--text);box-shadow:inset 0 -2px var(--accent)}
-@media (max-width:600px){.tabs small{display:none}.tabs a{padding:10px 6px;font-size:15px}}
+@media (max-width:600px){.tabs small{display:none}.tabs a{padding:10px 6px;font-size:14px}.tabs span{display:none}}
 .guide h2{font-size:20px;margin:0;padding:16px 0}
 .guide > p{color:var(--muted);margin:0 0 16px;max-width:760px}
 .formula{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:f}
@@ -70,6 +70,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .terms dt small{font:500 11px "JetBrains Mono",monospace;color:var(--accent2);margin-left:6px}
 .terms dd{margin:0;color:var(--muted);font-size:14px}
 .terms dd a{white-space:nowrap;text-decoration:none;font-weight:700}
+#workList dd a{font-size:12px;font-weight:400;color:var(--muted)}
+#workList dd a:hover{color:var(--accent)}
 .build{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
 .build label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--c)}
 .build input{min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--line);border-top:3px solid var(--c);background:#171222;color:var(--text);font:inherit;font-weight:400}
@@ -101,6 +103,7 @@ section > p{color:var(--muted);margin:0 0 20px}
 .refs li{font-size:14px;color:var(--muted)}
 .refs li a{font-weight:700;color:var(--text);text-decoration:none;margin-right:6px}
 .refs li a:hover{color:var(--accent)}
+.refs code{font:500 11px "JetBrains Mono","Pretendard Variable",Pretendard,monospace;color:var(--accent2);margin-right:6px;white-space:nowrap}
 footer{padding:48px 0;color:var(--muted);font-size:14px;text-align:center}
 /* 움직임 줄이기: 기기 설정이 켜져 있으면 데모를 끝 상태로 멈추고, 안내의 버튼(html.motion-on)으로만 다시 켠다 */
 .rm{display:none;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 0;color:var(--muted);font-size:14px}
@@ -120,9 +123,10 @@ footer{padding:48px 0;color:var(--muted);font-size:14px;text-align:center}
 
   <nav class="tabs" aria-label="보기 전환">
     <a href="#shelf">갤러리 <small>Gallery</small></a>
-    <a href="#guide">프롬프트 가이드 <small>Prompt Guide</small></a>
+    <a href="#guide">프롬프트<span> 가이드</span> <small>Prompt Guide</small></a>
     <a href="#terms">용어집 <small>Glossary</small></a>
     <a href="#work">실무 용어 <small>Work Terms</small></a>
+    <a href="#oss">오픈소스 <small>Open Source</small></a>
     <a href="#refs">레퍼런스 <small>References</small></a>
   </nav>
 
@@ -178,6 +182,12 @@ footer{padding:48px 0;color:var(--muted);font-size:14px;text-align:center}
     <p>기획·디자인·개발이 같이 일할 때 오가는 말을 파트별로 모았어요. 같은 말도 회사마다 조금씩 다르게 쓰니, 새 팀에서는 뜻부터 맞춰 보세요. 움직임에 관한 말은 <a href="#terms">용어집</a>에 있어요.</p>
     <div id="workChips" role="group" aria-label="파트 선택" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px"></div>
     <div id="workList"></div>
+  </section>
+
+  <section class="view" id="v-oss" hidden>
+    <h2>영상·디자인 오픈소스 <small>Open Source</small></h2>
+    <p>무료로 쓸 수 있는 영상·디자인 도구예요. 이름 옆은 라이선스입니다. GPL 프로그램으로 만든 그림이나 영상에는 보통 GPL이 적용되지 않지만, 프로그램이나 코드를 고쳐서 배포할 때는 조건을 확인하세요.</p>
+    <div class="refs" id="ossList"></div>
   </section>
 
   <section class="view" id="v-refs" hidden>
@@ -10063,7 +10073,7 @@ const WORK = [
     ['랜딩 페이지', 'landing page', '광고나 검색을 누르고 처음 도착하는 페이지. 보통 행동 하나를 유도해요.'],
     ['온보딩', 'onboarding', '처음 온 사용자가 서비스에 익숙해지도록 이끄는 과정.'],
     ['코치 마크', 'coach mark', '첫 실행 때 화면 위에 겹쳐서 버튼 위치와 사용법을 짚어 주는 안내.'],
-    ['예외 케이스', 'edge case', '결과가 0개일 때, 네트워크가 끊겼을 때처럼 정상 흐름을 벗어난 상황. 빠뜨리면 개발 중에 질문이 돌아와요.'],
+    ['예외 케이스', 'edge case', '정상 흐름을 벗어난 상황. 결과가 0개이거나 글자 수가 최대인 극단적인 경우(edge case)와 네트워크가 끊기는 오류를 함께 챙겨요. 빠뜨리면 개발 중에 질문이 돌아와요.'],
   ]],
   ['기획 — 리서치·지표', '#ffd479', [
     ['페르소나', 'persona', '조사 결과로 만든 대표 사용자 한 사람. 누구를 위한 화면인지 팀이 같은 그림을 보게 해요.'],
@@ -10092,7 +10102,7 @@ const WORK = [
     ['KPI', 'key performance indicator', '잘되고 있는지 판단하려고 정해 둔 핵심 숫자.'],
     ['OKR', 'objectives and key results', '목표 하나에 측정할 수 있는 핵심 결과를 3~5개쯤 붙여 관리하는 방식.'],
     ['북극성 지표', 'north star metric', '제품이 주는 가치를 가장 잘 보여 주는 대표 숫자 하나. 팀 전체가 같이 봐요.'],
-    ['PMF', 'product-market fit', '시장이 정말 원하는 제품이 된 상태. 광고를 줄여도 사람들이 계속 쓰는지로 가늠해요.'],
+    ['PMF', 'product-market fit', '제품이 특정 시장의 요구를 제대로 채우는 상태. 사람들이 간절히 원하는 제품인지를 봐요.'],
     ['피벗', 'pivot', '지금 방향이 아니라고 보고 사업이나 제품의 방향을 크게 바꾸는 것.'],
     ['로드맵', 'roadmap', '앞으로 무엇을 어떤 순서로 만들지 큰 흐름으로 보여 주는 계획.'],
     ['TAM · SAM · SOM', 'market size', '전체 시장, 그중 우리 제품이 맞는 시장, 실제로 얻을 수 있는 시장. 사업 계획서에 자주 나와요.'],
@@ -10102,7 +10112,7 @@ const WORK = [
     ['DAU · MAU', 'daily · monthly active users', '하루, 한 달 동안 한 번이라도 쓴 사람 수. 같은 사람은 한 번만 세요.'],
     ['코호트', 'cohort', '같은 때 가입한 사람처럼 공통점으로 묶은 무리. 리텐션을 비교할 때 써요.'],
     ['CAC', 'customer acquisition cost', '고객 한 명을 데려오는 데 든 비용.'],
-    ['LTV', 'lifetime value', '고객 한 명이 떠날 때까지 가져다주는 가치. CAC보다 커야 사업이 돼요.'],
+    ['LTV', 'lifetime value', '고객 한 명이 떠날 때까지 가져다줄 것으로 예상하는 이익. CAC보다 커야 사업이 돼요.'],
     ['ARPU', 'average revenue per user', '사용자 한 명당 평균 매출. 돈을 낸 사람만 세면 ARPPU예요.'],
     ['ROAS', 'return on ad spend', '광고비 대비 매출. 100만 원을 써서 300만 원어치 팔았으면 300%예요.'],
     ['CPC · CPM · CPA', 'cost per click · mille · action', '클릭 한 번, 노출 천 번, 가입·구매 같은 행동 한 번에 드는 광고비.'],
@@ -10116,7 +10126,7 @@ const WORK = [
     ['데일리 스크럼', 'daily scrum · stand-up', '매일 15분 안에 진행 상황과 막힌 점을 나누는 회의.'],
     ['칸반', 'kanban', '할 일, 진행 중, 완료 칸에 카드를 옮기며 일의 흐름을 보는 방식.'],
     ['회고', 'retrospective', '한 주기를 마치고 잘된 점과 고칠 점을 돌아보는 자리.'],
-    ['스토리 포인트', 'story point', '작업 크기를 시간 대신 상대적인 숫자로 매긴 것.'],
+    ['스토리 포인트', 'story point', '작업의 양·복잡도·위험을 시간 대신 상대적인 숫자로 매긴 것.'],
     ['완료의 정의', 'definition of done · DoD', '모든 작업에 공통으로 적용하는 완료 기준. 인수 기준은 작업마다 따로 정해요.'],
     ['PM · PO', 'product manager · product owner', 'PM은 제품의 방향과 성과를, PO는 백로그와 우선순위를 책임져요. PM이 프로젝트 매니저를 뜻할 때도 있어요.'],
   ]],
@@ -10198,7 +10208,7 @@ const WORK = [
     ['키 비주얼', 'key visual · KV', '캠페인이나 행사를 대표하는 중심 이미지. 배너와 포스터가 여기서 갈라져 나와요.'],
     ['톤앤매너', 'tone and manner', '색·말투·분위기를 하나로 맞춘 전체적인 느낌.'],
     ['무드보드', 'mood board', '원하는 분위기의 이미지와 색을 모아 붙인 판. 방향을 맞출 때 써요.'],
-    ['시안', 'draft · concept', '고를 수 있게 보여 주는 디자인 안. "시안 세 개 주세요"처럼 말해요.'],
+    ['시안', 'draft · concept', '확정 전에 임시로 만들어 보여 주는 디자인 안. "시안 세 개 주세요"처럼 말해요.'],
     ['베리에이션', 'variation · adaptation', '정해진 디자인을 여러 크기나 매체에 맞게 변형하는 것. Figma의 배리언트와는 다른 말이에요.'],
   ]],
   ['디자인 — 글자·색', '#ff9ecd', [
@@ -10219,9 +10229,9 @@ const WORK = [
     ['RGB · CMYK', 'color mode', '화면은 빛의 세 가지 색 RGB, 인쇄는 잉크 네 가지 색 CMYK. 화면 색이 인쇄에서 탁해질 수 있어요.'],
     ['별색', 'spot color · Pantone', '네 가지 잉크를 섞지 않고 따로 만든 잉크로 찍는 색. 브랜드 색을 정확히 낼 때 써요.'],
     ['해상도', 'dpi · ppi', '1인치에 들어가는 점이나 픽셀 수. 인쇄용은 보통 300을 기준으로 잡아요.'],
-    ['도련', 'bleed', '잘릴 때 흰 테두리가 남지 않게 재단선 밖까지 배경을 늘려 둔 여분. 보통 3mm예요.'],
+    ['도련', 'bleed', '잘릴 때 흰 테두리가 남지 않게 재단선 밖까지 배경을 늘려 둔 여분. 보통 3mm예요. 사전에서는 종이 가장자리를 자르는 일을 뜻해요.'],
     ['아웃라인', 'create outlines', '글자를 도형으로 바꾸는 것. 인쇄소에 그 폰트가 없어도 그대로 나오지만 글자는 못 고쳐요.'],
-    ['감리', 'press check', '인쇄소에서 처음 찍힌 결과의 색과 상태를 직접 확인하는 것.'],
+    ['감리', 'press check', '인쇄기를 맞춘 뒤 본인쇄에 들어가기 전에, 인쇄소에서 색과 상태를 직접 확인하는 것.'],
   ]],
   ['개발 — 마크업·반응형', '#7cc4ff', [
     ['퍼블리싱', 'markup · HTML/CSS', '디자인을 HTML과 CSS로 옮기는 일. 퍼블리셔는 국내에서 주로 쓰는 직군 이름이에요.'],
@@ -10343,8 +10353,106 @@ const WORK = [
     ['블로커', 'blocker', '이게 풀리지 않으면 다음으로 못 가는 문제.'],
     ['이슈', 'issue', '해결하거나 논의할 일. 개발에서는 GitHub나 Jira에 등록한 작업·버그 한 건을 뜻해요.'],
     ['디벨롭', 'develop', '아이디어나 시안을 더 다듬고 발전시키는 것. 코드를 짜는 개발과는 다른 뜻으로 써요.'],
-    ['온콜', 'on-call', '장애가 나면 바로 대응할 수 있게 대기하는 당번.'],
+    ['온콜', 'on-call', '장애가 나면 바로 대응할 수 있게 근무 시간 밖에도 대기하는 당번.'],
     ['ASAP · EOD', 'as soon as possible · end of day', '가능한 한 빨리, 오늘 업무가 끝나기 전까지. 몇 시인지는 확인하는 게 안전해요.'],
+  ]],
+];
+
+// 실무 용어의 뜻을 확인한 출처: 용어 이름 → 주소. w:는 영어 위키백과, m:은 MDN 용어집. 뜻이 맞는지 확인한 것만 넣는다(없으면 출처 표시가 안 나온다).
+const SRC = {
+  '요구사항 정의서': 'w:Requirements_analysis', 'PRD': 'w:Product_requirements_document', '기능 명세서': 'https://yozm.wishket.com/magazine/detail/2169/', '와이어프레임': 'w:Website_wireframe', '화면설계서': 'https://yozm.wishket.com/magazine/detail/2169/', '목업': 'w:Mockup', '프로토타입': 'w:Software_prototyping',
+  '정보 구조': 'w:Information_architecture', '플로우차트': 'w:Flowchart', '랜딩 페이지': 'w:Landing_page', '온보딩': 'https://yozm.wishket.com/magazine/detail/623/', '코치 마크': 'https://yozm.wishket.com/magazine/detail/623/', '예외 케이스': 'w:Edge_case',
+  '페르소나': 'w:Persona_(user_experience)', '고객 여정 지도': 'w:User_journey', '벤치마킹': 'w:Benchmarking', '퍼널': 'w:Funnel_analysis', '전환율': 'w:Conversion_rate_optimization', '클릭률': 'w:Click-through_rate', '이탈률': 'https://support.google.com/analytics/answer/12195621?hl=ko', '리텐션': 'w:Customer_retention', 'A/B 테스트': 'https://www.optimizely.com/optimization-glossary/ab-testing/',
+  'MVP': 'w:Minimum_viable_product', '백로그': 'https://scrumguides.org/scrum-guide.html', '유저 스토리': 'w:User_story', '에픽': 'https://www.productboard.com/glossary/', '스프린트': 'https://scrumguides.org/scrum-guide.html', '공수': 'w:Man-hour',
+  '비즈니스 모델': 'w:Business_model', 'B2B · B2C': 'w:Business-to-business', 'KPI': 'w:Performance_indicator', 'OKR': 'https://www.whatmatters.com/faqs/okr-meaning-definition-example', '북극성 지표': 'https://amplitude.com/blog/product-north-star-metric', 'PMF': 'w:Product%E2%80%93market_fit', '로드맵': 'w:Technology_roadmap', 'TAM · SAM · SOM': 'w:Total_addressable_market',
+  'AARRR': 'https://amplitude.com/blog/pirate-metrics-framework', 'DAU · MAU': 'w:Active_users', '코호트': 'w:Cohort_analysis', 'CAC': 'w:Customer_acquisition_cost', 'LTV': 'w:Customer_lifetime_value', 'ARPU': 'w:Average_revenue_per_user', 'ROAS': 'https://support.google.com/google-ads/answer/6268637?hl=ko', 'CPC · CPM · CPA': 'https://support.google.com/google-ads/answer/116495?hl=ko', '오가닉': 'w:Organic_search_results', 'UTM': 'w:UTM_parameters',
+  '워터폴': 'w:Waterfall_model', '애자일': 'w:Agile_software_development', '스크럼': 'https://scrumguides.org/scrum-guide.html', '데일리 스크럼': 'https://scrumguides.org/scrum-guide.html', '칸반': 'w:Kanban_(development)', '회고': 'https://scrumguides.org/scrum-guide.html', '스토리 포인트': 'https://www.atlassian.com/agile/project-management/estimation', '완료의 정의': 'https://scrumguides.org/scrum-guide.html', 'PM · PO': 'w:Product_manager',
+  'RFP': 'w:Request_for_proposal', '견적': 'w:Request_for_quotation', 'SOW': 'https://www.sap.com/korea/resources/what-is-statement-of-work-sow', 'WBS': 'w:Work_breakdown_structure', '킥오프': 'w:Kickoff_meeting', '마일스톤': 'w:Milestone_(project_management)', '검수': 'w:Acceptance_testing', '하자보수': 'https://opendict.korean.go.kr/search/searchResult?query=하자%20보수', 'SI · SM': 'https://ko.wikipedia.org/wiki/시스템_통합', '스코프 크리프': 'w:Scope_creep',
+  'GNB': 'https://yozm.wishket.com/magazine/detail/1302/', 'LNB': 'https://yozm.wishket.com/magazine/detail/1302/', '브레드크럼': 'w:Breadcrumb_navigation', 'FAB': 'https://developer.android.com/develop/ui/compose/components/fab?hl=ko', '페이지네이션': 'w:Pagination', '무한 스크롤': 'w:Infinite_scrolling',
+  '모달·모달리스': 'w:Modal_window', '팝업': 'https://yozm.wishket.com/magazine/detail/623/', '알럿': 'https://yozm.wishket.com/magazine/detail/623/', '컨펌': 'https://yozm.wishket.com/magazine/detail/623/', '토스트와 스낵바': 'https://yozm.wishket.com/magazine/detail/1302/', '상태값': 'https://yozm.wishket.com/magazine/detail/1302/', '비활성': 'https://yozm.wishket.com/magazine/detail/1302/', '빈 화면': 'https://carbondesignsystem.com/patterns/empty-states-pattern/',
+  '디자인 시스템': 'w:Design_system', '스타일 가이드': 'w:Style_guide', '디자인 토큰': 'https://www.designtokens.org/tr/drafts/format/', '컴포넌트': 'https://help.figma.com/hc/en-us/articles/360038662654', '인스턴스': 'https://help.figma.com/hc/en-us/articles/360038662654', '배리언트': 'https://help.figma.com/hc/en-us/articles/360056440594', '오토 레이아웃': 'https://help.figma.com/hc/en-us/articles/360040451373', 'Hug · Fill · Fixed': 'https://help.figma.com/hc/en-us/articles/360040451373', '아토믹 디자인': 'https://atomicdesign.bradfrost.com/chapter-2/', '핸드오프': 'https://www.figma.com/ko-kr/dev-mode/',
+  '그리드': 'w:Grid_(graphic_design)', '패딩·마진·갭': 'https://help.figma.com/hc/en-us/articles/360040451373', '8pt 그리드': 'https://spec.fm/specifics/8-pt-grid', '시각적 위계': 'w:Visual_hierarchy', '여백': 'w:White_space_(visual_arts)', '행간·자간': 'w:Leading', '세이프 에어리어': 'https://developer.mozilla.org/en-US/docs/Web/CSS/env',
+  '사용성 테스트': 'https://www.nngroup.com/articles/usability-testing-101/', '휴리스틱 평가': 'https://www.nngroup.com/articles/ten-usability-heuristics/', '어포던스': 'w:Affordance', '멘탈 모델': 'w:Mental_model', '인지 부하': 'w:Cognitive_load', 'UX 라이팅': 'https://www.nngroup.com/articles/ux-writing-study-guide/', '다크 패턴': 'w:Dark_pattern', '명도 대비': 'https://www.w3.org/TR/WCAG22/', '터치 영역': 'https://www.w3.org/TR/WCAG22/',
+  'CI': 'w:Corporate_identity', '로고타입·심볼': 'https://brunch.co.kr/@g892026/129', '키 비주얼': 'w:Key_art', '무드보드': 'w:Mood_board', '시안': 'https://opendict.korean.go.kr/search/searchResult?query=시안',
+  '세리프·산세리프': 'w:Serif', '웨이트': 'https://developer.mozilla.org/en-US/docs/Web/CSS/font-weight', '커닝': 'https://www.adobe.com/creativecloud/design/discover/kerning.html', '트래킹': 'https://www.adobe.com/creativecloud/design/discover/kerning.html', '가변 폰트': 'w:Variable_font', '폰트 라이선스': 'https://noonnu.cc/', 'HEX': 'w:Web_colors', '색상·채도·명도': 'w:HSL_and_HSV',
+  '래스터': 'https://www.adobe.com/creativecloud/file-types/image/comparison/raster-vs-vector.html', '벡터': 'https://www.adobe.com/creativecloud/file-types/image/comparison/raster-vs-vector.html', '누끼': 'https://opendict.korean.go.kr/search/searchResult?query=누끼', 'RGB · CMYK': 'w:CMYK_color_model', '별색': 'https://helpx.adobe.com/kr/creative-cloud/apps/colors/spot-and-process-colors.html', '해상도': 'w:Dots_per_inch', '도련': 'https://docs.channel.io/coreverguide/ko/categories/%EC%9D%B8%EC%87%84-%EA%B0%80%EC%9D%B4%EB%93%9C-4f2aadba', '감리': 'https://des.wa.gov/services/print-mail/resource-center/how-perform-press-check',
+  '시맨틱 마크업': 'w:Semantic_HTML', 'DOM': 'w:Document_Object_Model', '뷰포트': 'm:Viewport', '적응형': 'w:Adaptive_web_design', 'z-index': 'm:Stacking_context',
+  'CSR': 'https://web.dev/articles/rendering-on-the-web', 'SSR': 'https://web.dev/articles/rendering-on-the-web', 'SSG': 'https://web.dev/articles/rendering-on-the-web', '하이드레이션': 'https://web.dev/articles/rendering-on-the-web', 'SPA': 'm:SPA',
+  'API': 'm:API', '유효성 검사': 'https://yozm.wishket.com/magazine/detail/1302/', '디바운스': 'm:Debounce', '스로틀': 'm:Throttle', '낙관적 업데이트': 'https://react.dev/reference/react/useOptimistic', '딥 링크': 'w:Deep_linking', '하드코딩': 'w:Hard_coding',
+  '코어 웹 바이탈': 'https://web.dev/articles/vitals', 'LCP': 'https://web.dev/articles/vitals', 'INP': 'https://web.dev/articles/vitals', 'CLS': 'https://web.dev/articles/vitals', '지연 로딩': 'm:Lazy_load', '캐시': 'w:Cache_(computing)', '크로스 브라우징': 'w:Cross-browser_compatibility', 'QA': 'w:Software_quality_assurance',
+  '프론트엔드·백엔드': 'w:Front_end_and_back_end', '개발·스테이징·운영': 'w:Deployment_environment', '배포': 'w:Software_deployment', '핫픽스': 'w:Hotfix', '롤백': 'w:Rollback_(data_management)', '피처 플래그': 'w:Feature_toggle', '스토리북': 'https://storybook.js.org',
+  '클라이언트·서버': 'w:Client%E2%80%93server_model', 'REST': 'm:REST', 'JSON': 'm:JSON', 'HTTP 상태 코드': 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status', 'CORS': 'm:CORS', '웹훅': 'w:Webhook', '멱등성': 'm:Idempotent', '배치': 'w:Batch_processing',
+  'DB': 'm:Database', '스키마': 'w:Database_schema', '쿼리': 'w:Query_language', 'CRUD': 'm:CRUD', '인덱스': 'w:Database_index', '트랜잭션': 'w:Database_transaction', '마이그레이션': 'w:Schema_migration', '소프트 삭제': 'https://learn.microsoft.com/en-us/ef/core/querying/filters',
+  '클라우드': 'w:Cloud_computing', '도메인·DNS': 'm:DNS', 'CDN': 'm:CDN', 'CI/CD': 'https://about.gitlab.com/topics/ci-cd/', '도커·컨테이너': 'https://docs.docker.com/get-started/docker-overview/', '로그': 'w:Logging_(computing)', '모니터링': 'w:System_monitor', '트래픽': 'w:Web_traffic', '스케일 업·아웃': 'https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition', '레이턴시': 'm:Latency',
+  '인증·인가': 'm:Authentication', '세션·쿠키': 'm:Cookie', '액세스 토큰': 'w:JSON_Web_Token', 'OAuth · SSO': 'w:OAuth', 'HTTPS': 'm:HTTPS', '해싱': 'https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html', 'XSS': 'm:Cross-site_scripting', 'CSRF': 'm:CSRF', '환경 변수': 'w:Environment_variable',
+  'Git · GitHub': 'w:Git', '브랜치': 'w:Branching_(version_control)', '커밋·푸시': 'w:Commit_(version_control)', '충돌': 'w:Merge_(version_control)', '코드 리뷰': 'w:Code_review', '리팩터링': 'w:Code_refactoring', '기술 부채': 'https://martinfowler.com/bliki/TechnicalDebt.html', '레거시': 'w:Legacy_system', '유의적 버전': 'https://semver.org/lang/ko/', '단위·E2E 테스트': 'w:System_testing', '라이브러리·프레임워크': 'w:Software_framework',
+  '얼라인': 'https://brunch.co.kr/@sjpark/90', '싱크': 'https://brunch.co.kr/@sjpark/90', 'R&amp;R': 'https://www.jobplanet.co.kr/contents/news-5187', 'DRI': 'https://handbook.gitlab.com/handbook/people-group/directly-responsible-individuals/', '어사인': 'https://en.wiktionary.org/wiki/assign', '팔로업': 'https://en.wiktionary.org/wiki/follow_up', '린하게': 'w:Lean_startup', '애드혹': 'https://en.wiktionary.org/wiki/ad_hoc', '블로커': 'https://en.wiktionary.org/wiki/blocker', '온콜': 'https://sre.google/sre-book/being-on-call/', 'ASAP · EOD': 'https://en.wiktionary.org/wiki/EOD',
+};
+
+// 영상·디자인 오픈소스: [이름, 주소, 라이선스, 설명]. 라이선스는 2026-12-29에 저장소의 LICENSE 파일이나 공식 사이트에서 확인했다.
+const OSS = [
+  ['디자인 · 드로잉', [
+    ['Penpot', 'https://penpot.app', 'MPL-2.0', '브라우저에서 쓰는 UI 디자인·프로토타입 도구. Figma 대안으로 많이 꼽힘'],
+    ['Inkscape', 'https://inkscape.org', 'GPL', 'SVG 기반 벡터 편집기. 로고·아이콘 작업용'],
+    ['GIMP', 'https://www.gimp.org', 'GPL-3.0', '사진 보정과 합성'],
+    ['Krita', 'https://krita.org', 'GPL-3.0', '디지털 페인팅과 일러스트'],
+    ['Graphite', 'https://graphite.art', 'Apache-2.0', '브라우저에서 쓰는 벡터 그래픽 편집기'],
+    ['Scribus', 'https://www.scribus.net', 'GPL-2.0+', '책자·포스터 등 인쇄물 편집'],
+    ['Excalidraw', 'https://excalidraw.com', 'MIT', '손그림 느낌의 화이트보드. 와이어프레임 스케치에 좋음'],
+    ['draw.io', 'https://www.drawio.com', 'Apache-2.0', '플로우차트·구조도 그리기'],
+  ]],
+  ['디자인 시스템 · 아이콘 · 폰트', [
+    ['Storybook', 'https://storybook.js.org', 'MIT', '컴포넌트를 상태별로 모아 보고 문서로 만드는 도구'],
+    ['Style Dictionary', 'https://styledictionary.com', 'Apache-2.0', '디자인 토큰을 웹·iOS·Android 코드로 변환'],
+    ['Radix Primitives', 'https://www.radix-ui.com/primitives', 'MIT', '스타일 없이 동작과 접근성만 갖춘 React 부품'],
+    ['Lucide', 'https://lucide.dev', 'ISC', '선이 고른 기본 아이콘 세트'],
+    ['Tabler Icons', 'https://tabler.io/icons', 'MIT', '종류가 많은 선 아이콘'],
+    ['Heroicons', 'https://heroicons.com', 'MIT', 'Tailwind CSS 팀이 만든 아이콘'],
+    ['Phosphor', 'https://phosphoricons.com', 'MIT', '굵기를 골라 쓰는 아이콘'],
+    ['Pretendard', 'https://github.com/orioncactus/pretendard', 'OFL', '이 사이트에도 쓴 한글 글꼴. 글꼴만 따로 파는 것 말고는 상업적 사용 가능'],
+    ['Noto CJK', 'https://github.com/notofonts/noto-cjk', 'OFL', '한·중·일 글자를 두루 갖춘 글꼴'],
+    ['Google Fonts', 'https://fonts.google.com', '글꼴마다 다름', '웹에서 바로 불러 쓰는 글꼴 모음. 쓰기 전에 글꼴별 라이선스 확인'],
+  ]],
+  ['이미지 처리', [
+    ['SVGO', 'https://svgo.dev', 'MIT', 'SVG 파일 용량 줄이기'],
+    ['Squoosh', 'https://squoosh.app', 'Apache-2.0', '브라우저에서 이미지 압축·변환'],
+    ['Upscayl', 'https://upscayl.org', 'AGPL-3.0', 'AI로 저해상도 이미지 키우기'],
+    ['rembg', 'https://github.com/danielgatis/rembg', 'MIT', '명령어로 배경 제거(누끼). AI 모델의 라이선스는 따로 확인'],
+  ]],
+  ['영상 편집 · 녹화', [
+    ['Kdenlive', 'https://kdenlive.org', 'GPL-3.0', '여러 트랙을 다루는 본격 편집기'],
+    ['Shotcut', 'https://www.shotcut.org', 'GPL-3.0', 'Windows·Mac·Linux용 편집기. 다양한 형식 지원'],
+    ['OpenShot', 'https://www.openshot.org', 'GPL-3.0', '간단한 컷 편집용'],
+    ['OpenCut', 'https://opencut.app', 'MIT', '웹에서 쓰는 편집기. 새 버전으로 다시 만드는 중이고 지금은 이전 버전이 열림'],
+    ['LosslessCut', 'https://losslesscut.app', 'GPL-2.0', '다시 인코딩하지 않고 빠르게 자르고 붙이기'],
+    ['OBS Studio', 'https://obsproject.com', 'GPL-2.0', '화면 녹화와 라이브 방송'],
+    ['Blender', 'https://www.blender.org', 'GPL', '3D 모델링·애니메이션·렌더링. 영상 편집 기능도 있음'],
+    ['Natron', 'https://natrongithub.github.io', 'GPL-2.0', '노드를 이어 붙이는 영상 합성'],
+  ]],
+  ['모션 · 코드로 만드는 영상', [
+    ['HyperFrames', 'https://hyperframes.studio', 'Apache-2.0', 'HTML·CSS·JS로 짠 애니메이션을 MP4로 출력. AI 코딩 도구와 함께 쓰기 좋음'],
+    ['Motion Canvas', 'https://motion-canvas.io', 'MIT', 'TypeScript로 설명 영상을 만들고 음성에 맞추는 편집기'],
+    ['Revideo', 'https://midrender.com/revideo', 'MIT', 'TypeScript로 장면을 적어 영상 파일로 렌더링'],
+    ['Manim', 'https://www.manim.community', 'MIT', 'Python으로 만드는 수학·개념 설명 애니메이션'],
+    ['Synfig', 'https://www.synfig.org', 'GPL-3.0', '벡터 기반 2D 애니메이션'],
+    ['OpenToonz', 'https://opentoonz.github.io', 'BSD-3-Clause', '셀 방식 2D 애니메이션 제작'],
+  ]],
+  ['변환 · 자막 · 소리', [
+    ['FFmpeg', 'https://ffmpeg.org', 'LGPL-2.1+', '영상·소리 변환의 기본 도구. 일부 기능을 켜면 GPL 적용'],
+    ['HandBrake', 'https://handbrake.fr', 'GPL-2.0', '버튼으로 하는 영상 압축·형식 변환'],
+    ['auto-editor', 'https://auto-editor.com', 'Unlicense', '소리를 분석해 조용한 구간을 자동으로 잘라 냄'],
+    ['Whisper', 'https://github.com/openai/whisper', 'MIT', '음성을 글로 바꾸는 AI. 자막 초안용'],
+    ['Subtitle Edit', 'https://www.nikse.dk/subtitleedit', 'MIT', '자막 싱크 맞추기와 형식 변환'],
+    ['Audacity', 'https://www.audacityteam.org', 'GPL-3.0', '녹음과 소리 편집'],
+  ]],
+  ['웹에서 영상 재생', [
+    ['Video.js', 'https://videojs.org', 'Apache-2.0', '플러그인이 많은 웹 플레이어'],
+    ['Plyr', 'https://plyr.io', 'MIT', '가볍고 꾸미기 쉬운 웹 플레이어'],
+    ['hls.js', 'https://github.com/video-dev/hls.js', 'Apache-2.0', '스트리밍 형식(HLS)을 브라우저에서 재생'],
+  ]],
+  ['코드는 공개, 조건부 무료 (오픈소스 아님)', [
+    ['Remotion', 'https://www.remotion.dev', '자체 라이선스', 'React로 영상 만들기. 개인·비영리·직원 3명 이하 회사는 무료, 그보다 큰 회사는 유료'],
+    ['tldraw', 'https://tldraw.dev', '자체 라이선스', '화이트보드를 앱에 넣는 SDK. 쓰기 전에 조건 확인'],
   ]],
 ];
 
@@ -10361,9 +10469,10 @@ $('#termList').innerHTML = TERMS.map(([title, c, items]) =>
     const q = [ko, ...en.split(' · ')].map(x => x.toLowerCase()).filter(whole).sort((a, b) => hits(a) - hits(b))[0];
     return `<div><dt>${ko}<small>${en}</small></dt><dd>${d}${q ? ` <a href="#shelf" data-q="${q}">데모 ${hits(q)}개 →</a>` : ''}</dd></div>`;
   }).join('')}</dl>`).join('');
+const srcUrl = u => u.replace(/^w:/, 'https://en.wikipedia.org/wiki/').replace(/^m:/, 'https://developer.mozilla.org/en-US/docs/Glossary/');
 $('#workList').innerHTML = WORK.map(([title, c, items]) =>
   `<div data-part="${title.split(' — ')[0]}"><h3 style="--c:${c}">${title}</h3><dl class="terms">${items.map(([ko, en, d]) =>
-    `<div><dt>${ko}<small>${en}</small></dt><dd>${d}</dd></div>`).join('')}</dl></div>`).join('');
+    `<div><dt>${ko}<small>${en}</small></dt><dd>${d}${SRC[ko] ? ` <a href="${srcUrl(SRC[ko])}" target="_blank" rel="noopener" aria-label="${ko} 출처">출처 ↗</a>` : ''}</dd></div>`).join('')}</dl></div>`).join('');
 // 한꺼번에 보면 길어서 파트 하나씩 보여 준다.
 const pickPart = p => {
   document.querySelectorAll('#workChips .chip').forEach(b => b.setAttribute('aria-pressed', b.textContent === p));
@@ -10531,6 +10640,11 @@ cats.forEach(c => {
 });
 filter();
 $('#q').addEventListener('input', filter);
+
+// 오픈소스
+$('#ossList').innerHTML = OSS.map(([title, items]) =>
+  `<div><h3>${title}</h3><ul>${items.map(([n, url, lic, note]) =>
+    `<li><a href="${url}" target="_blank" rel="noopener">${n} ↗</a><code>${lic}</code>${note}</li>`).join('')}</ul></div>`).join('');
 
 // 레퍼런스
 $('#refList').innerHTML = REFS.map(([title, items]) =>
