@@ -179,7 +179,7 @@ footer{padding:48px 0;color:var(--muted);font-size:14px;text-align:center}
 
   <section class="view guide" id="v-work" hidden>
     <h2>실무 용어 <small>Work Terms</small></h2>
-    <p>기획·디자인·개발이 같이 일할 때 오가는 말을 파트별로 모았어요. 같은 말도 회사마다 조금씩 다르게 쓰니, 새 팀에서는 뜻부터 맞춰 보세요. 움직임에 관한 말은 <a href="#terms">용어집</a>에 있어요.</p>
+    <p>기획·디자인·개발이 같이 일할 때 오가는 말을 파트별로 모았어요. 클로드로 블렌더를 다루는 영상에 나오는 3D 용어도 있어요. 같은 말도 회사마다 조금씩 다르게 쓰니, 새 팀에서는 뜻부터 맞춰 보세요. 움직임에 관한 말은 <a href="#terms">용어집</a>에 있어요.</p>
     <div id="workChips" role="group" aria-label="파트 선택" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px"></div>
     <div id="workList"></div>
   </section>
@@ -10145,7 +10145,7 @@ const WORK = [
   ['디자인 — 내비게이션·화면 구성', '#ff9ecd', [
     ['GNB', 'global navigation bar', '모든 페이지 맨 위에 똑같이 나오는 주 메뉴. 국내 실무 표현이고 영어권에서는 보통 primary navigation이라고 해요.'],
     ['LNB', 'local navigation bar', '지금 있는 메뉴 안의 하위 메뉴. GNB 아래로 펼쳐지는 것도, 왼쪽에 세로로 놓이는 것도 이렇게 불러요.'],
-    ['SNB', 'side navigation bar', '화면 옆에 붙는 메뉴. 팀에 따라 LNB와 섞어 써요.'],
+    ['SNB', 'side navigation bar', '화면 옆에 붙는 메뉴. sub navigation으로 풀기도 하고, 팀에 따라 LNB와 섞어 써요.'],
     ['FNB', 'footer navigation bar', '맨 아래의 회사 정보·약관 링크 영역. 그냥 푸터라고도 해요.'],
     ['브레드크럼', 'breadcrumb', '홈 › 상의 › 셔츠처럼 지금 페이지가 구조상 어디인지 보여 주는 경로.'],
     ['탭 바', 'tab bar · bottom navigation', '앱 화면 맨 아래에 고정된 주 메뉴. 한 화면 안에서 내용을 바꾸는 탭과는 달라요.'],
@@ -10356,9 +10356,83 @@ const WORK = [
     ['온콜', 'on-call', '장애가 나면 바로 대응할 수 있게 근무 시간 밖에도 대기하는 당번.'],
     ['ASAP · EOD', 'as soon as possible · end of day', '가능한 한 빨리, 오늘 업무가 끝나기 전까지. 몇 시인지는 확인하는 게 안전해요.'],
   ]],
+  ['클로드+블렌더 — 연결·작업 순서', '#8fe3d0', [
+    ['MCP', 'model context protocol', 'AI가 다른 프로그램을 직접 다룰 수 있게 잇는 공개 규격. 클로드가 블렌더를 조작하는 통로예요.'],
+    ['블렌더 커넥터', 'Blender connector', '블렌더 개발진이 만든 공식 연결 기능. 클로드 앱의 커넥터 목록에서 연결하고, 블렌더에도 애드온을 설치해요.'],
+    ['MCP for Blender', 'blender-mcp', '공식판과 별개로 커뮤니티가 만든 연결 도구. 무료 3D 소스를 찾아 오거나 AI로 모델을 만드는 기능까지 있어요.'],
+    ['블렌더 파이썬', 'bpy · Python API', '블렌더를 코드로 조작하는 방법. 클로드는 마우스 대신 이 코드를 써서 실행해요. 그대로 실행되니 작업 파일을 먼저 저장해 두세요.'],
+    ['스킬', 'agent skill · SKILL.md', '작업 방법과 예시를 담아 클로드에게 주는 설명서 묶음. "블렌더 스킬"은 장면 만드는 요령을 모아 둔 거예요.'],
+    ['레퍼런스 스틸', 'reference still', '만들기 전에 정하는 기준 그림 한 장. 구도·색·글자 위치를 여기서 먼저 맞춰요.'],
+    ['샷 브리프', 'shot brief', '한 장면의 길이, 움직임, 조명, 화면에 들어갈 글자를 적은 짧은 계획서.'],
+    ['테스트 프레임', 'test frame', '전체를 렌더링하기 전에 한 장만 최종 화질로 뽑아 확인하는 것.'],
+    ['비교하며 고치기', 'render · compare · fix', '렌더링한 화면을 기준 사진과 비교해 고치는 일을 반복시키는 방법. "예쁘게"보다 비교할 기준을 주는 게 잘 통해요.'],
+  ]],
+  ['클로드+블렌더 — 영상에 나오는 기법', '#8fe3d0', [
+    ['리빙 엑스레이', 'living x-ray', '겉은 비치고 속의 장기나 부품이 보이는 채로 움직이는 장면. 상어 몸속 영상이 이런 예예요.'],
+    ['분해도', 'exploded view', '제품의 부품을 공중에 벌려 놓아 구조를 보여 주는 것. 흩어졌다 합쳐지는 움직임으로 많이 써요.'],
+    ['단면 보기', 'cutaway', '겉의 일부를 잘라 내 안쪽을 보여 주는 것.'],
+    ['돌하우스 뷰', 'dollhouse view', '지붕을 걷어 내고 위에서 집 안 전체를 내려다보는 장면. 집을 소개하는 영상에 써요.'],
+    ['콜아웃', 'callout', '가는 선으로 부위를 가리키며 이름을 붙이는 표시.'],
+    ['2.5D', '2.5D', '납작한 2D 캐릭터를 3D 공간에 세워 깊이감을 주는 방식.'],
+    ['프리비즈', 'previs · previsualization', '본 제작 전에 간단한 3D로 구도와 카메라를 미리 잡는 것.'],
+    ['블렌더 + AI 영상', 'camera reference', '블렌더로 카메라 움직임만 잡고, 최종 화면은 영상 생성 AI가 만드는 방식. 실사 같은 영상은 이쪽일 때가 많아요.'],
+    ['3D 모델 생성', 'image-to-3D · text-to-3D', '사진이나 글로 AI가 3D 모델을 만들어 주는 것. 클로드가 직접 빚기 어려운 동물·사람에 써요.'],
+    ['가우시안 스플래팅', 'Gaussian splatting', '사진 여러 장으로 만든 수많은 흐릿한 점으로 실제 공간을 3D로 보여 주는 기술.'],
+    ['공간 재현', 'scene reconstruction', '폰으로 찍은 방 영상을 보고 클로드가 같은 방을 블렌더에 다시 짓는 작업.'],
+  ]],
+  ['클로드+블렌더 — 모델', '#8fe3d0', [
+    ['메시', 'mesh', '점·선·면으로 이루어진 3D 물체의 뼈대.'],
+    ['버텍스·에지·페이스', 'vertex · edge · face', '메시를 이루는 점, 선, 면.'],
+    ['프리미티브', 'primitive', '큐브·구·원기둥 같은 기본 도형. 여기서 시작해 모양을 만들어요.'],
+    ['블록아웃', 'blockout · graybox', '단순한 덩어리로 크기와 배치만 먼저 잡는 초벌 작업.'],
+    ['로우폴리', 'low poly', '면 수가 적은 모델. 가벼워서 웹과 게임에 좋고, 각진 스타일 자체를 뜻하기도 해요.'],
+    ['토폴로지', 'topology', '점·선·면이 짜인 모양. 엉성하면 움직일 때 표면이 찌그러져요.'],
+    ['베벨', 'bevel', '모서리를 살짝 깎는 것. 빛이 모서리에 맺혀 진짜 물건처럼 보여요.'],
+    ['모디파이어', 'modifier', '원본은 그대로 두고 모양에 효과를 덧씌우는 기능. 언제든 끄거나 바꿀 수 있어요.'],
+    ['지오메트리 노드', 'geometry nodes', '규칙을 노드로 이어 모양을 자동으로 만드는 기능. 물체 수백 개를 규칙대로 배치할 때 써요.'],
+  ]],
+  ['클로드+블렌더 — 재질·조명', '#8fe3d0', [
+    ['PBR 재질', 'physically based rendering', '실제 빛의 원리를 흉내 낸 재질. 금속·유리·플라스틱이 그럴듯하게 보여요.'],
+    ['러프니스', 'roughness', '표면이 얼마나 거친지. 낮으면 거울처럼 반사하고 높으면 무광이 돼요.'],
+    ['UV 맵', 'UV map', '3D 표면과 2D 그림을 이어 주는 전개도. 라벨이나 무늬를 입힐 때 필요해요.'],
+    ['노멀 맵', 'normal map', '면을 늘리지 않고 울퉁불퉁해 보이게 속이는 그림.'],
+    ['HDRI', 'high dynamic range image', '주변을 통째로 찍은 밝기 정보가 많은 사진. 한 장으로 자연스러운 조명과 반사를 만들어요.'],
+    ['3점 조명', 'three-point lighting', '주광(key), 보조광(fill), 뒤에서 윤곽을 살리는 역광(rim)을 쓰는 기본 조명.'],
+    ['볼류메트릭 라이트', 'volumetric light · god rays', '안개나 먼지 사이로 빛줄기가 보이는 효과.'],
+  ]],
+  ['클로드+블렌더 — 카메라·렌더링', '#8fe3d0', [
+    ['렌더링 (3D)', 'render', '3D 장면을 계산해 이미지로 뽑는 것. 웹의 렌더링과는 다른 말이에요.'],
+    ['Cycles', 'path tracing', '빛의 경로를 계산하는 블렌더의 사실적인 렌더러. 품질이 좋은 대신 느려요.'],
+    ['EEVEE', 'real-time renderer', '블렌더의 빠른 실시간 렌더러. 미리보기와 스타일 있는 영상에 좋아요.'],
+    ['샘플·디노이즈', 'samples · denoise', '샘플은 빛을 계산하는 횟수, 디노이즈는 남은 노이즈를 지우는 처리. 샘플을 줄이고 디노이즈를 쓰면 빨라져요.'],
+    ['초점 거리', 'focal length', '24mm는 넓게, 85mm는 좁고 크게 보여요. 클로드에게는 "영화처럼"보다 숫자로 말하는 게 정확해요.'],
+    ['피사계 심도', 'depth of field · DoF', '초점이 맞아 보이는 거리의 범위. 얕으면 배경이 흐려져요.'],
+    ['오빗·푸시인', 'orbit · push-in', '대상 둘레를 도는 카메라가 오빗, 천천히 다가가는 카메라가 푸시인.'],
+    ['블룸·비네트', 'bloom · vignette', '밝은 곳의 빛이 번지면 블룸, 가장자리가 어두워지면 비네트.'],
+    ['컬러 그레이딩', 'color grading', '마지막에 전체 색감과 분위기를 맞추는 보정.'],
+    ['PNG 시퀀스', 'image sequence', '영상을 한 장씩 이미지로 저장하는 것. 중간에 멈춰도 이어서 할 수 있고, 다 되면 FFmpeg로 합쳐요.'],
+  ]],
+  ['클로드+블렌더 — 움직임', '#8fe3d0', [
+    ['키프레임 (3D)', 'keyframe', '특정 시점의 위치·회전·크기를 찍어 두는 것. 그 사이는 블렌더가 채워요.'],
+    ['카메라 패스', 'camera path', '카메라가 따라가는 길. 집을 둘러보는 영상이 이걸로 만들어져요.'],
+    ['리깅', 'rigging', '모델 안에 뼈대를 심어 움직일 수 있게 만드는 작업.'],
+    ['아마추어', 'armature', '블렌더에서 뼈대(bone) 묶음을 부르는 말. 비전문가라는 뜻이 아니에요.'],
+    ['IK', 'inverse kinematics', '손이나 발의 위치를 정하면 팔다리 관절이 알아서 따라오는 방식.'],
+    ['리지드 바디', 'rigid body', '찌그러지지 않는 단단한 물체의 물리 시뮬레이션. 도미노나 무너지는 블록에 써요.'],
+    ['모션 블러', 'motion blur', '빠르게 움직이는 물체가 흐릿하게 번지는 것.'],
+  ]],
+  ['클로드+블렌더 — 웹에 올리기', '#8fe3d0', [
+    ['GLB·glTF', 'glTF binary', '웹에서 쓰는 3D 파일 형식. 블렌더에서 내보내 사이트에 올릴 때 보통 GLB를 써요.'],
+    ['FBX·USD', '3D exchange format', '다른 3D 프로그램이나 게임 엔진과 주고받을 때 쓰는 형식.'],
+    ['Draco 압축', 'Draco', '3D 모델 파일의 용량을 줄이는 기술. 웹에서 빨리 뜨게 해요.'],
+    ['Three.js', 'three.js', '브라우저에서 3D를 보여 주는 자바스크립트 라이브러리. 블렌더 없이 클로드가 이걸로 바로 만들기도 해요.'],
+    ['WebGL', 'WebGL', '브라우저가 그래픽 카드로 2D·3D를 그리게 하는 기술. Three.js의 바탕이에요.'],
+    ['스크롤 3D 사이트', 'scroll-driven 3D', '스크롤에 맞춰 카메라나 물체가 움직이는 사이트. Three.js에 GSAP ScrollTrigger와 Lenis를 묶어 많이 만들어요.'],
+    ['스크럽', 'scrub', '스크롤한 만큼 애니메이션이 앞뒤로 움직이게 묶는 것. 미리 뽑은 영상이나 이미지로도 할 수 있어요.'],
+  ]],
 ];
 
-// 실무 용어의 뜻을 확인한 출처: 용어 이름 → 주소. w:는 영어 위키백과, m:은 MDN 용어집. 뜻이 맞는지 확인한 것만 넣는다(없으면 출처 표시가 안 나온다).
+// 실무 용어의 뜻을 확인한 출처: 용어 이름 → 주소. w:는 영어 위키백과, m:은 MDN 용어집, b:는 블렌더 공식 설명서. 뜻이 맞는지 확인한 것만 넣는다(없으면 출처 표시가 안 나온다).
 const SRC = {
   '요구사항 정의서': 'w:Requirements_analysis', 'PRD': 'w:Product_requirements_document', '기능 명세서': 'https://yozm.wishket.com/magazine/detail/2169/', '와이어프레임': 'w:Website_wireframe', '화면설계서': 'https://yozm.wishket.com/magazine/detail/2169/', '목업': 'w:Mockup', '프로토타입': 'w:Software_prototyping',
   '정보 구조': 'w:Information_architecture', '플로우차트': 'w:Flowchart', '랜딩 페이지': 'w:Landing_page', '온보딩': 'https://yozm.wishket.com/magazine/detail/623/', '코치 마크': 'https://yozm.wishket.com/magazine/detail/623/', '예외 케이스': 'w:Edge_case',
@@ -10387,6 +10461,14 @@ const SRC = {
   '인증·인가': 'm:Authentication', '세션·쿠키': 'm:Cookie', '액세스 토큰': 'w:JSON_Web_Token', 'OAuth · SSO': 'w:OAuth', 'HTTPS': 'm:HTTPS', '해싱': 'https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html', 'XSS': 'm:Cross-site_scripting', 'CSRF': 'm:CSRF', '환경 변수': 'w:Environment_variable',
   'Git · GitHub': 'w:Git', '브랜치': 'w:Branching_(version_control)', '커밋·푸시': 'w:Commit_(version_control)', '충돌': 'w:Merge_(version_control)', '코드 리뷰': 'w:Code_review', '리팩터링': 'w:Code_refactoring', '기술 부채': 'https://martinfowler.com/bliki/TechnicalDebt.html', '레거시': 'w:Legacy_system', '유의적 버전': 'https://semver.org/lang/ko/', '단위·E2E 테스트': 'w:System_testing', '라이브러리·프레임워크': 'w:Software_framework',
   '얼라인': 'https://brunch.co.kr/@sjpark/90', '싱크': 'https://brunch.co.kr/@sjpark/90', 'R&amp;R': 'https://www.jobplanet.co.kr/contents/news-5187', 'DRI': 'https://handbook.gitlab.com/handbook/people-group/directly-responsible-individuals/', '어사인': 'https://en.wiktionary.org/wiki/assign', '팔로업': 'https://en.wiktionary.org/wiki/follow_up', '린하게': 'w:Lean_startup', '애드혹': 'https://en.wiktionary.org/wiki/ad_hoc', '블로커': 'https://en.wiktionary.org/wiki/blocker', '온콜': 'https://sre.google/sre-book/being-on-call/', 'ASAP · EOD': 'https://en.wiktionary.org/wiki/EOD',
+  '정책서': 'https://yozm.wishket.com/magazine/detail/901', '디스크립션': 'https://brunch.co.kr/@planbasic/28', '뎁스': 'https://yozm.wishket.com/magazine/detail/901', '유저 플로우': 'https://www.nngroup.com/articles/user-journeys-vs-user-flows/', '페인 포인트': 'https://www.nngroup.com/articles/pain-points/', '인수 기준': 'https://www.atlassian.com/work-management/project-management/acceptance-criteria', '피벗': 'w:Lean_startup', 'SNB': 'https://www.inflearn.com/blogs/3780', 'FNB': 'https://www.inflearn.com/blogs/3780', '탭 바': 'https://developer.android.com/develop/ui/compose/components/navigation-bar?hl=ko', '딤': 'https://developer.mozilla.org/en-US/docs/Web/CSS/::backdrop', '플레이스홀더': 'https://www.nngroup.com/articles/form-design-placeholders/', '헬퍼 텍스트': 'https://carbondesignsystem.com/components/text-input/usage/', '타이포 스케일': 'https://spec.fm/specifics/type-scale', '에셋': 'https://help.figma.com/hc/en-us/articles/13402894554519', '시그니파이어': 'https://jnd.org/signifiers-not-affordances/', 'BI (브랜드)': 'w:Brand', '톤앤매너': 'https://carat.im/b2b/blog/tone-and-manner-meaning', '베리에이션': 'https://www.i-boss.co.kr/ab-6141-56356', '목업 이미지': 'https://www.shopify.com/blog/what-is-a-mockup', '아웃라인': 'https://helpx.adobe.com/illustrator/web/add-and-edit-artwork/create-text/create-outline-text.html', '퍼블리싱': 'https://www.elancer.co.kr/blog/detail/39', '브레이크포인트': 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Media_queries', 'rem · em': 'https://developer.mozilla.org/en-US/docs/Web/CSS/length', '말줄임': 'https://developer.mozilla.org/en-US/docs/Web/CSS/text-overflow', '네이티브 앱': 'https://aws.amazon.com/compare/the-difference-between-web-apps-native-apps-and-hybrid-apps/', '하이브리드 앱·웹뷰': 'https://aws.amazon.com/compare/the-difference-between-web-apps-native-apps-and-hybrid-apps/', '상태 관리': 'https://react.dev/learn/managing-state', 'PR': 'https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests', '엔드포인트': 'w:Web_API', '컨펌받기': 'https://en.wiktionary.org/wiki/sign_off', '이슈': 'https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues', '디벨롭': 'https://www.i-boss.co.kr/ab-6141-56356',
+  'MCP': 'https://modelcontextprotocol.io/docs/getting-started/intro', '블렌더 커넥터': 'https://www.anthropic.com/news/claude-for-creative-work', 'MCP for Blender': 'https://github.com/ahujasid/mcp-for-blender', '블렌더 파이썬': 'https://docs.blender.org/api/current/info_overview.html', '스킬': 'https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview', '레퍼런스 스틸': 'https://xiaohu.ai/en/article/claude-blender-3d-animations/', '샷 브리프': 'https://xiaohu.ai/en/article/claude-blender-3d-animations/', '테스트 프레임': 'https://xiaohu.ai/en/article/claude-blender-3d-animations/', '비교하며 고치기': 'https://getkeyframes.com/blogs/guides/claude-3d-animation',
+  '리빙 엑스레이': 'https://xiaohu.ai/en/article/claude-blender-3d-animations/', '분해도': 'w:Exploded-view_drawing', '단면 보기': 'w:Cutaway_drawing', '돌하우스 뷰': 'https://higgsfield.ai/@createwithai/blogs/how-to-build-a-scroll-animated-3d-house-website', '콜아웃': 'https://xiaohu.ai/en/article/claude-blender-3d-animations/', '2.5D': 'https://xiaohu.ai/en/article/claude-blender-3d-animations/', '프리비즈': 'w:Previsualization', '블렌더 + AI 영상': 'https://getkeyframes.com/blogs/guides/claude-3d-animation', '3D 모델 생성': 'https://github.com/ahujasid/mcp-for-blender', '가우시안 스플래팅': 'w:Gaussian_splatting', '공간 재현': 'https://getkeyframes.com/blogs/guides/claude-3d-animation',
+  '메시': 'b:glossary/index.html', '버텍스·에지·페이스': 'b:glossary/index.html', '프리미티브': 'b:glossary/index.html', '블록아웃': 'https://book.leveldesignbook.com/process/blockout', '로우폴리': 'w:Low_poly', '토폴로지': 'b:glossary/index.html', '베벨': 'b:glossary/index.html', '모디파이어': 'b:modeling/modifiers/introduction.html', '지오메트리 노드': 'b:modeling/geometry_nodes/introduction.html',
+  'PBR 재질': 'w:Physically_based_rendering', '러프니스': 'b:glossary/index.html', 'UV 맵': 'b:glossary/index.html', '노멀 맵': 'b:glossary/index.html', 'HDRI': 'w:Image-based_lighting', '3점 조명': 'w:Three-point_lighting', '볼류메트릭 라이트': 'w:Volumetric_lighting',
+  '렌더링 (3D)': 'b:glossary/index.html', 'Cycles': 'w:Blender_(software)', 'EEVEE': 'b:render/eevee/index.html', '샘플·디노이즈': 'b:render/cycles/render_settings/sampling.html', '초점 거리': 'b:glossary/index.html', '피사계 심도': 'b:glossary/index.html', '오빗·푸시인': 'https://xiaohu.ai/en/article/claude-blender-3d-animations/', '블룸·비네트': 'w:Bloom_(shader_effect)', '컬러 그레이딩': 'w:Color_grading', 'PNG 시퀀스': 'https://xiaohu.ai/en/article/claude-blender-3d-animations/',
+  '키프레임 (3D)': 'b:glossary/index.html', '카메라 패스': 'https://higgsfield.ai/@createwithai/blogs/how-to-build-a-scroll-animated-3d-house-website', '리깅': 'w:Skeletal_animation', '아마추어': 'b:glossary/index.html', 'IK': 'b:glossary/index.html', '리지드 바디': 'b:physics/rigid_body/introduction.html', '모션 블러': 'b:glossary/index.html',
+  'GLB·glTF': 'https://www.khronos.org/gltf/', 'FBX·USD': 'w:Universal_Scene_Description', 'Draco 압축': 'https://google.github.io/draco/', 'Three.js': 'w:Three.js', 'WebGL': 'w:WebGL', '스크롤 3D 사이트': 'https://github.com/tsogjavklann/awwwards-3d', '스크럽': 'https://gsap.com/docs/v3/Plugins/ScrollTrigger/',
 };
 
 // 영상·디자인 오픈소스: [이름, 주소, 라이선스, 설명]. 라이선스는 2026-12-29에 저장소의 LICENSE 파일이나 공식 사이트에서 확인했다.
@@ -10469,7 +10551,7 @@ $('#termList').innerHTML = TERMS.map(([title, c, items]) =>
     const q = [ko, ...en.split(' · ')].map(x => x.toLowerCase()).filter(whole).sort((a, b) => hits(a) - hits(b))[0];
     return `<div><dt>${ko}<small>${en}</small></dt><dd>${d}${q ? ` <a href="#shelf" data-q="${q}">데모 ${hits(q)}개 →</a>` : ''}</dd></div>`;
   }).join('')}</dl>`).join('');
-const srcUrl = u => u.replace(/^w:/, 'https://en.wikipedia.org/wiki/').replace(/^m:/, 'https://developer.mozilla.org/en-US/docs/Glossary/');
+const srcUrl = u => u.replace(/^w:/, 'https://en.wikipedia.org/wiki/').replace(/^m:/, 'https://developer.mozilla.org/en-US/docs/Glossary/').replace(/^b:/, 'https://docs.blender.org/manual/en/latest/');
 $('#workList').innerHTML = WORK.map(([title, c, items]) =>
   `<div data-part="${title.split(' — ')[0]}"><h3 style="--c:${c}">${title}</h3><dl class="terms">${items.map(([ko, en, d]) =>
     `<div><dt>${ko}<small>${en}</small></dt><dd>${d}${SRC[ko] ? ` <a href="${srcUrl(SRC[ko])}" target="_blank" rel="noopener" aria-label="${ko} 출처">출처 ↗</a>` : ''}</dd></div>`).join('')}</dl></div>`).join('');
