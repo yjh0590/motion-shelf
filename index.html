@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motion Shelf</title>
-<meta name="description" content="복사해서 바로 쓰는 웹 모션·UI 요소 900종. 업계 표준 명칭, AI 프롬프트, 코드가 함께 있습니다.">
+<meta name="description" content="복사해서 바로 쓰는 웹 모션·UI 요소 1000종. 업계 표준 명칭, AI 프롬프트, 코드가 함께 있습니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23221934'/%3E%3Cpath d='M20 70 Q50 10 80 70' stroke='%238fe3d0' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -137,7 +137,7 @@ footer{padding:48px 0;color:var(--muted);font-size:14px;text-align:center}
 <div class="wrap">
   <header>
     <h1>Motion <em>Shelf</em></h1>
-    <p>페이지 만들 때 꺼내 쓰는 모션·UI 요소 900종. 카드 제목은 업계에서 통용되는 영어 정식 명칭이라 AI나 검색에 그대로 쓸 수 있어요. 대부분 순수 CSS이고, 필요한 것만 몇 줄의 JS를 씁니다. 미리보기를 만져 보고, AI에게 시킬 땐 카드의 <b>프롬프트</b>를, 직접 넣을 땐 <b>코드</b>를 복사하세요.</p>
+    <p>페이지 만들 때 꺼내 쓰는 모션·UI 요소 1000종. 카드 제목은 업계에서 통용되는 영어 정식 명칭이라 AI나 검색에 그대로 쓸 수 있어요. 대부분 순수 CSS이고, 필요한 것만 몇 줄의 JS를 씁니다. 미리보기를 만져 보고, AI에게 시킬 땐 카드의 <b>프롬프트</b>를, 직접 넣을 땐 <b>코드</b>를 복사하세요.</p>
   </header>
 
   <nav class="tabs" aria-label="보기 전환">
@@ -198,7 +198,7 @@ footer{padding:48px 0;color:var(--muted);font-size:14px;text-align:center}
 
   <section class="view guide" id="v-work" hidden>
     <h2>실무 용어 <small>Work Terms</small></h2>
-    <p>기획·디자인·개발이 같이 일할 때 오가는 말을 파트별로 모았어요. 클로드로 블렌더를 다루는 영상에 나오는 3D 용어도 있어요. 같은 말도 회사마다 조금씩 다르게 쓰니, 새 팀에서는 뜻부터 맞춰 보세요. 움직임에 관한 말은 <a href="#terms">용어집</a>에 있어요.</p>
+    <p>기획·디자인·개발이 같이 일할 때 오가는 말과 AI 용어를 파트별로 모았어요. 클로드로 블렌더를 다루는 영상에 나오는 3D 용어도 있어요. 같은 말도 회사마다 조금씩 다르게 쓰니, 새 팀에서는 뜻부터 맞춰 보세요. 움직임에 관한 말은 <a href="#terms">용어집</a>에 있어요.</p>
     <div id="workChips" role="group" aria-label="파트 선택" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px"></div>
     <div id="workList"></div>
   </section>
@@ -9911,6 +9911,770 @@ const D = [
       };
     });
   })(),
+
+  // ── 홈페이지 효과 ──
+  { name: 'Dither Explosion', ko: '디더 폭발',
+    kw: 'dither explosion · ordered dithering · Bayer matrix · canvas particles',
+    prompt: `이미지를 Bayer 4×4 오더드 디더링으로 흑백 점 무늬로 바꿔 canvas에 그려줘. 커서가 가까이 가면 점들이 바깥으로 터지듯 흩어지고, 커서가 벗어나면 스프링처럼 제자리로 돌아오게. 클릭하면 전체가 한 번 폭발하게. 라이브러리 없이 JS로.`,
+    cat: '홈페이지 효과', desc: '점 무늬 이미지가 커서에 터졌다가 돌아옵니다. 클릭하면 크게 폭발.',
+    html: `<canvas class="m-hp-dit" width="240" height="180" role="img" aria-label="점 무늬로 그린 행성"></canvas>`,
+    css: `.m-hp-dit{width:240px;height:180px;cursor:crosshair;touch-action:pan-y}`,
+    js: root => {
+      const cv = root.querySelector('.m-hp-dit'), g = cv.getContext('2d');
+      const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], P = [];
+      for (let y = 0; y < 180; y += 3) for (let x = 0; x < 240; x += 3) {
+        const d = Math.hypot(x - 120, y - 90);
+        const v = d < 62 ? Math.max(0, 1 - Math.hypot(x - 90, y - 62) / 105) : d < 88 ? (88 - d) / 40 : 0;
+        if (v * 16 > B[(y / 3 % 4) * 4 + x / 3 % 4] + .5) P.push({ x, y, hx: x, hy: y, vx: 0, vy: 0 });
+      }
+      let mx = -999, my = -999, raf = 0;
+      const tick = () => {
+        let busy = false;
+        g.clearRect(0, 0, 240, 180);
+        g.fillStyle = '#f2eefc';
+        for (const p of P) {
+          const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy) || 1;
+          if (d < 45) { p.vx += dx / d * (45 - d) / 12; p.vy += dy / d * (45 - d) / 12; }
+          p.vx = (p.vx + (p.hx - p.x) * .04) * .86;
+          p.vy = (p.vy + (p.hy - p.y) * .04) * .86;
+          p.x += p.vx; p.y += p.vy;
+          if (Math.abs(p.vx) + Math.abs(p.vy) > .05) busy = true;
+          g.fillRect(p.x, p.y, 2.4, 2.4);
+        }
+        raf = busy && cv.isConnected ? requestAnimationFrame(tick) : 0;
+      };
+      const wake = () => raf ||= requestAnimationFrame(tick);
+      const at = e => {
+        const r = cv.getBoundingClientRect();
+        mx = (e.clientX - r.left) * 240 / r.width; my = (e.clientY - r.top) * 180 / r.height;
+        wake();
+      };
+      cv.addEventListener('pointermove', at);
+      cv.addEventListener('pointerleave', () => { mx = my = -999; wake(); });
+      cv.addEventListener('click', () => {
+        for (const p of P) {
+          const a = Math.atan2(p.y - 90, p.x - 120) + Math.random() - .5, s = 4 + Math.random() * 9;
+          p.vx += Math.cos(a) * s; p.vy += Math.sin(a) * s;
+        }
+        wake();
+      });
+      tick();
+    } },
+
+  { name: 'Particle Portrait', ko: '파티클 초상화',
+    kw: 'particle portrait · image to particles · getImageData · mouse repel',
+    prompt: `인물 이미지를 canvas에서 픽셀 단위로 읽어 수천 개의 점(파티클)으로 다시 그려줘. 처음에는 흩어져 있다가 모여서 얼굴이 되고, 커서를 대면 그 주변 점만 밀려났다가 돌아오게. 라이브러리 없이 JS로. 사진을 쓸 때는 같은 도메인의 이미지를 써줘.`,
+    cat: '홈페이지 효과', desc: '흩어진 점이 모여 얼굴이 되고, 커서를 피해 흩어집니다.',
+    html: `<canvas class="m-hp-face" width="240" height="180" role="img" aria-label="점으로 그린 얼굴"></canvas>`,
+    css: `.m-hp-face{width:240px;height:180px;cursor:pointer;touch-action:pan-y}`,
+    js: root => {
+      const cv = root.querySelector('.m-hp-face'), g = cv.getContext('2d', { willReadFrequently: true });
+      const oval = (x, y, rx, ry, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
+      oval(120, 188, 76, 40, '#6c4bd8'); oval(120, 82, 58, 68, '#b39cff'); oval(120, 96, 42, 54, '#ffd479');
+      oval(120, 56, 46, 24, '#b39cff'); oval(103, 90, 6, 4, '#2e2642'); oval(137, 90, 6, 4, '#2e2642');
+      oval(120, 110, 4, 8, '#e0a85a'); oval(120, 130, 14, 5, '#ff4d6d');
+      const px = g.getImageData(0, 0, 240, 180).data, P = [];
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('motion-on');
+      for (let y = 0; y < 180; y += 4) for (let x = 0; x < 240; x += 4) {
+        const i = (y * 240 + x) * 4;
+        if (px[i + 3] > 128) P.push({ x: still ? x : Math.random() * 240, y: still ? y : Math.random() * 180, hx: x, hy: y, c: `rgb(${px[i]},${px[i + 1]},${px[i + 2]})` });
+      }
+      let mx = -999, my = -999, raf = 0;
+      const tick = () => {
+        let busy = false;
+        g.clearRect(0, 0, 240, 180);
+        for (const p of P) {
+          const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy) || 1;
+          if (d < 34) { p.x += dx / d * (34 - d) * .3; p.y += dy / d * (34 - d) * .3; }
+          p.x += (p.hx - p.x) * .08; p.y += (p.hy - p.y) * .08;
+          if (Math.abs(p.hx - p.x) + Math.abs(p.hy - p.y) > .3) busy = true;
+          g.fillStyle = p.c;
+          g.fillRect(p.x, p.y, 2.6, 2.6);
+        }
+        raf = busy && cv.isConnected ? requestAnimationFrame(tick) : 0;
+      };
+      const wake = () => raf ||= requestAnimationFrame(tick);
+      cv.addEventListener('pointermove', e => {
+        const r = cv.getBoundingClientRect();
+        mx = (e.clientX - r.left) * 240 / r.width; my = (e.clientY - r.top) * 180 / r.height;
+        wake();
+      });
+      cv.addEventListener('pointerleave', () => { mx = my = -999; wake(); });
+      wake();
+    } },
+
+  { name: 'Liquid Distortion', ko: '액체 왜곡',
+    kw: 'liquid distortion · displacement map · feTurbulence · hover effect',
+    prompt: `이미지에 마우스를 올리면 물에 비친 것처럼 출렁이며 일그러지고, 마우스를 떼면 서서히 원래대로 돌아오게 해줘. SVG feTurbulence와 feDisplacementMap을 쓰고, 왜곡 강도는 JS로 부드럽게 올렸다 내려줘.`,
+    cat: '홈페이지 효과', desc: '올리면 그림이 물처럼 출렁입니다.',
+    html: `<div class="m-hp-liq" tabindex="0"><svg width="0" height="0" aria-hidden="true"><filter id="m-hp-liq" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012 .04" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg><figure><b>LIQUID</b></figure></div>`,
+    css: `.m-hp-liq{cursor:pointer}
+.m-hp-liq svg{position:absolute}
+.m-hp-liq figure{display:grid;place-items:center;width:220px;height:140px;margin:0;border-radius:14px;background:radial-gradient(circle at 75% 30%,#ffd479 0 14%,transparent 15%),repeating-linear-gradient(0deg,transparent 0 12px,rgba(255,255,255,.18) 12px 14px),linear-gradient(160deg,#6c4bd8,#ff9ecd);filter:url(#m-hp-liq)}
+.m-hp-liq b{color:#fff;font:900 34px/1 system-ui,sans-serif;letter-spacing:.14em}`,
+    js: root => {
+      const box = root.querySelector('.m-hp-liq'), noise = box.querySelector('feTurbulence'), map = box.querySelector('feDisplacementMap');
+      let on = false, s = 0, t = 0, raf = 0;
+      const tick = () => {
+        s += ((on ? 34 : 0) - s) * .07;
+        t += .03;
+        map.setAttribute('scale', s.toFixed(1));
+        noise.setAttribute('baseFrequency', `${(.012 + Math.sin(t) * .004).toFixed(4)} ${(.04 + Math.cos(t * 1.3) * .012).toFixed(4)}`);
+        raf = (on || s > .3) && box.isConnected ? requestAnimationFrame(tick) : 0;
+        if (!raf) map.setAttribute('scale', 0);
+      };
+      const set = v => { on = v; raf ||= requestAnimationFrame(tick); };
+      box.addEventListener('pointerenter', () => set(true));
+      box.addEventListener('pointerleave', () => set(false));
+      box.addEventListener('focus', () => set(true));
+      box.addEventListener('blur', () => set(false));
+    } },
+
+  { name: 'Venom Button', ko: '베놈 버튼',
+    kw: 'venom button · gooey effect · metaball · SVG goo filter',
+    prompt: `버튼에 마우스를 올리면 검은 점액(베놈)이 버튼 가장자리에서 촉수처럼 뻗어 나와 꿈틀거리다가, 떼면 다시 빨려 들어가게 해줘. SVG goo 필터는 뒤쪽 덩어리 레이어에만 걸어서 글자는 또렷하게.`,
+    cat: '홈페이지 효과', desc: '점액이 버튼에서 뻗어 나왔다가 빨려 들어갑니다.',
+    html: `<button class="m-hp-venom"><svg width="0" height="0" aria-hidden="true"><filter id="m-hp-goo"><feGaussianBlur stdDeviation="7"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -10"/></filter></svg><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Venom</b></button>`,
+    css: `.m-hp-venom{position:relative;padding:0;border:0;background:none;cursor:pointer}
+.m-hp-venom svg{position:absolute}
+.m-hp-venom span{position:absolute;inset:-40px;filter:url(#m-hp-goo)}
+.m-hp-venom span::before{content:"";position:absolute;inset:40px;border-radius:99px;background:#050308}
+.m-hp-venom i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:#050308;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.m-hp-venom i:nth-child(1){--to:translate(-86px,-22px)}
+.m-hp-venom i:nth-child(2){--to:translate(-30px,-40px) scale(.8)}
+.m-hp-venom i:nth-child(3){--to:translate(62px,-34px)}
+.m-hp-venom i:nth-child(4){--to:translate(92px,18px) scale(.8)}
+.m-hp-venom i:nth-child(5){--to:translate(18px,42px)}
+.m-hp-venom i:nth-child(6){--to:translate(-66px,32px) scale(.9)}
+.m-hp-venom:hover i,.m-hp-venom:focus-visible i{transform:var(--to);animation:m-hp-venom .9s ease-in-out infinite alternate}
+.m-hp-venom i:nth-child(even){animation-delay:-.45s!important}
+.m-hp-venom b{position:relative;display:block;padding:18px 44px;border-radius:99px;color:#fff;font:800 18px/1 system-ui,sans-serif;letter-spacing:.08em}
+.m-hp-venom:focus-visible b{outline:2px solid #8fe3d0}
+@keyframes m-hp-venom{to{translate:0 7px;scale:1.25}}` },
+
+  { name: 'Before/After Hero', ko: '전후 비교 히어로',
+    kw: 'before after hero · image comparison slider · clip-path',
+    prompt: `첫 화면 히어로를 전후 비교 슬라이더로 만들어줘. 같은 크기의 '전' 이미지 위에 '후' 이미지를 겹치고, 가운데 세로선을 좌우로 끌면 clip-path로 보이는 범위가 바뀌게. 키보드 방향키로도 움직이도록 input type="range"를 써줘.`,
+    cat: '홈페이지 효과', desc: '선을 끌어 전과 후를 비교하는 첫 화면.',
+    html: `<div class="m-hp-ba"><div class="old">Before</div><div class="new">After</div><i></i><input type="range" min="0" max="100" value="50" aria-label="전후 비교 위치"></div>`,
+    css: `.m-hp-ba{--p:50%;position:relative;width:240px;height:150px;overflow:hidden;border-radius:14px}
+.m-hp-ba div{position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px;color:#fff;font:900 24px/1 system-ui,sans-serif}
+.m-hp-ba .old{justify-content:flex-end;background:radial-gradient(circle at 72% 30%,#bbb 0 12%,transparent 13%),linear-gradient(165deg,transparent 55%,#4a4a4a 56%),#777}
+.m-hp-ba .new{background:radial-gradient(circle at 72% 30%,#ffd479 0 12%,transparent 13%),linear-gradient(165deg,transparent 55%,#2a8f7a 56%),linear-gradient(#6c4bd8,#ff9ecd);clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.m-hp-ba>i{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff}
+.m-hp-ba>i::after{content:"⇆";position:absolute;top:50%;left:50%;translate:-50% -50%;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#14101f;font:700 16px system-ui}
+.m-hp-ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.m-hp-ba:has(input:focus-visible){outline:2px solid #8fe3d0}`,
+    js: root => {
+      const box = root.querySelector('.m-hp-ba'), range = box.querySelector('input');
+      range.addEventListener('input', () => box.style.setProperty('--p', range.value + '%'));
+      range.addEventListener('pointerdown', e => e.stopPropagation()); // 가로 줄 끌기와 겹치지 않게
+    } },
+
+  { name: 'Exploded View', ko: '분해도 애니메이션',
+    kw: 'exploded view · product teardown · isometric layers · skewX',
+    prompt: `제품을 부품 층으로 나눠 입체로 겹쳐 두고, 부품들이 위아래로 벌어지며 각 부품 이름이 나타났다가 다시 조립되게 해줘. 층은 CSS skewX로 비스듬히 눕히고 translate로 벌려줘. 3.5초 간격으로 반복.`,
+    cat: '홈페이지 효과', desc: '부품이 층층이 벌어졌다가 다시 조립됩니다.',
+    html: `<div class="m-hp-exp" role="img" aria-label="화면, 기판, 배터리, 뒷판으로 분해되는 휴대 기기"><i><b>뒷판</b></i><i><b>배터리</b></i><i><b>기판</b></i><i><b>화면</b></i></div>`,
+    css: `.m-hp-exp{position:relative;width:200px;height:170px}
+.m-hp-exp i{position:absolute;left:24px;top:62px;width:96px;height:56px;animation:m-hp-exp 3.5s ease-in-out infinite alternate}
+.m-hp-exp i::before{content:"";position:absolute;inset:0;border-radius:10px;background:var(--bg);box-shadow:0 0 0 1px rgba(255,255,255,.25);transform:skewX(-35deg) scaleY(.8)}
+.m-hp-exp b{position:absolute;left:128px;top:20px;color:#f2eefc;font:700 12px/1 system-ui,sans-serif;white-space:nowrap;animation:m-hp-exp-t 3.5s ease-in-out infinite alternate}
+.m-hp-exp i:nth-child(1){--y:48px;--bg:#3a3152}
+.m-hp-exp i:nth-child(2){--y:16px;--bg:#2a8f7a}
+.m-hp-exp i:nth-child(3){--y:-16px;--bg:#6c4bd8}
+.m-hp-exp i:nth-child(4){--y:-48px;--bg:linear-gradient(120deg,#8fe3d0,#b39cff)}
+@keyframes m-hp-exp{0%,20%{translate:0 calc(var(--y) / 8)}75%,100%{translate:0 var(--y)}}
+@keyframes m-hp-exp-t{0%,45%{opacity:0}80%,100%{opacity:1}}` },
+
+  { name: 'Spiral Gallery', ko: '나선형 갤러리',
+    kw: 'spiral gallery · helix carousel · rotateY · translateZ',
+    prompt: `사진 카드들을 원기둥 둘레에 나선형(헬릭스)으로 배치해줘. 카드마다 rotateY 각도와 높이를 조금씩 늘리고, 전체가 천천히 돌게. 마우스를 올리면 멈추게. 순수 CSS 3D로.`,
+    cat: '홈페이지 효과', desc: '카드가 나선 계단처럼 돌아갑니다. 올리면 멈춤.',
+    html: `<div class="m-hp-spi"><ul aria-label="갤러리">${Array.from({ length: 14 }, (_, i) => `<li style="--i:${i}">${i + 1}</li>`).join('')}</ul></div>`,
+    css: `.m-hp-spi{display:grid;place-items:center;width:240px;height:190px;perspective:600px}
+.m-hp-spi ul{position:relative;width:48px;height:36px;margin:0;padding:0;list-style:none;transform-style:preserve-3d;animation:m-hp-spi 10s linear infinite}
+.m-hp-spi:hover ul{animation-play-state:paused}
+.m-hp-spi li{position:absolute;inset:0;display:grid;place-items:center;border-radius:6px;background:hsl(calc(var(--i) * 26) 70% 70%);color:#14101f;font:800 15px system-ui,sans-serif;transform:translateY(calc((var(--i) - 6.5) * 8px)) rotateY(calc(var(--i) * 52deg)) translateZ(86px)}
+@keyframes m-hp-spi{from{transform:rotateX(-8deg) rotateY(0)}to{transform:rotateX(-8deg) rotateY(-360deg)}}` },
+
+  { name: 'Image Accordion', ko: '이미지 아코디언',
+    kw: 'image accordion · expanding panels · flex-grow · hover gallery',
+    prompt: `세로로 긴 이미지 패널 네 장을 가로로 붙여 두고, 마우스를 올리거나 키보드로 고른 패널만 0.5초 동안 넓게 펼쳐지며 제목이 나타나게 해줘. flex-grow 전환으로, JS 없이.`,
+    cat: '홈페이지 효과', desc: '고른 이미지만 넓게 펼쳐지고 제목이 보입니다.',
+    html: `<div class="m-hp-acc"><button><span>새벽</span></button><button><span>숲</span></button><button><span>바다</span></button><button><span>노을</span></button></div>`,
+    css: `.m-hp-acc{display:flex;gap:6px;width:250px;height:160px}
+.m-hp-acc button{position:relative;flex:1;min-width:0;padding:0;overflow:hidden;border:0;border-radius:12px;background:radial-gradient(circle at 50% 30%,var(--sun) 0 14px,transparent 15px),linear-gradient(var(--a),var(--b));cursor:pointer;transition:flex-grow .5s cubic-bezier(.16,1,.3,1)}
+.m-hp-acc button:nth-child(1){--a:#2e2a63;--b:#ff9ecd;--sun:#fff3d6}
+.m-hp-acc button:nth-child(2){--a:#2a8f7a;--b:#123b33;--sun:#d8f7a0}
+.m-hp-acc button:nth-child(3){--a:#7cc4ff;--b:#1d4e89;--sun:#fff}
+.m-hp-acc button:nth-child(4){--a:#6c4bd8;--b:#ff7a4d;--sun:#ffd479}
+.m-hp-acc:not(:hover):not(:focus-within) button:first-child,.m-hp-acc button:hover,.m-hp-acc:not(:hover) button:focus{flex-grow:5}
+.m-hp-acc span{position:absolute;left:12px;bottom:10px;color:#fff;font:800 18px/1 system-ui,sans-serif;white-space:nowrap;opacity:0;transition:opacity .3s}
+.m-hp-acc:not(:hover):not(:focus-within) button:first-child span,.m-hp-acc button:hover span,.m-hp-acc:not(:hover) button:focus span{opacity:1}` },
+
+  { name: 'ASCII Animation', ko: '아스키 애니메이션',
+    kw: 'ASCII animation · ASCII art · donut.c · monospace',
+    prompt: `글자(.,-~:;=!*#$@)만으로 입체 도넛이 회전하는 애니메이션을 만들어줘. 밝기에 따라 글자를 고르고 깊이 버퍼를 써서 pre 태그에 그려줘. 라이브러리 없이 JS로.`,
+    cat: '홈페이지 효과', desc: '글자로만 그린 도넛이 빙글빙글 돕니다.',
+    html: `<pre class="m-hp-asc" role="img" aria-label="글자로 그린 회전하는 도넛"></pre>`,
+    css: `.preview pre.m-hp-asc,pre.m-hp-asc{margin:0;max-height:none;overflow:hidden;padding:0;background:none;color:#8fe3d0;font:8px/8px ui-monospace,monospace;word-break:normal;white-space:pre}`,
+    js: root => {
+      const pre = root.querySelector('.m-hp-asc'), W = 48, H = 24;
+      let A = 1, B = 1, last = 0;
+      const draw = () => {
+        const out = Array(W * H).fill(' '), z = Array(W * H).fill(0);
+        const ca = Math.cos(A), sa = Math.sin(A), cb = Math.cos(B), sb = Math.sin(B);
+        for (let j = 0; j < 6.28; j += .09) for (let i = 0; i < 6.28; i += .03) {
+          const c = Math.sin(i), d = Math.cos(j), f = Math.sin(j), l = Math.cos(i), h = d + 2;
+          const D = 1 / (c * h * sa + f * ca + 5), t = c * h * ca - f * sa;
+          const x = 0 | (W / 2 + 27 * D * (l * h * cb - t * sb)), y = 0 | (H / 2 + 15 * D * (l * h * sb + t * cb));
+          const n = 0 | (8 * ((f * sa - c * d * ca) * cb - c * d * sa - f * ca - l * d * sb));
+          if (x >= 0 && x < W && y >= 0 && y < H && D > z[x + W * y]) { z[x + W * y] = D; out[x + W * y] = '.,-~:;=!*#$@'[Math.max(0, n)]; }
+        }
+        pre.textContent = Array.from({ length: H }, (_, y) => out.slice(y * W, (y + 1) * W).join('')).join('\n');
+      };
+      draw();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('motion-on')) return;
+      const tick = now => {
+        if (!pre.isConnected) return;
+        if (now - last > 50) { last = now; A += .07; B += .03; draw(); }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    } },
+
+  { name: '3D Parallax', ko: '3D 패럴랙스',
+    kw: '3D parallax · depth layers · mouse move · translateZ',
+    prompt: `첫 화면을 배경, 산, 제목 세 층으로 나누고 translateZ로 깊이를 준 뒤, 마우스 위치에 따라 화면이 살짝 기울어 층마다 다르게 움직이게 해줘. 마우스가 벗어나면 부드럽게 정면으로. 라이브러리 없이.`,
+    cat: '홈페이지 효과', desc: '마우스를 움직이면 층마다 다르게 밀려 깊이가 생깁니다.',
+    html: `<div class="m-hp-par"><div><i></i><i></i><i></i><b>DEPTH</b></div></div>`,
+    css: `.m-hp-par{perspective:700px}
+.m-hp-par>div{position:relative;width:220px;height:140px;border-radius:14px;background:linear-gradient(#1d1650,#6c4bd8);transform-style:preserve-3d;transform:rotateX(var(--x,0deg)) rotateY(var(--y,0deg));transition:transform .25s ease-out}
+.m-hp-par i{position:absolute}
+.m-hp-par i:nth-child(1){top:20px;right:28px;width:34px;height:34px;border-radius:50%;background:#ffd479;transform:translateZ(12px)}
+.m-hp-par i:nth-child(2){inset:auto 8px 0;height:74px;background:#3a2f7c;clip-path:polygon(0 100%,28% 20%,48% 70%,72% 0,100% 100%);transform:translateZ(28px)}
+.m-hp-par i:nth-child(3){inset:auto -6px -6px;height:50px;background:#14101f;clip-path:polygon(0 100%,0 50%,34% 10%,66% 66%,86% 30%,100% 100%);transform:translateZ(52px)}
+.m-hp-par b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:900 34px/1 system-ui,sans-serif;letter-spacing:.2em;text-shadow:0 8px 16px rgba(0,0,0,.45);transform:translateZ(80px)}`,
+    js: root => {
+      const el = root.querySelector('.m-hp-par>div');
+      root.addEventListener('pointermove', e => {
+        const r = el.parentNode.getBoundingClientRect();
+        const clamp = v => Math.max(-.5, Math.min(.5, v));
+        el.style.setProperty('--y', clamp((e.clientX - r.left) / r.width - .5) * 30 + 'deg');
+        el.style.setProperty('--x', clamp((e.clientY - r.top) / r.height - .5) * -24 + 'deg');
+      });
+      root.addEventListener('pointerleave', () => { el.style.removeProperty('--x'); el.style.removeProperty('--y'); });
+    } },
+  // ── 홈페이지 효과 추가 ──  (이름 참고: React Bits, Magic UI, Aceternity UI, Motion Primitives. 코드는 직접 작성)
+  ...(() => {
+    // 캔버스 효과 공통 틀. 복사한 코드에도 그대로 들어가고, 화면 밖에서는 멈춘다.
+    const HEAD = `const cv = root.querySelector('.§'), g = cv.getContext('2d', { willReadFrequently: true }), W = 240, H = 160, TAU = Math.PI * 2, R = Math.random;
+let mx = W / 2, my = H / 2, t = 0, over = false, raf = 0, draw;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('motion-on');
+const at = e => { const r = cv.getBoundingClientRect(); mx = (e.clientX - r.left) * W / r.width; my = (e.clientY - r.top) * H / r.height; over = true; if (still) draw(); };
+cv.addEventListener('pointermove', at); cv.addEventListener('pointerdown', at); cv.addEventListener('pointerleave', () => over = false);
+const auto = () => { if (!over) { mx = W / 2 + Math.cos(t * 2) * W * .32; my = H / 2 + Math.sin(t * 3.1) * H * .3; } };
+`;
+    const TAIL = `
+let last = 0;
+const loop = now => { raf = requestAnimationFrame(loop); if (now - last < 15) return; last = now; t = now / 1000; auto(); draw(); };
+if (still) { for (let i = 0; i < 90; i++) { t = i / 30; auto(); draw(); } }
+else new IntersectionObserver(es => { cancelAnimationFrame(raf); if (es[es.length - 1].isIntersecting && cv.isConnected) raf = requestAnimationFrame(loop); }).observe(cv);`;
+    let n = 0;
+    const make = (name, ko, kw, desc, prompt, html, css, js) => {
+      const c = 'm-hx-' + n++, fill = s => s.replaceAll('§', c);
+      return { name, ko, kw, prompt, cat: '홈페이지 효과', desc, html: fill(html), css: fill(css), ...(js && { js: new Function('root', fill(js)) }) };
+    };
+    const C = (name, ko, kw, desc, prompt, body) => make(name, ko, kw, desc, prompt,
+      `<canvas class="§" width="240" height="160" role="img" aria-label="${ko}"></canvas>`,
+      '.§{width:240px;height:160px;border-radius:14px;background:#0f0c17;touch-action:pan-y}', HEAD + body + TAIL);
+    const E = (name, ko, kw, desc, prompt, html, css, js) => make(name, ko, kw, desc, prompt, html, css, js && `const el = root.querySelector('.§');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('motion-on');
+const every = (f, ms) => still ? 0 : setInterval(f, ms);
+` + js);
+    return [
+    // ── 커서 ──
+    C('Blob Cursor', '블롭 커서', 'blob cursor · trailing circles · lerp', '커서를 말랑한 덩어리가 늦게 따라옵니다.', '커서를 크기가 다른 원 여러 개가 시차를 두고 따라와 하나의 말랑한 덩어리처럼 보이게 해줘.',
+      `const P = Array.from({ length: 8 }, () => [W / 2, H / 2]);
+draw = () => { g.clearRect(0, 0, W, H); let x = mx, y = my; P.forEach((p, i) => { p[0] += (x - p[0]) * .2; p[1] += (y - p[1]) * .2; x = p[0]; y = p[1]; g.fillStyle = 'hsl(' + (255 + i * 8) + ' 90% 72%)'; g.beginPath(); g.arc(x, y, 18 - i * 1.8, 0, TAU); g.fill(); }); };`),
+    C('Ghost Cursor', '유령 커서', 'ghost cursor · smoke trail · fade', '커서가 지나간 자리에 연기 같은 잔상이 남습니다.', '커서가 지나간 자리에 흐릿한 연기 같은 잔상이 피어오르다 서서히 사라지게 해줘.',
+      `const P = [];
+draw = () => { g.clearRect(0, 0, W, H); P.push({ x: mx, y: my, a: 1 }); for (const p of P) { p.a -= .022; p.y -= .5; const r = 8 + (1 - p.a) * 22, G = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); G.addColorStop(0, 'rgba(179,156,255,' + Math.max(0, p.a) * .3 + ')'); G.addColorStop(1, 'rgba(179,156,255,0)'); g.fillStyle = G; g.fillRect(p.x - r, p.y - r, r * 2, r * 2); } while (P.length && P[0].a <= 0) P.shift(); };`),
+    C('Splash Cursor', '잉크 스플래시 커서', 'splash cursor · fluid ink · blend', '움직일 때마다 색 잉크가 튀어 번집니다.', '커서를 움직이면 색색의 잉크 방울이 튀어 번지다가 사라지게 해줘. 겹치는 곳은 밝게.',
+      `const P = [];
+draw = () => { g.globalCompositeOperation = 'source-over'; g.fillStyle = 'rgba(15,12,23,.09)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 2; i++) P.push({ x: mx, y: my, vx: (R() - .5) * 4, vy: (R() - .5) * 4, r: 3 + R() * 6, h: (t * 90 + R() * 40) % 360 }); for (const p of P) { p.x += p.vx; p.y += p.vy; p.vx *= .94; p.vy *= .94; p.r *= .96; g.fillStyle = 'hsla(' + p.h + ',90%,60%,.35)'; g.beginPath(); g.arc(p.x, p.y, p.r, 0, TAU); g.fill(); } while (P.length && P[0].r < .6) P.shift(); };`),
+    C('Image Trail', '이미지 트레일', 'image trail · cursor gallery · stamp', '커서를 따라 사진 조각이 줄줄이 떨어집니다.', '커서를 움직이면 지나간 자리마다 작은 이미지 카드가 살짝 기울어져 나타났다가 사라지게 해줘.',
+      `const P = []; let lx = 0, ly = 0, n = 0;
+draw = () => { g.clearRect(0, 0, W, H); if (Math.hypot(mx - lx, my - ly) > 18) { P.push({ x: mx, y: my, a: 1, r: (R() - .5) * .6, h: n++ * 47 % 360 }); lx = mx; ly = my; } for (const p of P) { p.a -= .011; const s = Math.min(1, p.a * 2); g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.scale(s, s); g.fillStyle = 'hsl(' + p.h + ' 60% 45%)'; g.fillRect(-24, -30, 48, 60); g.fillStyle = 'hsl(' + (p.h + 60) + ' 90% 75%)'; g.beginPath(); g.arc(6, -12, 8, 0, TAU); g.fill(); g.fillStyle = 'hsl(' + p.h + ' 50% 25%)'; g.beginPath(); g.moveTo(-24, 30); g.lineTo(-4, 4); g.lineTo(24, 30); g.fill(); g.restore(); } while (P.length && P[0].a <= 0) P.shift(); };`),
+    C('Pixel Trail', '픽셀 트레일', 'pixel trail · grid cursor · fade cells', '커서가 지난 칸이 픽셀로 켜졌다 꺼집니다.', '화면을 작은 격자로 나누고 커서가 지나간 칸만 색이 켜졌다가 천천히 꺼지게 해줘.',
+      `const S = 12, A = new Array(280).fill(0);
+draw = () => { g.clearRect(0, 0, W, H); const i = Math.floor(mx / S) + Math.floor(my / S) * 20; if (i >= 0 && i < 280) A[i] = 1; A.forEach((a, k) => { if (a > .02) { g.fillStyle = 'rgba(143,227,208,' + a + ')'; g.fillRect(k % 20 * S + 1, Math.floor(k / 20) * S + 1, S - 2, S - 2); A[k] = a * .94; } }); };`),
+    C('Target Cursor', '조준 커서', 'target cursor · lock on · corner brackets', '커서가 가까운 대상에 네 모서리를 맞춰 조여듭니다.', '커서가 버튼 같은 대상에 가까워지면 모서리 꺾쇠 네 개가 대상 크기에 맞춰 착 달라붙게 해줘. 평소에는 작게 회전.',
+      `const B = [[24, 30, 70, 34], [146, 60, 70, 34], [60, 108, 90, 30]]; let c = [W / 2, H / 2, 20, 20];
+draw = () => { g.clearRect(0, 0, W, H); let hit; for (const b of B) { g.fillStyle = '#2e2642'; g.fillRect(b[0], b[1], b[2], b[3]); if (mx > b[0] - 12 && mx < b[0] + b[2] + 12 && my > b[1] - 12 && my < b[1] + b[3] + 12) hit = b; } const to = hit ? [hit[0] + hit[2] / 2, hit[1] + hit[3] / 2, hit[2] + 10, hit[3] + 10] : [mx, my, 22, 22]; c = c.map((v, i) => v + (to[i] - v) * .2); g.save(); g.translate(c[0], c[1]); if (!hit) g.rotate(t * 2); g.strokeStyle = '#8fe3d0'; g.lineWidth = 2; for (const sx of [-1, 1]) for (const sy of [-1, 1]) { g.beginPath(); g.moveTo(sx * c[2] / 2, sy * (c[3] / 2 - 7)); g.lineTo(sx * c[2] / 2, sy * c[3] / 2); g.lineTo(sx * (c[2] / 2 - 7), sy * c[3] / 2); g.stroke(); } g.restore(); g.fillStyle = '#fff'; g.beginPath(); g.arc(mx, my, 2.5, 0, TAU); g.fill(); };`),
+    C('Crosshair Cursor', '십자선 커서', 'crosshair · coordinates · guide lines', '화면 끝까지 뻗는 십자선과 좌표가 따라옵니다.', '커서 위치에서 화면 끝까지 뻗는 가로·세로 안내선을 그리고 옆에 좌표를 표시해줘.',
+      `draw = () => { g.clearRect(0, 0, W, H); g.strokeStyle = 'rgba(143,227,208,.25)'; for (let x = 0; x < W; x += 24) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.globalAlpha = .3; g.stroke(); } g.globalAlpha = 1; g.strokeStyle = '#8fe3d0'; g.beginPath(); g.moveTo(mx, 0); g.lineTo(mx, H); g.moveTo(0, my); g.lineTo(W, my); g.stroke(); g.strokeRect(mx - 6, my - 6, 12, 12); g.fillStyle = '#f2eefc'; g.font = '11px ui-monospace,monospace'; g.fillText(Math.round(mx) + ', ' + Math.round(my), mx > 170 ? mx - 62 : mx + 9, my < 24 ? my + 18 : my - 9); };`),
+    C('Swarm Cursor', '군집 커서', 'swarm cursor · boids · particles follow', '작은 점 떼가 커서를 쫓아 몰려다닙니다.', '작은 점 수십 개가 벌떼처럼 흔들리며 커서를 쫓아다니게 해줘. 각자 속도와 관성이 조금씩 다르게.',
+      `const P = Array.from({ length: 60 }, () => ({ x: R() * W, y: R() * H, vx: 0, vy: 0, k: .004 + R() * .01 }));
+draw = () => { g.fillStyle = 'rgba(15,12,23,.3)'; g.fillRect(0, 0, W, H); g.fillStyle = '#ffd479'; for (const p of P) { p.vx = (p.vx + (mx - p.x) * p.k + (R() - .5) * .9) * .93; p.vy = (p.vy + (my - p.y) * p.k + (R() - .5) * .9) * .93; p.x += p.vx; p.y += p.vy; g.fillRect(p.x, p.y, 2.5, 2.5); } };`),
+    C('Ribbon Cursor', '리본 커서', 'ribbon cursor · spring line · trail', '여러 색 리본이 커서를 따라 휘날립니다.', '커서를 따라 여러 가닥의 색 리본이 스프링처럼 출렁이며 따라오게 해줘.',
+      `const L = [['#8fe3d0', .11], ['#b39cff', .08], ['#ff9ecd', .06]].map(c => ({ c: c[0], k: c[1], x: W / 2, y: H / 2, vx: 0, vy: 0, p: [] }));
+draw = () => { g.clearRect(0, 0, W, H); g.lineCap = 'round'; for (const l of L) { l.vx = (l.vx + (mx - l.x) * l.k) * .76; l.vy = (l.vy + (my - l.y) * l.k) * .76; l.x += l.vx; l.y += l.vy; l.p.push([l.x, l.y]); if (l.p.length > 48) l.p.shift(); g.strokeStyle = l.c; for (let i = 1; i < l.p.length; i++) { g.lineWidth = i / 8; g.beginPath(); g.moveTo(l.p[i - 1][0], l.p[i - 1][1]); g.lineTo(l.p[i][0], l.p[i][1]); g.stroke(); } } };`),
+    C('Magnet Lines', '자석 선', 'magnet lines · rotate to cursor · vector field', '격자의 짧은 선들이 모두 커서를 가리킵니다.', '짧은 막대를 격자로 배치하고 모든 막대가 커서 방향을 가리키도록 회전하게 해줘.',
+      `draw = () => { g.clearRect(0, 0, W, H); for (let x = 16; x < W; x += 26) for (let y = 15; y < H; y += 26) { const a = Math.atan2(my - y, mx - x), d = Math.hypot(mx - x, my - y); g.strokeStyle = 'hsl(' + (165 + d * .6) + ' 70% 70%)'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - Math.cos(a) * 8, y - Math.sin(a) * 8); g.lineTo(x + Math.cos(a) * 8, y + Math.sin(a) * 8); g.stroke(); } };`),
+    C('Elastic Mesh', '탄성 그물', 'elastic mesh · spring grid · distortion', '그물이 커서에 밀렸다가 튕겨 돌아옵니다.', '격자 그물을 그리고 커서가 지나가면 점들이 밀려났다가 스프링처럼 튕겨 돌아오게 해줘.',
+      `const N = []; for (let j = 0; j <= 8; j++) for (let i = 0; i <= 12; i++) N.push({ hx: i * 20, hy: j * 20, x: i * 20, y: j * 20, vx: 0, vy: 0 });
+draw = () => { g.clearRect(0, 0, W, H); for (const p of N) { const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy) || 1; if (d < 45) { p.vx += dx / d * (45 - d) * .05; p.vy += dy / d * (45 - d) * .05; } p.vx = (p.vx + (p.hx - p.x) * .06) * .88; p.vy = (p.vy + (p.hy - p.y) * .06) * .88; p.x += p.vx; p.y += p.vy; } g.strokeStyle = '#b39cff'; g.lineWidth = 1; for (let k = 0; k < N.length; k++) { const p = N[k]; g.beginPath(); if (k % 13 < 12) { g.moveTo(p.x, p.y); g.lineTo(N[k + 1].x, N[k + 1].y); } if (k + 13 < N.length) { g.moveTo(p.x, p.y); g.lineTo(N[k + 13].x, N[k + 13].y); } g.stroke(); } };`),
+    // ── 생성형 배경 ──
+    C('Galaxy', '은하', 'galaxy · spiral arms · star field', '나선팔을 가진 은하가 천천히 돕니다.', '별 수백 개로 나선팔 모양 은하를 그리고 천천히 회전시켜줘. 중심은 밝게.',
+      `const S = Array.from({ length: 520 }, (_, i) => { const r = Math.pow(R(), .7) * 105; return [r, i % 3 * TAU / 3 + r * .045 + (R() - .5) * .7, R()]; });
+draw = () => { g.fillStyle = '#0f0c17'; g.fillRect(0, 0, W, H); for (const s of S) { const a = s[1] + t * (30 / (s[0] + 40)); g.fillStyle = 'hsl(' + (210 + s[0]) + ' 80% ' + (92 - s[0] * .35) + '%)'; g.fillRect(W / 2 + Math.cos(a) * s[0], H / 2 + Math.sin(a) * s[0] * .55, 1 + s[2], 1 + s[2]); } };`),
+    C('Fractal Tree', '프랙털 나무', 'fractal tree · recursion · sway', '가지가 가지를 낳는 나무가 바람에 흔들립니다.', '재귀 함수로 가지가 두 갈래씩 나뉘는 프랙털 나무를 그리고 바람에 살랑이게 해줘. 커서 좌우로 벌어지는 각도가 바뀌게.',
+      `const branch = (x, y, a, len, d) => { const x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len; g.strokeStyle = 'hsl(' + (275 - d * 14) + ' 70% ' + (45 + d * 5) + '%)'; g.lineWidth = Math.max(1, 8 - d); g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.stroke(); if (d < 8) { const s = .25 + mx / W * .55, wind = Math.sin(t * 1.5 + d) * .04; branch(x2, y2, a - s + wind, len * .76, d + 1); branch(x2, y2, a + s + wind, len * .76, d + 1); } };
+draw = () => { g.clearRect(0, 0, W, H); g.lineCap = 'round'; branch(W / 2, H, -Math.PI / 2, 40, 0); };`),
+    C('Silk', '실크 물결', 'silk · flowing fabric · sine shading', '비단처럼 주름진 면이 흐릅니다.', '비단 천이 일렁이는 것처럼 밝고 어두운 주름이 천천히 흐르는 배경을 만들어줘.',
+      `draw = () => { for (let x = 0; x < W; x += 3) for (let y = 0; y < H; y += 3) { const v = Math.sin((x + y) * .03 + Math.sin(y * .035 - t) * 2.2 + Math.sin(x * .02 + t * .6) * 2); g.fillStyle = 'hsl(262 55% ' + (34 + v * 22) + '%)'; g.fillRect(x, y, 3, 3); } };`),
+    C('Liquid Chrome', '액체 크롬', 'liquid chrome · metallic flow · domain warp', '녹은 금속처럼 빛이 흐릅니다.', '녹은 크롬처럼 날카로운 하이라이트가 흐르는 금속 질감 배경을 만들어줘.',
+      `draw = () => { for (let x = 0; x < W; x += 3) for (let y = 0; y < H; y += 3) { let u = x / 40, v = y / 40; u += Math.sin(v * 1.3 + t * .7) * .9; v += Math.sin(u * 1.1 - t * .5) * .9; const k = Math.pow(Math.abs(Math.sin(u + v)), 3); g.fillStyle = 'hsl(230 14% ' + (12 + k * 80) + '%)'; g.fillRect(x, y, 3, 3); } };`),
+    C('Ferrofluid', '자성 유체', 'ferrofluid · spikes · magnetic blob', '자석에 끌리듯 가시가 돋는 검은 액체입니다.', '커서를 자석처럼 따라 가시가 돋아나는 검은 자성 유체 덩어리를 그려줘.',
+      `draw = () => { g.fillStyle = '#cfc8e6'; g.fillRect(0, 0, W, H); const d = Math.atan2(my - H / 2, mx - W / 2); g.fillStyle = '#0b0910'; g.beginPath(); for (let i = 0; i <= 360; i++) { const a = i / 360 * TAU, near = Math.pow(Math.max(0, Math.cos(a - d)), 4), spike = Math.pow(Math.abs(Math.sin(a * 14 + t)), 6); const r = 42 + Math.sin(a * 3 + t * 2) * 3 + spike * (7 + near * 26); g.lineTo(W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r); } g.fill(); g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.ellipse(W / 2 - 14, H / 2 - 16, 9, 5, -.6, 0, TAU); g.fill(); };`),
+    C('Ballpit', '볼풀', 'ballpit · physics balls · collision', '공들이 떨어져 쌓이고 커서에 밀립니다.', '색색의 공이 중력으로 떨어져 서로 부딪히며 쌓이고, 커서로 밀 수 있게 해줘.',
+      `const B = Array.from({ length: 34 }, (_, i) => ({ x: R() * W, y: R() * H, vx: 0, vy: 0, r: 9 + R() * 7, c: ['#8fe3d0', '#b39cff', '#ff9ecd', '#ffd479'][i % 4] }));
+draw = () => { g.clearRect(0, 0, W, H); for (const b of B) { b.vy += .22; const dx = b.x - mx, dy = b.y - my, d = Math.hypot(dx, dy) || 1; if (d < b.r + 22) { b.vx += dx / d * 1.6; b.vy += dy / d * 1.6; } b.vx *= .98; b.vy *= .98; b.x += b.vx; b.y += b.vy; } for (let k = 0; k < 3; k++) for (let i = 0; i < B.length; i++) { const a = B[i]; for (let j = i + 1; j < B.length; j++) { const b = B[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, o = a.r + b.r - d; if (o > 0) { const nx = dx / d * o / 2, ny = dy / d * o / 2; a.x -= nx; a.y -= ny; b.x += nx; b.y += ny; a.vx -= nx * .2; a.vy -= ny * .2; b.vx += nx * .2; b.vy += ny * .2; } } if (a.x < a.r) { a.x = a.r; a.vx *= -.5; } if (a.x > W - a.r) { a.x = W - a.r; a.vx *= -.5; } if (a.y > H - a.r) { a.y = H - a.r; a.vy *= -.4; } } for (const b of B) { g.fillStyle = b.c; g.beginPath(); g.arc(b.x, b.y, b.r, 0, TAU); g.fill(); } };`),
+    C('Antigravity', '무중력 입자', 'antigravity · floating particles · ring repel', '떠 있는 조각들이 커서 둘레에 고리를 만듭니다.', '둥둥 떠다니는 작은 조각들이 커서 주위로 모여 고리 모양을 이루게 해줘.',
+      `const P = Array.from({ length: 150 }, () => ({ x: R() * W, y: R() * H, a: R() * TAU, r: 30 + R() * 26, k: .04 + R() * .09 }));
+draw = () => { g.clearRect(0, 0, W, H); for (const p of P) { const a = p.a + t * .8; p.x += (mx + Math.cos(a) * p.r - p.x) * p.k; p.y += (my + Math.sin(a) * p.r - p.y) * p.k; g.save(); g.translate(p.x, p.y); g.rotate(Math.atan2(p.y - my, p.x - mx)); g.fillStyle = p.r < 43 ? '#8fe3d0' : '#8a78bf'; g.fillRect(-3, -1, 6, 2); g.restore(); } };`),
+    C('Light Pillar', '빛기둥', 'light pillar · volumetric glow · beam', '가운데 빛기둥이 일렁이며 솟습니다.', '어두운 화면 가운데에 일렁이는 빛기둥이 세로로 솟는 배경을 만들어줘.',
+      `draw = () => { g.globalCompositeOperation = 'source-over'; g.fillStyle = '#0f0c17'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'lighter'; for (let y = 0; y < H; y += 2) { const x = W / 2 + Math.sin(y * .035 + t * 1.6) * 9 + Math.sin(y * .011 - t) * 6, w = 26 + Math.sin(y * .05 - t * 3) * 9, G = g.createLinearGradient(x - w, 0, x + w, 0); G.addColorStop(0, 'rgba(108,75,216,0)'); G.addColorStop(.5, 'rgba(190,170,255,.85)'); G.addColorStop(1, 'rgba(108,75,216,0)'); g.fillStyle = G; g.fillRect(x - w, y, w * 2, 2); } };`),
+    C('Prism', '프리즘 분광', 'prism · light dispersion · spectrum', '흰 빛이 삼각 프리즘을 지나 무지개로 갈라집니다.', '흰 빛줄기가 삼각형 프리즘을 통과해 무지개 색으로 퍼지는 효과를 그려줘. 커서 높이에 따라 각도가 바뀌게.',
+      `draw = () => { g.fillStyle = '#0f0c17'; g.fillRect(0, 0, W, H); const bend = (my - H / 2) * .35; g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, H / 2 + bend); g.lineTo(104, H / 2); g.stroke(); for (let i = 0; i < 7; i++) { g.fillStyle = 'hsla(' + i * 45 + ',95%,62%,' + (.55 + Math.sin(t * 2 + i) * .15) + ')'; g.beginPath(); g.moveTo(132, H / 2); g.lineTo(W, 24 + i * 16 - bend); g.lineTo(W, 40 + i * 16 - bend); g.fill(); } g.fillStyle = 'rgba(179,156,255,.22)'; g.strokeStyle = '#b39cff'; g.lineWidth = 2; g.beginPath(); g.moveTo(120, 38); g.lineTo(162, 116); g.lineTo(78, 116); g.closePath(); g.fill(); g.stroke(); };`),
+    C('Flow Field', '플로 필드', 'flow field · perlin lines · generative art', '보이지 않는 흐름을 따라 선이 그려집니다.', '노이즈 벡터장을 따라 수백 개의 점이 움직이며 흐르는 선 무늬를 그리게 해줘.',
+      `const P = Array.from({ length: 220 }, () => ({ x: R() * W, y: R() * H, life: R() * 90 }));
+draw = () => { g.fillStyle = 'rgba(15,12,23,.05)'; g.fillRect(0, 0, W, H); g.lineWidth = 1; for (const p of P) { const a = (Math.sin(p.x * .021 + t * .1) + Math.cos(p.y * .027 - t * .13)) * 2.4, x = p.x + Math.cos(a) * 1.4, y = p.y + Math.sin(a) * 1.4; g.strokeStyle = 'hsl(' + (170 + a * 30) + ' 75% 68%)'; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(x, y); g.stroke(); p.x = x; p.y = y; if (--p.life < 0 || x < 0 || x > W || y < 0 || y > H) { p.x = R() * W; p.y = R() * H; p.life = 40 + R() * 80; } } };`),
+    C('Voronoi', '보로노이 셀', 'voronoi · cellular · generative tiles', '움직이는 씨앗을 중심으로 세포 무늬가 바뀝니다.', '움직이는 점들을 기준으로 화면을 세포처럼 나누는 보로노이 무늬를 그려줘.',
+      `const S = Array.from({ length: 13 }, (_, i) => [R() * W, R() * H, R() * TAU, i * 27]);
+draw = () => { const P = S.map(s => [s[0] + Math.cos(t * .7 + s[2]) * 22, s[1] + Math.sin(t * .9 + s[2]) * 18, s[3]]); P.push([mx, my, 165]); for (let x = 0; x < W; x += 3) for (let y = 0; y < H; y += 3) { let a = 1e9, b = 1e9, c = 0; for (const p of P) { const d = (p[0] - x) * (p[0] - x) + (p[1] - y) * (p[1] - y); if (d < a) { b = a; a = d; c = p[2]; } else if (d < b) b = d; } g.fillStyle = Math.sqrt(b) - Math.sqrt(a) < 2.5 ? '#f2eefc' : 'hsl(' + (200 + c % 120) + ' 50% ' + (22 + c % 22) + '%)'; g.fillRect(x, y, 3, 3); } };`),
+    C('Game of Life', '라이프 게임', 'game of life · cellular automaton · Conway', '규칙 몇 개로 세포가 태어나고 죽습니다.', '콘웨이의 라이프 게임을 배경으로 돌려줘. 커서로 새 세포를 뿌릴 수 있게.',
+      `const C = 48, N = 32; let A = Array.from({ length: C * N }, () => R() < .28 ? 1 : 0), k = 0;
+draw = () => { if (over) { const x = Math.floor(mx / 5), y = Math.floor(my / 5); for (let i = 0; i < 6; i++) A[(x + Math.floor(R() * 5) - 2 + C) % C + (y + Math.floor(R() * 5) - 2 + N) % N * C] = 1; } if (++k % 7) return; A = A.map((v, i) => { const x = i % C, y = Math.floor(i / C); let n = 0; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (a || b) n += A[(x + a + C) % C + (y + b + N) % N * C] ? 1 : 0; return n === 3 || (v && n === 2) ? (v ? v + 1 : 1) : 0; }); if (A.filter(v => v).length < 60) A = A.map(v => v || (R() < .2 ? 1 : 0)); g.fillStyle = '#0f0c17'; g.fillRect(0, 0, W, H); A.forEach((v, i) => { if (v) { g.fillStyle = v > 2 ? '#b39cff' : '#8fe3d0'; g.fillRect(i % C * 5, Math.floor(i / C) * 5, 4, 4); } }); };`),
+    C('Reaction Diffusion', '반응 확산 무늬', 'reaction diffusion · Gray-Scott · organic pattern', '산호 같은 유기적 무늬가 자라납니다.', 'Gray-Scott 반응 확산 시뮬레이션으로 산호나 지문 같은 무늬가 자라나게 해줘.',
+      `const C = 60, N = 40, L = C * N; let A = new Float32Array(L).fill(1), B = new Float32Array(L), A2 = new Float32Array(L), B2 = new Float32Array(L), age = 0;
+const seed = () => { A.fill(1); B.fill(0); for (let s = 0; s < 14; s++) { const x = 3 + Math.floor(R() * (C - 6)), y = 3 + Math.floor(R() * (N - 6)); for (let i = 0; i < 9; i++) B[x + i % 3 + (y + Math.floor(i / 3)) * C] = 1; } age = 0; };
+seed();
+draw = () => { for (let s = 0; s < 6; s++) { for (let y = 0; y < N; y++) for (let x = 0; x < C; x++) { const i = x + y * C, l = (x + C - 1) % C + y * C, r = (x + 1) % C + y * C, u = x + (y + N - 1) % N * C, d = x + (y + 1) % N * C, q = A[i] * B[i] * B[i]; A2[i] = A[i] + (A[l] + A[r] + A[u] + A[d] - 4 * A[i]) * .2 - q + .037 * (1 - A[i]); B2[i] = B[i] + (B[l] + B[r] + B[u] + B[d] - 4 * B[i]) * .1 + q - .097 * B[i]; } let T = A; A = A2; A2 = T; T = B; B = B2; B2 = T; } if (++age > 700) seed(); for (let i = 0; i < L; i++) { const v = Math.min(1, B[i] * 3); g.fillStyle = 'rgb(' + Math.round(15 + v * 128) + ',' + Math.round(12 + v * 215) + ',' + Math.round(23 + v * 185) + ')'; g.fillRect(i % C * 4, Math.floor(i / C) * 4, 4, 4); } };`),
+    C('Lissajous Curves', '리사주 곡선', 'lissajous · harmonic curves · parametric', '두 진동이 겹쳐 고리 모양 곡선이 변합니다.', '두 사인파의 주기를 조금씩 바꿔 가며 리사주 곡선이 부드럽게 변형되는 배경을 그려줘.',
+      `draw = () => { g.fillStyle = '#0f0c17'; g.fillRect(0, 0, W, H); for (let k = 0; k < 5; k++) { g.strokeStyle = 'hsla(' + (170 + k * 35) + ',85%,70%,' + (.9 - k * .15) + ')'; g.beginPath(); for (let a = 0; a <= TAU + .05; a += .04) g.lineTo(W / 2 + Math.sin(a * 3 + t * .5 - k * .12) * 100, H / 2 + Math.sin(a * 4 + mx * .004) * 66); g.stroke(); } };`),
+    C('Cloth Simulation', '천 시뮬레이션', 'cloth simulation · verlet integration · wind', '바람에 나부끼는 천이 커서에 밀립니다.', '위쪽이 고정된 천이 중력과 바람에 흔들리고 커서로 밀면 출렁이는 시뮬레이션을 만들어줘.',
+      `const C = 14, N = 9, S = 13, P = []; for (let y = 0; y < N; y++) for (let x = 0; x < C; x++) { const px = 36 + x * S, py = 14 + y * S; P.push({ x: px, y: py, ox: px, oy: py, pin: !y }); }
+const link = (a, b) => { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, k = (d - S) / d / 2; if (!a.pin) { a.x += dx * k; a.y += dy * k; } if (!b.pin) { b.x -= dx * k; b.y -= dy * k; } };
+draw = () => { for (const p of P) { if (p.pin) continue; const vx = (p.x - p.ox) * .98, vy = (p.y - p.oy) * .98; p.ox = p.x; p.oy = p.y; p.x += vx + Math.sin(t * 1.7 + p.y * .05) * .07; p.y += vy + .18; if (Math.hypot(p.x - mx, p.y - my) < 20) { p.x += (p.x - mx) * .08; p.y += (p.y - my) * .08; } } for (let k = 0; k < 4; k++) P.forEach((p, i) => { if (i % C < C - 1) link(p, P[i + 1]); if (i + C < P.length) link(p, P[i + C]); }); g.clearRect(0, 0, W, H); g.strokeStyle = '#8fe3d0'; g.beginPath(); P.forEach((p, i) => { if (i % C < C - 1) { g.moveTo(p.x, p.y); g.lineTo(P[i + 1].x, P[i + 1].y); } if (i + C < P.length) { g.moveTo(p.x, p.y); g.lineTo(P[i + C].x, P[i + C].y); } }); g.stroke(); };`),
+    C('Wireframe Terrain', '와이어프레임 지형', 'wireframe terrain · synthwave mountains · perspective', '선으로 된 산맥이 앞으로 밀려옵니다.', '선으로만 그린 3D 지형이 화면 앞으로 끝없이 흘러오는 신스웨이브 배경을 만들어줘.',
+      `draw = () => { g.fillStyle = '#0f0c17'; g.fillRect(0, 0, W, H); g.fillStyle = '#ff9ecd'; g.beginPath(); g.arc(W / 2, 54, 30, 0, TAU); g.fill(); const off = t * 2 % 1; for (let j = 15; j >= 0; j--) { const z = j - off + 1, row = Math.floor(t * 2) + j; g.beginPath(); for (let i = -12; i <= 12; i++) { const h = Math.abs(i) < 3 ? 0 : (Math.sin(i * 1.7 + row * .9) + Math.sin(i * .6 - row * .5) + 2) * 17; const X = W / 2 + i * 124 / z, Y = 70 + (130 - h * 3.5) / z; g.lineTo(X, Y); } g.strokeStyle = 'hsl(' + (265 - j * 4) + ' 85% ' + (72 - j * 2.5) + '%)'; g.lineTo(W * 3, H * 3); g.lineTo(-W * 2, H * 3); g.fillStyle = '#0f0c17'; g.fill(); g.stroke(); } };`),
+    C('Caustics', '수중 빛 무늬', 'caustics · underwater light · water pattern', '수영장 바닥처럼 빛 그물이 일렁입니다.', '수영장 바닥에 비치는 물결 빛 그물 무늬가 일렁이게 해줘.',
+      `draw = () => { for (let x = 0; x < W; x += 3) for (let y = 0; y < H; y += 3) { let u = x / 22, v = y / 22; for (let i = 0; i < 2; i++) { const a = u + Math.sin(v + t * .8); v += Math.sin(u * .9 - t * .6); u = a; } const k = Math.pow(1 - Math.abs(Math.sin(u) * Math.sin(v)), 6); g.fillStyle = 'hsl(195 75% ' + (24 + k * 62) + '%)'; g.fillRect(x, y, 3, 3); } };`),
+    C('Spirograph', '스피로그래프', 'spirograph · hypotrochoid · line art', '톱니 자로 그리듯 꽃무늬가 그려집니다.', '스피로그래프처럼 선이 계속 돌며 대칭 꽃무늬를 그려 나가게 해줘.',
+      `let a = 0;
+const pt = s => [W / 2 + 40 * Math.cos(s) + 34 * Math.cos(s * 3.02 / 1.3), H / 2 + 40 * Math.sin(s) - 34 * Math.sin(s * 3.02 / 1.3)];
+draw = () => { g.fillStyle = 'rgba(15,12,23,.006)'; g.fillRect(0, 0, W, H); g.lineWidth = 1; g.strokeStyle = 'hsl(' + (a * 6 % 360) + ' 85% 70%)'; g.beginPath(); for (let i = 0; i <= 14; i++) g.lineTo(...pt(a + i * .05)); g.stroke(); a += .7; };`),
+    C('Dotted Globe', '점 지구본', 'dotted globe · 3D sphere · point cloud', '점으로 만든 지구가 돌아갑니다.', '점 수백 개로 입체 지구본을 만들고 천천히 자전시켜줘. 커서로 기울기를 바꿀 수 있게.',
+      `const P = Array.from({ length: 620 }, (_, i) => { const y = 1 - (i + .5) / 310, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [Math.cos(a) * r, y, Math.sin(a) * r, Math.sin(Math.cos(a) * r * 4) + Math.sin(y * 5 + Math.sin(a) * r * 3) > .25]; });
+draw = () => { g.clearRect(0, 0, W, H); const ry = t * .5, rx = (my - H / 2) / 160, cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx); for (const p of P) { const x = p[0] * cy + p[2] * sy, z = p[2] * cy - p[0] * sy, y = p[1] * cx - z * sx, d = z * cx + p[1] * sx; g.fillStyle = 'rgba(' + (p[3] ? '143,227,208' : '108,95,148') + ',' + (.25 + (d + 1) * .37) + ')'; g.fillRect(W / 2 + x * 68, H / 2 - y * 68, p[3] ? 2.6 : 1.6, p[3] ? 2.6 : 1.6); } };`),
+    C('World Map Arcs', '세계 연결 호', 'world map arcs · connection lines · network', '도시 사이를 빛나는 호가 이어 줍니다.', '점으로 된 지도 위에서 도시와 도시를 잇는 빛나는 곡선이 차례로 날아가게 해줘.',
+      `const L = [[50, 52, 22, 34, 20, 14], [126, 44, 14, 18, 20, 12], [132, 96, 18, 24, 20, 16], [182, 52, 30, 22, 0, 0], [70, 112, 16, 30, 0, 0], [198, 118, 18, 12, 0, 0]], D = []; for (let x = 4; x < W; x += 6) for (let y = 4; y < H; y += 6) if (L.some(l => ((x - l[0]) / l[2]) ** 2 + ((y - l[1]) / l[3]) ** 2 < 1)) D.push([x, y]);
+const C = [[46, 50], [124, 42], [186, 54], [72, 108], [198, 116], [134, 92]];
+draw = () => { g.clearRect(0, 0, W, H); g.fillStyle = '#4a3f6b'; for (const d of D) g.fillRect(d[0], d[1], 2.5, 2.5); for (let i = 0; i < 4; i++) { const n = Math.floor(t / 2 + i / 4), k = (t / 2 + i / 4) % 1, a = C[(n + i) % 6], b = C[(n + i * 2 + 1) % 6], m = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 34]; g.strokeStyle = '#8fe3d0'; g.lineWidth = 1.5; g.beginPath(); for (let u = Math.max(0, k * 1.6 - .6); u <= Math.min(1, k * 1.6); u += .03) g.lineTo((1 - u) * (1 - u) * a[0] + 2 * u * (1 - u) * m[0] + u * u * b[0], (1 - u) * (1 - u) * a[1] + 2 * u * (1 - u) * m[1] + u * u * b[1]); g.stroke(); g.fillStyle = '#ffd479'; g.fillRect(a[0] - 2, a[1] - 2, 4, 4); g.fillRect(b[0] - 2, b[1] - 2, 4, 4); } };`),
+    C('Raindrops On Glass', '유리창 빗방울', 'raindrops · glass · refraction', '유리에 빗방울이 맺혔다 흘러내립니다.', '유리창에 빗방울이 맺히고 커지면 아래로 주르륵 흘러내리게 해줘. 뒤 배경은 흐릿하게.',
+      `const D = Array.from({ length: 46 }, () => ({ x: R() * W, y: R() * H, r: 1.5 + R() * 5, v: 0 }));
+draw = () => { const G = g.createLinearGradient(0, 0, W, H); G.addColorStop(0, '#2a2350'); G.addColorStop(.5, '#6c4bd8'); G.addColorStop(1, '#2a8f7a'); g.fillStyle = G; g.fillRect(0, 0, W, H); for (const d of D) { d.r += .006; if (d.r > 5 && R() < .02) d.v = .5; if (d.v) { d.v += .05; d.y += d.v; g.fillStyle = 'rgba(255,255,255,.1)'; g.fillRect(d.x - d.r / 3, d.y - 22, d.r / 1.5, 20); } if (d.y > H + 6) { d.y = R() * 40; d.x = R() * W; d.r = 1.5 + R() * 2; d.v = 0; } const q = g.createRadialGradient(d.x, d.y + d.r * .4, 0, d.x, d.y, d.r); q.addColorStop(0, 'rgba(255,255,255,.55)'); q.addColorStop(.7, 'rgba(160,220,255,.25)'); q.addColorStop(1, 'rgba(0,0,0,.45)'); g.fillStyle = q; g.beginPath(); g.ellipse(d.x, d.y, d.r, d.r * 1.2, 0, 0, TAU); g.fill(); g.fillStyle = '#fff'; g.fillRect(d.x - d.r * .4, d.y - d.r * .6, 1.5, 1.5); } };`),
+    // ── 글자 ──
+    C('Particle Text', '파티클 글자', 'particle text · text to particles · repel', '글자가 입자로 흩어졌다 다시 모입니다.', '글자를 수천 개의 입자로 그리고 커서를 대면 흩어졌다가 다시 글자로 모이게 해줘.',
+      `g.font = '900 68px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText('HELLO', W / 2, H / 2);
+const px = g.getImageData(0, 0, W, H).data, P = []; for (let y = 0; y < H; y += 4) for (let x = 0; x < W; x += 4) if (px[(y * W + x) * 4 + 3] > 128) P.push({ x: R() * W, y: R() * H, hx: x, hy: y });
+draw = () => { g.clearRect(0, 0, W, H); for (const p of P) { const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy) || 1; if (d < 30) { p.x += dx / d * (30 - d) * .35; p.y += dy / d * (30 - d) * .35; } p.x += (p.hx - p.x) * .09; p.y += (p.hy - p.y) * .09; g.fillStyle = 'hsl(' + (170 + p.hx * .6) + ' 75% 72%)'; g.fillRect(p.x, p.y, 3, 3); } };`),
+    C('ASCII Text', '아스키 글자', 'ASCII text · character art typography', '작은 문자가 모여 큰 글자를 이룹니다.', '큰 단어를 작은 문자들로 채워 아스키 아트처럼 보이게 하고 물결치듯 흔들어줘.',
+      `g.font = '900 78px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('CODE', W / 2, H / 2);
+const px = g.getImageData(0, 0, W, H).data, P = []; for (let y = 4; y < H; y += 7) for (let x = 3; x < W; x += 6) if (px[(y * W + x) * 4 + 3] > 128) P.push([x, y]);
+draw = () => { g.clearRect(0, 0, W, H); g.font = '8px ui-monospace,monospace'; for (const p of P) { const w = Math.sin(p[0] * .05 + t * 3); g.fillStyle = 'hsl(165 70% ' + (65 + w * 20) + '%)'; g.fillText('01<>/{}#*+=$'[Math.floor(p[0] * 7 + p[1] * 3 + t * 6) % 12], p[0], p[1] + w * 4); } };`),
+    C('Warp Text', '휘는 글자', 'warp text · wave distortion · slice', '글자가 커서 근처에서 물결처럼 휘어집니다.', '큰 글자를 세로 조각으로 잘라 커서 근처 조각이 위아래로 휘어 물결치게 해줘.',
+      `const off = document.createElement('canvas'); off.width = W; off.height = H; const o = off.getContext('2d'); o.font = '900 62px system-ui,sans-serif'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#f2eefc'; o.fillText('WARP', W / 2, H / 2);
+draw = () => { g.clearRect(0, 0, W, H); for (let x = 0; x < W; x += 3) { const k = Math.exp(-(((x - mx) / 44) ** 2)); g.drawImage(off, x, 0, 3, H, x, Math.sin(x * .09 - t * 5) * (3 + k * 17), 3, H); } };`),
+    C('Falling Text', '떨어지는 글자', 'falling text · gravity letters · physics', '글자가 중력에 떨어져 바닥에 튕깁니다.', '단어의 글자들이 하나씩 중력에 떨어져 바닥에서 튕기며 쌓이게 해줘.',
+      `let L; const reset = () => { L = [...'GRAVITY'].map((c, i) => ({ c, x: 36 + i * 28, y: -20 - i * 26, vy: 0, a: 0, va: (R() - .5) * .12 })); t0 = null; }; let t0; reset();
+draw = () => { g.clearRect(0, 0, W, H); g.font = '900 32px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; let still = 0; for (const l of L) { l.vy += .35; l.y += l.vy; l.a += l.va; if (l.y > H - 20) { l.y = H - 20; l.vy *= -.45; l.va *= .6; if (Math.abs(l.vy) < 1) still++; } g.save(); g.translate(l.x, l.y); g.rotate(l.a); g.fillStyle = '#ffd479'; g.fillText(l.c, 0, 0); g.restore(); } if (still === L.length) { if (t0 === null) t0 = t; else if (t - t0 > 1.5) reset(); } };`),
+    C('Dot Matrix Sign', '도트 전광판', 'LED dot matrix · scrolling sign · ticker board', '전광판의 점이 켜지며 문구가 흘러갑니다.', 'LED 전광판처럼 동그란 점 격자에 글자가 오른쪽에서 왼쪽으로 흘러가게 해줘.',
+      `const off = document.createElement('canvas'), o = off.getContext('2d', { willReadFrequently: true }); off.width = 190; off.height = 16; o.font = '900 15px system-ui,sans-serif'; o.textBaseline = 'middle'; o.fillText('OPEN 24H ★ HELLO', 2, 9);
+const px = o.getImageData(0, 0, 190, 16).data;
+draw = () => { g.fillStyle = '#0b0910'; g.fillRect(0, 0, W, H); const s = Math.floor(t * 18); for (let x = 0; x < 30; x++) for (let y = 0; y < 16; y++) { const on = px[(y * 190 + (x + s) % 190) * 4 + 3] > 110; g.fillStyle = on ? '#ffd479' : '#2a2438'; g.beginPath(); g.arc(x * 8 + 4, y * 8 + 20, 3, 0, TAU); g.fill(); } };`),
+    C('Text Cursor Trail', '글자 커서 꼬리', 'text cursor · word trail · follow', '커서를 따라 문구가 줄지어 따라옵니다.', '커서를 따라 짧은 문구의 글자들이 뱀처럼 줄지어 따라오게 해줘.',
+      `const P = [...'FOLLOW ME AROUND '].map(c => ({ c, x: W / 2, y: H / 2 }));
+draw = () => { g.clearRect(0, 0, W, H); g.font = '700 16px ui-monospace,monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; let x = mx, y = my; P.forEach((p, i) => { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1; if (d > 11) { p.x = x + dx / d * 11; p.y = y + dy / d * 11; } x = p.x; y = p.y; g.fillStyle = 'hsl(' + (160 + i * 9) + ' 80% 74%)'; g.fillText(p.c, p.x, p.y); }); };`),
+    // ── 이미지 전환 ──
+    C('Pixel Transition', '픽셀 전환', 'pixel transition · mosaic reveal · random cells', '그림이 네모 조각 단위로 바뀝니다.', '한 이미지에서 다음 이미지로 넘어갈 때 네모 칸이 무작위 순서로 채워지며 바뀌게 해줘.',
+      `const art = h => { const c = document.createElement('canvas'); c.width = W; c.height = H; const o = c.getContext('2d'), G = o.createLinearGradient(0, 0, 0, H); G.addColorStop(0, 'hsl(' + h + ' 55% 35%)'); G.addColorStop(1, 'hsl(' + (h + 50) + ' 80% 72%)'); o.fillStyle = G; o.fillRect(0, 0, W, H); o.fillStyle = '#ffd479'; o.beginPath(); o.arc(60 + h % 120, 46, 20, 0, TAU); o.fill(); o.fillStyle = 'hsl(' + h + ' 45% 18%)'; o.beginPath(); o.moveTo(0, H); o.lineTo(70, 80 + h % 40); o.lineTo(130, 130); o.lineTo(190, 70); o.lineTo(W, H); o.fill(); return c; };
+const A = [art(250), art(160), art(330)], O = Array.from({ length: 96 }, (_, i) => [R(), i]).sort((a, b) => a[0] - b[0]).map(a => a[1]);
+draw = () => { const n = Math.floor(t / 2.2), k = Math.min(1, (t / 2.2 % 1) * 2); g.drawImage(A[n % 3], 0, 0); for (let i = 0; i < k * 96; i++) { const x = O[i] % 12 * 20, y = Math.floor(O[i] / 12) * 20; g.drawImage(A[(n + 1) % 3], x, y, 20, 20, x, y, 20, 20); } };`),
+    C('Halftone Reveal', '하프톤 리빌', 'halftone reveal · dot screen · print style', '망점이 커지며 그림이 드러납니다.', '커서 주변만 망점이 커져 그림이 선명하게 드러나고 바깥은 작은 점으로 보이게 해줘.',
+      `draw = () => { g.clearRect(0, 0, W, H); for (let x = 5; x < W; x += 9) for (let y = 5; y < H; y += 9) { const sun = Math.hypot(x - 160, y - 52) < 30, hill = y > 110 + Math.sin(x * .03) * 26, k = Math.max(0, 1 - Math.hypot(x - mx, y - my) / 75); g.fillStyle = sun ? '#ffd479' : hill ? '#8fe3d0' : '#6c4bd8'; g.beginPath(); g.arc(x, y, 1.1 + k * (sun || hill ? 4.4 : 3), 0, TAU); g.fill(); } };`),
+    C('Grid Distortion', '격자 왜곡', 'grid distortion · image warp · tile displacement', '그림의 조각이 커서 방향으로 밀립니다.', '이미지를 격자 조각으로 나눠 커서가 지나간 곳의 조각이 밀렸다가 천천히 돌아오게 해줘.',
+      `const c = document.createElement('canvas'); c.width = W; c.height = H; const o = c.getContext('2d'); o.fillStyle = '#3a2f7c'; o.fillRect(0, 0, W, H); for (let i = 0; i < 12; i++) { o.fillStyle = i % 2 ? '#ff9ecd' : '#8fe3d0'; o.fillRect(i * 20, 0, 6, H); } o.fillStyle = '#fff'; o.font = '900 46px system-ui,sans-serif'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillText('GRID', W / 2, H / 2);
+const P = Array.from({ length: 24 * 16 }, () => [0, 0]); let lx = mx, ly = my;
+draw = () => { const vx = mx - lx, vy = my - ly; lx = mx; ly = my; g.fillStyle = '#3a2f7c'; g.fillRect(0, 0, W, H); P.forEach((p, i) => { const x = i % 24 * 10, y = Math.floor(i / 24) * 10, k = Math.max(0, 1 - Math.hypot(x - mx, y - my) / 45); p[0] = (p[0] + vx * k * .9) * .93; p[1] = (p[1] + vy * k * .9) * .93; g.drawImage(c, x, y, 10, 10, x + p[0], y + p[1], 10.5, 10.5); }); };`),
+    C('Ripple Distortion', '물결 왜곡', 'ripple distortion · water drop · image', '클릭하거나 지나가면 그림에 파문이 번집니다.', '이미지 위를 클릭하면 그 지점에서 동심원 파문이 퍼지며 그림이 굴절되게 해줘.',
+      `const c = document.createElement('canvas'); c.width = W; c.height = H; const o = c.getContext('2d'); for (let y = 0; y < H; y += 16) for (let x = 0; x < W; x += 16) { o.fillStyle = (x + y) / 16 % 2 ? '#6c4bd8' : '#8fe3d0'; o.fillRect(x, y, 16, 16); }
+let cx = W / 2, cy = H / 2, t0 = 0;
+cv.addEventListener('click', () => { cx = mx; cy = my; t0 = t; });
+draw = () => { if (t - t0 > 2) { cx = mx; cy = my; t0 = t; } const age = t - t0; for (let x = 0; x < W; x += 4) for (let y = 0; y < H; y += 4) { const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) || 1, k = Math.exp(-(((d - age * 110) / 22) ** 2)) * Math.sin(d * .35 - age * 14) * 9 * Math.max(0, 1 - age / 2); g.drawImage(c, Math.max(0, Math.min(W - 4, x + dx / d * k)), Math.max(0, Math.min(H - 4, y + dy / d * k)), 4, 4, x, y, 4, 4); } };`),
+    C('Kaleidoscope', '만화경', 'kaleidoscope · mirror symmetry · rotation', '거울 대칭 무늬가 계속 바뀝니다.', '도형 몇 개를 12조각으로 거울 반사해 만화경처럼 계속 변하는 무늬를 만들어줘.',
+      `draw = () => { g.fillStyle = '#0f0c17'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'lighter'; for (let s = 0; s < 12; s++) { g.save(); g.translate(W / 2, H / 2); g.rotate(s * TAU / 12 + t * .15); if (s % 2) g.scale(1, -1); for (let i = 0; i < 5; i++) { g.fillStyle = 'hsla(' + (i * 70 + t * 25) + ',85%,60%,.45)'; const r = 20 + i * 13 + Math.sin(t + i) * 10; g.beginPath(); g.arc(r, 8 + Math.sin(t * 1.4 + i * 2) * 9, 4 + i, 0, TAU); g.fill(); g.fillRect(r - 8, Math.cos(t + i) * 14, 14, 3); } g.restore(); } g.globalCompositeOperation = 'source-over'; };`),
+    C('Slit Scan', '슬릿 스캔', 'slit scan · time displacement · stretch', '줄마다 시간이 달라 형태가 늘어집니다.', '가로줄마다 시간차를 둬서 도형이 젤리처럼 길게 늘어지며 움직이는 슬릿 스캔 효과를 만들어줘.',
+      `draw = () => { g.fillStyle = '#0f0c17'; g.fillRect(0, 0, W, H); for (let y = 0; y < H; y += 3) { const u = t - y * .012, x = W / 2 + Math.sin(u * 2.2) * 66, dy = y - H / 2; if (Math.abs(dy) < 58) { const w = Math.sqrt(58 * 58 - dy * dy); g.fillStyle = 'hsl(' + (u * 70 % 360) + ' 80% 66%)'; g.fillRect(x - w * .8, y, w * 1.6, 2.4); } } };`),
+    // ── 글자(DOM) ──
+    E('Curved Loop', '곡선 마퀴', 'curved loop · textPath · marquee', '글자가 곡선을 따라 끝없이 흐릅니다.', '문장이 아래로 휘어진 곡선을 따라 끝없이 흘러가게 SVG textPath로 만들어줘.',
+      `<svg class="§" viewBox="0 0 240 120" role="img" aria-label="곡선을 따라 흐르는 글자"><path id="§-p" d="M-20 40Q120 140 260 40" fill="none"/><text><textPath href="#§-p">STAY CURIOUS ✦ STAY CURIOUS ✦ STAY CURIOUS ✦</textPath></text></svg>`,
+      `.§{width:250px;height:125px;fill:#8fe3d0;font:800 22px system-ui,sans-serif}`,
+      `const p = el.querySelector('textPath'); let x = 0; const step = () => { if (!el.isConnected) return; x = (x - .8) % 190; p.setAttribute('startOffset', x); requestAnimationFrame(step); }; if (!still) requestAnimationFrame(step);`),
+    E('Depth Text', '깊이 글자', 'depth text · layered 3D typography · translateZ', '겹겹이 쌓인 글자가 입체로 흔들립니다.', '같은 글자를 여러 겹 translateZ로 쌓아 두께 있는 3D 글자를 만들고 좌우로 천천히 돌려줘.',
+      `<div class="§" role="img" aria-label="DEEP">${Array.from({ length: 10 }, (_, i) => `<b style="--i:${i}" aria-hidden="true">DEEP</b>`).join('')}</div>`,
+      `.§{position:relative;width:220px;height:80px;transform-style:preserve-3d;animation:§-a 4s ease-in-out infinite alternate}
+.§ b{position:absolute;inset:0;display:grid;place-items:center;color:hsl(262 60% calc(78% - var(--i) * 5%));font:900 58px/1 system-ui,sans-serif;transform:translateZ(calc(var(--i) * -4px))}
+.§ b:first-child{color:#fff}
+@keyframes §-a{from{transform:perspective(500px) rotateY(-32deg) rotateX(8deg)}to{transform:perspective(500px) rotateY(32deg) rotateX(-8deg)}}`),
+    E('Fold Text', '접히는 글자', 'fold text · rotateX letters · unfold', '글자가 종이처럼 접혔다 펼쳐집니다.', '글자가 위에서부터 종이 접듯 펼쳐지며 하나씩 나타나게 해줘.',
+      `<p class="§" aria-label="UNFOLD">${[...'UNFOLD'].map((c, i) => `<span style="--i:${i}" aria-hidden="true">${c}</span>`).join('')}</p>`,
+      `.§{display:flex;margin:0;perspective:300px;color:#ffd479;font:900 46px/1 system-ui,sans-serif}
+.§ span{display:inline-block;transform-origin:top;animation:§-a 3s calc(var(--i) * .12s) cubic-bezier(.2,.9,.3,1.3) infinite backwards}
+@keyframes §-a{0%{transform:rotateX(-100deg);opacity:0}25%,75%{transform:none;opacity:1}100%{transform:rotateX(90deg);opacity:0}}`),
+    E('Image Filled Text', '이미지 채운 글자', 'video text · background-clip text · masked heading', '글자 안에서 풍경이 움직입니다.', '큰 제목 글자 안에만 움직이는 그림이 보이게 background-clip: text로 마스크해줘.',
+      `<h3 class="§">OCEAN</h3>`,
+      `.§{margin:0;color:transparent;font:900 62px/1.1 system-ui,sans-serif;background:radial-gradient(circle at 30% 40%,#fff 0 6%,transparent 22%),radial-gradient(circle at 70% 60%,#8fe3d0 0 12%,transparent 35%),linear-gradient(120deg,#1d4e89,#6c4bd8,#ff9ecd,#1d4e89);background-size:120% 160%,90% 140%,300% 100%;-webkit-background-clip:text;background-clip:text;animation:§-a 6s linear infinite}
+@keyframes §-a{50%{background-position:100% 100%,0 80%,100% 0}100%{background-position:0 0,0 0,300% 0}}`),
+    E('Melting Text', '녹아내리는 글자', 'melting text · dripping · SVG goo filter', '글자 아래로 물방울이 맺혀 떨어집니다.', '글자가 녹아내리듯 아래로 방울이 늘어지다 떨어지게 SVG goo 필터로 만들어줘.',
+      `<div class="§" role="img" aria-label="MELT"><svg width="0" height="0" aria-hidden="true"><filter id="§-f"><feGaussianBlur stdDeviation="4"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -9"/></filter></svg><div aria-hidden="true"><b>MELT</b>${[18, 52, 90, 122, 160].map((x, i) => `<i style="left:${x}px;--d:${i * -0.53}s"></i>`).join('')}</div></div>`,
+      `.§{width:190px;height:130px}
+.§ svg{position:absolute}
+.§>div{position:relative;height:100%;filter:url(#§-f)}
+.§ b{display:block;color:#ff9ecd;font:900 62px/70px system-ui,sans-serif;text-align:center}
+.§ i{position:absolute;top:46px;width:13px;height:16px;border-radius:50%;background:#ff9ecd;animation:§-a 2.6s var(--d) cubic-bezier(.6,0,1,.6) infinite}
+@keyframes §-a{0%{transform:scale(.5)}45%{transform:translateY(12px) scaleY(1.6)}100%{transform:translateY(80px) scale(.6)}}`),
+    E('Pointer Highlight', '포인터 강조', 'pointer highlight · selection box · cursor', '커서가 와서 단어에 테두리를 그려 줍니다.', '문장 속 핵심 단어에 커서 아이콘이 따라 내려오며 사각 테두리가 그려지게 해줘.',
+      `<p class="§">Design <span>matters<i></i><em aria-hidden="true">➤</em></span> most</p>`,
+      `.§{margin:0;color:#f2eefc;font:800 24px/1 system-ui,sans-serif}
+.§ span{position:relative;display:inline-block;padding:2px 6px;color:#8fe3d0}
+.§ i{position:absolute;left:0;top:0;border:2px solid #8fe3d0;border-radius:4px;animation:§-box 3s ease-out infinite}
+.§ em{position:absolute;color:#ffd479;font-size:18px;font-style:normal;rotate:-135deg;animation:§-cur 3s ease-out infinite}
+@keyframes §-box{0%,10%{width:0;height:0}45%,85%{width:100%;height:100%}100%{width:100%;height:100%;opacity:0}}
+@keyframes §-cur{0%,10%{left:0;top:0}45%,100%{left:100%;top:100%}}`),
+    E('Cylinder Text', '원통 글자', 'cylinder text · 3D word ring · rotateX', '단어들이 원통 위를 돌듯 굴러갑니다.', '단어 목록을 원통에 두른 것처럼 rotateX로 배치하고 계속 굴러가게 해줘.',
+      `<div class="§"><ul aria-label="design build ship grow learn play">${['DESIGN', 'BUILD', 'SHIP', 'GROW', 'LEARN', 'PLAY', 'MAKE', 'SHARE'].map((w, i) => `<li style="--i:${i}">${w}</li>`).join('')}</ul></div>`,
+      `.§{width:220px;height:150px;overflow:hidden;perspective:500px;-webkit-mask:linear-gradient(transparent,#000 35% 65%,transparent);mask:linear-gradient(transparent,#000 35% 65%,transparent)}
+.§ ul{position:relative;height:100%;margin:0;padding:0;list-style:none;transform-style:preserve-3d;animation:§-a 9s linear infinite}
+.§ li{position:absolute;left:0;right:0;top:50%;margin-top:-18px;color:#f2eefc;font:900 32px/36px system-ui,sans-serif;text-align:center;backface-visibility:hidden;transform:rotateX(calc(var(--i) * 45deg)) translateZ(68px)}
+@keyframes §-a{to{transform:rotateX(-360deg)}}`),
+    // ── 갤러리·이미지 ──
+    E('Dome Gallery', '돔 갤러리', 'dome gallery · sphere images · 3D', '사진 타일이 반구 안쪽을 채우며 돕니다.', '이미지 타일을 구의 표면에 배치해 돔처럼 보이게 하고 천천히 회전시켜줘.',
+      `<div class="§"><ul aria-label="돔 갤러리">${Array.from({ length: 36 }, (_, i) => `<li style="--x:${(Math.floor(i / 12) - 1) * -26}deg;--y:${(i % 12) * 30}deg;--h:${i * 23 % 360}"></li>`).join('')}</ul></div>`,
+      `.§{display:grid;place-items:center;width:240px;height:160px;overflow:hidden;perspective:420px}
+.§ ul{position:relative;width:44px;height:40px;margin:0;padding:0;list-style:none;transform-style:preserve-3d;animation:§-a 14s linear infinite}
+.§ li{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,hsl(var(--h) 70% 70%),hsl(var(--h) 55% 35%));backface-visibility:hidden;transform:rotateY(var(--y)) rotateX(var(--x)) translateZ(92px)}
+@keyframes §-a{from{transform:rotateX(-8deg) rotateY(0)}to{transform:rotateX(-8deg) rotateY(360deg)}}`),
+    E('Infinite Canvas', '무한 캔버스', 'infinite canvas · drag to pan · tiled gallery', '끌면 끝없이 이어지는 갤러리입니다.', '타일 갤러리를 어느 방향으로든 끌 수 있고 끝없이 반복되게 해줘. 방향키로도 움직이게.',
+      `<div class="§" tabindex="0" aria-label="끌어서 둘러보는 갤러리">${Array.from({ length: 30 }, (_, i) => `<i style="--h:${i * 47 % 360}"></i>`).join('')}</div>`,
+      `.§{position:relative;width:240px;height:160px;overflow:hidden;border-radius:14px;cursor:grab;touch-action:none}
+.§:active{cursor:grabbing}
+.§ i{position:absolute;left:0;top:0;width:52px;height:64px;border-radius:8px;background:radial-gradient(circle at 60% 35%,#fff9 0 8px,transparent 9px),linear-gradient(160deg,hsl(var(--h) 65% 65%),hsl(var(--h) 50% 28%))}`,
+      `const T = [...el.children]; let x = 0, y = 0, drag = null, auto = !still; const draw = () => T.forEach((t, i) => { const c = i % 6, r = Math.floor(i / 6); t.style.transform = 'translate(' + ((((c * 60 + x) % 360) + 360) % 360 - 60) + 'px,' + ((((r * 72 + y + (c % 2) * 36) % 360) + 360) % 360 - 72) + 'px)'; }); el.addEventListener('pointerdown', e => { e.stopPropagation(); drag = [e.clientX - x, e.clientY - y]; el.setPointerCapture(e.pointerId); auto = false; }); el.addEventListener('pointermove', e => { if (!drag) return; x = e.clientX - drag[0]; y = e.clientY - drag[1]; draw(); }); el.addEventListener('pointerup', () => drag = null); el.addEventListener('keydown', e => { const k = { ArrowLeft: [30, 0], ArrowRight: [-30, 0], ArrowUp: [0, 30], ArrowDown: [0, -30] }[e.key]; if (!k) return; e.preventDefault(); auto = false; x += k[0]; y += k[1]; draw(); }); const step = () => { if (!el.isConnected) return; if (auto) { x -= .3; y -= .2; draw(); } requestAnimationFrame(step); }; draw(); requestAnimationFrame(step);`),
+    E('Flying Posters', '날아오는 포스터', 'flying posters · curved scroll · 3D posters', '포스터가 휘며 위로 날아갑니다.', '포스터들이 3D로 기울어진 채 아래에서 위로 휘어 지나가는 효과를 만들어줘.',
+      `<div class="§" role="img" aria-label="날아가는 포스터">${['NOVA', 'ECHO', 'LUMA', 'ORBIT'].map((w, i) => `<i style="--i:${i};--h:${i * 80 + 190}">${w}</i>`).join('')}</div>`,
+      `.§{position:relative;width:220px;height:170px;overflow:hidden;perspective:400px}
+.§ i{position:absolute;left:55px;top:25px;display:grid;place-items:end center;width:110px;height:120px;padding-bottom:10px;box-sizing:border-box;border-radius:10px;background:linear-gradient(150deg,hsl(var(--h) 75% 68%),hsl(var(--h) 55% 30%));color:#fff;font:900 18px system-ui,sans-serif;animation:§-a 8s calc(var(--i) * -2s) linear infinite}
+@keyframes §-a{from{transform:translateY(190px) translateZ(-90px) rotateX(-55deg)}50%{transform:translateZ(40px) rotateX(0)}to{transform:translateY(-190px) translateZ(-90px) rotateX(55deg)}}`),
+    E('3D Marquee', '3D 마퀴 월', '3D marquee · tilted image wall · columns', '기울어진 이미지 벽이 열마다 엇갈려 흐릅니다.', '이미지 열 여러 개를 3D로 비스듬히 눕히고 열마다 위아래 반대로 흐르게 해줘.',
+      `<div class="§" role="img" aria-label="기울어진 이미지 벽"><div>${Array.from({ length: 4 }, (_, c) => `<ul>${Array.from({ length: 8 }, (_, i) => `<li style="--h:${(c * 90 + (i % 4) * 35) % 360}"></li>`).join('')}</ul>`).join('')}</div></div>`,
+      `.§{width:250px;height:175px;overflow:hidden;border-radius:14px;perspective:600px}
+.§>div{display:flex;gap:8px;justify-content:center;transform:rotateX(45deg) rotateZ(-30deg) translateY(-90px)}
+.§ ul{display:grid;gap:8px;margin:0;padding:0;list-style:none;animation:§-a 8s linear infinite}
+.§ ul:nth-child(even){animation-direction:reverse}
+.§ li{width:64px;height:50px;border-radius:8px;background:linear-gradient(160deg,hsl(var(--h) 70% 68%),hsl(var(--h) 50% 32%))}
+@keyframes §-a{to{transform:translateY(calc(-50% - 4px))}}`),
+    E('Orbit Images', '공전 이미지', 'orbit images · elliptical path · offset-path', '사진들이 타원 궤도를 따라 돕니다.', '작은 이미지들이 타원 궤도를 따라 일정 간격으로 도는 효과를 만들어줘.',
+      `<div class="§" role="img" aria-label="궤도를 도는 이미지">${Array.from({ length: 7 }, (_, i) => `<i style="--i:${i};--h:${i * 51}"></i>`).join('')}<b>ORBIT</b></div>`,
+      `.§{position:relative;width:240px;height:160px}
+.§ i{position:absolute;left:0;top:0;width:38px;height:38px;border-radius:10px;background:linear-gradient(150deg,hsl(var(--h) 80% 72%),hsl(var(--h) 55% 40%));offset-path:path("M20 80C20 40 65 20 120 20S220 40 220 80S175 140 120 140S20 120 20 80");offset-rotate:0deg;offset-distance:calc(var(--i) * 14.2857%);animation:§-a 9s calc(var(--i) * -1.2857s) linear infinite}
+.§ b{position:absolute;inset:0;display:grid;place-items:center;color:#f2eefc;font:900 22px system-ui,sans-serif;letter-spacing:.2em}
+@keyframes §-a{from{offset-distance:0%}to{offset-distance:100%}}`),
+    E('Bounce Cards', '통통 카드 펼침', 'bounce cards · elastic fan · hover spread', '겹친 카드가 통 튀며 펼쳐집니다.', '겹쳐진 사진 카드들이 탄성 있게 튀어나오며 부채꼴로 펼쳐지고, 올린 카드는 바로 서게 해줘.',
+      `<div class="§"><i tabindex="0"></i><i tabindex="0"></i><i tabindex="0"></i><i tabindex="0"></i><i tabindex="0"></i></div>`,
+      `.§{position:relative;width:240px;height:130px}
+.§ i{position:absolute;left:84px;top:18px;width:72px;height:92px;border:4px solid #fff;border-radius:10px;box-sizing:border-box;cursor:pointer;background:linear-gradient(160deg,var(--c),#2e2642);transform:translateX(var(--x)) rotate(var(--r));animation:§-a .8s var(--d) cubic-bezier(.3,1.8,.5,1) backwards;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.§ i:hover,.§ i:focus-visible{z-index:1;transform:translateX(var(--x)) translateY(-10px) scale(1.12)}
+.§ i:nth-child(1){--x:-78px;--r:-14deg;--d:0s;--c:#8fe3d0}.§ i:nth-child(2){--x:-39px;--r:7deg;--d:.08s;--c:#b39cff}.§ i:nth-child(3){--x:0px;--r:-4deg;--d:.16s;--c:#ff9ecd}.§ i:nth-child(4){--x:39px;--r:10deg;--d:.24s;--c:#ffd479}.§ i:nth-child(5){--x:78px;--r:-9deg;--d:.32s;--c:#7cc4ff}
+@keyframes §-a{from{transform:scale(0)}}`),
+    E('Card Swap', '카드 순환 교체', 'card swap · stacked windows · cycle', '맨 앞 카드가 떨어졌다 맨 뒤로 갑니다.', '비스듬히 겹친 카드 더미에서 맨 앞 카드가 아래로 빠졌다가 맨 뒤로 가는 동작을 반복해줘.',
+      `<div class="§"><i>Reliable</i><i>Smooth</i><i>Custom</i></div>`,
+      `.§{position:relative;width:220px;height:150px;perspective:700px}
+.§ i{position:absolute;left:30px;top:52px;width:140px;height:84px;padding:10px 12px;box-sizing:border-box;border:1px solid #6c5f94;border-radius:12px;background:#1d1729;color:#f2eefc;font:700 14px system-ui,sans-serif;font-style:normal;transform:translate(calc(var(--p,0) * 20px),calc(var(--p,0) * -20px)) translateZ(calc(var(--p,0) * -50px)) skewY(5deg);transition:transform .6s cubic-bezier(.6,-.2,.3,1.3)}`,
+      `let order = [...el.children]; const place = () => order.forEach((c, i) => { c.style.setProperty('--p', i); c.style.zIndex = 9 - i; }); place(); const id = every(() => { if (!el.isConnected) return clearInterval(id); const f = order[0]; f.style.transform = 'translateY(120px) skewY(5deg)'; setTimeout(() => { order.push(order.shift()); f.style.transform = ''; place(); }, 550); }, 2200);`),
+    E('Grid Motion', '기울어진 그리드 흐름', 'grid motion · rotated rows · mouse parallax', '기울어진 타일 줄이 마우스에 따라 어긋나 움직입니다.', '기울어진 타일 격자의 줄들이 마우스 가로 위치에 따라 서로 반대로 미끄러지게 해줘.',
+      `<div class="§" role="img" aria-label="움직이는 타일 격자"><div>${Array.from({ length: 4 }, (_, r) => `<p>${Array.from({ length: 7 }, (_, i) => `<i style="--h:${(r * 70 + i * 33) % 360}"></i>`).join('')}</p>`).join('')}</div></div>`,
+      `.§{width:250px;height:170px;overflow:hidden;border-radius:14px}
+.§>div{display:grid;gap:8px;justify-content:center;transform:rotate(-15deg) translateY(-30px)}
+.§ p{display:flex;gap:8px;margin:0;transform:translateX(var(--x,0px));transition:transform .6s ease-out}
+.§ i{width:66px;height:46px;border-radius:8px;background:linear-gradient(150deg,hsl(var(--h) 60% 55%),hsl(var(--h) 45% 24%))}`,
+      `const R = el.querySelectorAll('p'); const move = k => R.forEach((r, i) => r.style.setProperty('--x', (k * (i % 2 ? -90 : 90)) + 'px')); el.addEventListener('pointermove', e => { const b = el.getBoundingClientRect(); move((e.clientX - b.left) / b.width - .5); }); let s = 1; const id = every(() => { if (!el.isConnected) return clearInterval(id); if (!el.matches(':hover')) move((s = -s) * .4); }, 1400);`),
+    E('Morph Slider', '모프 슬라이더', 'morph slider · clip-path transition · hero slider', '다음 장면이 원 모양에서 번져 나옵니다.', '슬라이드가 넘어갈 때 다음 이미지가 clip-path 원에서 커지며 덮이게 해줘.',
+      `<div class="§" role="img" aria-label="자동으로 넘어가는 슬라이드"><i>SPRING</i><i>SUMMER</i><i>AUTUMN</i></div>`,
+      `.§{position:relative;width:240px;height:150px;overflow:hidden;border-radius:14px}
+.§ i{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:900 30px system-ui,sans-serif;font-style:normal;letter-spacing:.15em;animation:§-a 6s calc(var(--d) * -1) cubic-bezier(.7,0,.3,1) infinite}
+.§ i:nth-child(1){--d:0s;background:linear-gradient(150deg,#8fe3d0,#2a8f7a)}.§ i:nth-child(2){--d:4s;background:linear-gradient(150deg,#7cc4ff,#1d4e89)}.§ i:nth-child(3){--d:2s;background:linear-gradient(150deg,#ffd479,#c0502a)}
+@keyframes §-a{0%{clip-path:circle(0 at 80% 80%);z-index:3}15%,33%{clip-path:circle(150% at 80% 80%);z-index:3}33.1%,66%{clip-path:circle(150% at 80% 80%);z-index:2}66.1%,100%{clip-path:circle(150% at 80% 80%);z-index:1}}`),
+    E('Blinds Transition', '블라인드 전환', 'blinds transition · slats reveal · stagger', '가로 살이 차례로 뒤집히며 장면이 바뀝니다.', '블라인드 살처럼 나뉜 조각이 차례로 뒤집히며 다음 이미지로 바뀌게 해줘.',
+      `<div class="§" role="img" aria-label="블라인드로 바뀌는 장면">${Array.from({ length: 8 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>`,
+      `.§{display:grid;width:230px;height:152px;perspective:500px}
+.§ i{height:19px;background-size:230px 152px;background-position:0 calc(var(--i) * -19px);animation:§-a 4s calc(var(--i) * .08s) ease-in-out infinite both}
+@keyframes §-a{0%,35%{transform:rotateX(0);background-image:radial-gradient(circle at 70% 30%,#ffd479 0 22px,transparent 23px),linear-gradient(#6c4bd8,#ff9ecd)}42.5%{transform:rotateX(90deg)}50%,85%{transform:rotateX(0);background-image:radial-gradient(circle at 30% 65%,#f2eefc 0 26px,transparent 27px),linear-gradient(#0f2a3f,#2a8f7a)}92.5%{transform:rotateX(90deg)}100%{transform:rotateX(0);background-image:radial-gradient(circle at 70% 30%,#ffd479 0 22px,transparent 23px),linear-gradient(#6c4bd8,#ff9ecd)}}`),
+    E('RGB Shift Hover', 'RGB 분리 호버', 'chromatic image · RGB split · hover glitch', '올리면 색 채널이 어긋나 번집니다.', '이미지에 마우스를 올리면 빨강·초록·파랑 레이어가 서로 어긋나며 색 번짐이 생기게 해줘.',
+      `<div class="§" tabindex="0" role="img" aria-label="색이 분리되는 그림"><i></i><i></i><i></i></div>`,
+      `.§{position:relative;isolation:isolate;width:220px;height:150px;border-radius:14px;background:#000;cursor:pointer}
+.§ i{position:absolute;inset:14px;border-radius:10px;background:radial-gradient(circle at 68% 30%,var(--c) 0 20px,transparent 21px),linear-gradient(158deg,transparent 56%,var(--c) 57%);mix-blend-mode:screen;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.§ i:nth-child(1){--c:#f00;transform:translate(-4px,1px)}.§ i:nth-child(2){--c:#0f0}.§ i:nth-child(3){--c:#00f;transform:translate(4px,-1px)}
+.§:hover i:nth-child(1),.§:focus-visible i:nth-child(1){transform:translate(-12px,3px)}
+.§:hover i:nth-child(3),.§:focus-visible i:nth-child(3){transform:translate(12px,-3px)}`),
+    E('Duotone Hover', '듀오톤 호버', 'duotone · color grade · mix-blend-mode', '흑백 두 색 톤이 올리면 원색으로 돌아옵니다.', '사진을 두 가지 색 톤으로 보이게 하고 마우스를 올리면 원래 색으로 돌아오게 해줘.',
+      `<figure class="§" tabindex="0" aria-label="두 가지 색 톤의 풍경"><i></i></figure>`,
+      `.§{position:relative;isolation:isolate;width:220px;height:150px;margin:0;overflow:hidden;border-radius:14px;cursor:pointer}
+.§ i{position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,#ffd479 0 14%,transparent 15%),linear-gradient(165deg,transparent 55%,#2a8f7a 56%),linear-gradient(#7cc4ff,#ff9ecd);filter:grayscale(1) contrast(1.2);transition:filter .5s}
+.§::before,.§::after{content:"";position:absolute;inset:0;z-index:1;transition:opacity .5s}
+.§::before{background:#6c4bd8;mix-blend-mode:multiply}
+.§::after{background:#ff7a4d;mix-blend-mode:screen;opacity:.45}
+.§:hover::before,.§:hover::after,.§:focus-visible::before,.§:focus-visible::after{opacity:0}
+.§:hover i,.§:focus-visible i{filter:none}`),
+    E('Sticker Peel', '스티커 떼기', 'sticker peel · page curl corner · hover', '올리면 스티커 모서리가 들립니다.', '둥근 스티커에 마우스를 올리면 모서리가 말려 올라가며 떼어지는 것처럼 보이게 해줘.',
+      `<div class="§" tabindex="0"><b>NEW!</b><i></i></div>`,
+      `.§{--c:0px;position:relative;width:130px;height:130px;cursor:pointer;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.§ b{position:absolute;inset:0;display:grid;place-items:center;border-radius:16px;background:#ffd479;color:#14101f;font:900 28px system-ui,sans-serif;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%);transition:clip-path .4s}
+.§ i{position:absolute;right:0;bottom:0;width:var(--c);height:var(--c);border-radius:12px 0 16px;background:linear-gradient(135deg,#fff 0,#e8d9a8 50%,transparent 51%);transition:width .4s,height .4s}
+.§:hover,.§:focus-visible{--c:52px}`),
+    E('Paper Shredder', '문서 파쇄', 'shredder · strips falling · delete animation', '종이가 파쇄기에 들어가 조각조각 떨어집니다.', '삭제할 때 문서가 파쇄기 안으로 들어가고 아래로 가는 조각들이 흩어져 나오게 해줘.',
+      `<div class="§" role="img" aria-label="파쇄되는 문서"><div class="in"><b></b></div><div class="bar">SHRED</div><div class="out">${Array.from({ length: 9 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div></div>`,
+      `.§{width:180px;height:180px}
+.§ .in{height:74px;overflow:hidden}
+.§ .in b{display:block;width:108px;height:74px;margin:0 auto;border-radius:6px 6px 0 0;background:repeating-linear-gradient(#f2eefc 0 9px,#a59bc2 9px 12px);animation:§-in 3s linear infinite}
+.§ .bar{position:relative;z-index:1;padding:8px;border-radius:10px;background:#3a3152;color:#8fe3d0;font:800 12px system-ui;text-align:center;letter-spacing:.3em}
+.§ .out{display:flex;justify-content:center;gap:3px;height:74px;overflow:hidden}
+.§ .out i{width:9px;height:74px;background:repeating-linear-gradient(#f2eefc 0 9px,#a59bc2 9px 12px);animation:§-out 3s calc(var(--i) * 30ms) ease-in infinite both}
+@keyframes §-in{0%,10%{transform:none}70%,100%{transform:translateY(100%)}}
+@keyframes §-out{0%,12%{transform:translateY(-100%)}70%{transform:none;opacity:1}100%{transform:translate(calc((var(--i) - 4) * 5px),60px) rotate(calc((var(--i) - 4) * 7deg));opacity:0}}`),
+    E('Hover Image List', '호버 이미지 목록', 'hover image preview list · portfolio menu', '항목에 올리면 옆에 미리보기 그림이 뜹니다.', '작품 목록에서 항목에 마우스를 올리면 해당 이미지가 커서를 따라 나타나게 해줘.',
+      `<div class="§"><ul><li tabindex="0" data-h="260">Aurora</li><li tabindex="0" data-h="160">Meadow</li><li tabindex="0" data-h="20">Canyon</li></ul><i aria-hidden="true"></i></div>`,
+      `.§{position:relative;width:240px}
+.§ ul{margin:0;padding:0;list-style:none}
+.§ li{padding:10px 4px;border-bottom:1px solid #2e2642;color:#a59bc2;font:800 24px/1 system-ui,sans-serif;cursor:pointer;transition:color .2s,padding .3s}
+.§ li:hover,.§ li.on{color:#fff;padding-left:14px}
+.§ i{position:absolute;left:0;top:0;width:80px;height:100px;border-radius:10px;pointer-events:none;opacity:0;rotate:8deg;background:radial-gradient(circle at 60% 30%,#fff9 0 11px,transparent 12px),linear-gradient(160deg,hsl(var(--h,260) 75% 68%),hsl(var(--h,260) 55% 30%));transform:translate(var(--x,150px),var(--y,0px));transition:transform .3s ease-out,opacity .2s}`,
+      `const i = el.querySelector('i'), L = [...el.querySelectorAll('li')]; let n = 0; const show = (li, x, y) => { L.forEach(l => l.classList.toggle('on', l === li)); i.style.opacity = 1; i.style.setProperty('--h', li.dataset.h); i.style.setProperty('--x', x + 'px'); i.style.setProperty('--y', y + 'px'); }; L.forEach(li => { li.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); show(li, e.clientX - r.left + 14, e.clientY - r.top - 50); }); li.addEventListener('focus', () => show(li, 150, li.offsetTop - 30)); }); const id = every(() => { if (!el.isConnected) return clearInterval(id); if (el.matches(':hover,:focus-within')) return; const li = L[n++ % 3]; show(li, 146, li.offsetTop - 28); }, 1300);`),
+    E('Mask Cursor Reveal', '커서 마스크 리빌', 'SVG mask effect · cursor reveal · hidden layer', '커서 자리의 원 안에서 숨은 문구가 보입니다.', '커서를 따라다니는 원형 마스크 안에서만 다른 문구와 배경이 보이게 해줘.',
+      `<div class="§"><p>보이는 것</p><p class="top" aria-hidden="true">숨은 진심</p></div>`,
+      `.§{position:relative;width:240px;height:150px;overflow:hidden;border-radius:14px;cursor:none}
+.§ p{position:absolute;inset:0;display:grid;place-items:center;margin:0;background:#241d33;color:#6c5f94;font:900 34px system-ui,sans-serif}
+.§ .top{background:#8fe3d0;color:#14101f;clip-path:circle(var(--r,42px) at var(--x,50%) var(--y,50%))}`,
+      `let over = false; const set = (x, y) => { el.style.setProperty('--x', x + 'px'); el.style.setProperty('--y', y + 'px'); }; el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); over = true; set(e.clientX - r.left, e.clientY - r.top); }); el.addEventListener('pointerleave', () => over = false); const step = now => { if (!el.isConnected) return; if (!over) set(120 + Math.cos(now / 900) * 80, 75 + Math.sin(now / 600) * 35); requestAnimationFrame(step); }; set(70, 75); if (!still) requestAnimationFrame(step);`),
+    E('Film Strip', '필름 스트립', 'film strip · reel gallery · sprocket holes', '구멍 뚫린 필름이 가로로 감깁니다.', '영화 필름처럼 위아래 구멍이 있는 띠에 사진을 넣고 계속 옆으로 흐르게 해줘.',
+      `<div class="§" role="img" aria-label="흐르는 필름"><div>${Array.from({ length: 10 }, (_, i) => `<i style="--h:${(i % 5) * 68}"></i>`).join('')}</div></div>`,
+      `.§{width:250px;overflow:hidden;rotate:-6deg;background:#050308}
+.§>div{display:flex;width:max-content;padding:14px 0;background:repeating-linear-gradient(90deg,transparent 0 5px,#d9d2ee 5px 13px) 0 4px/18px 6px repeat-x,repeating-linear-gradient(90deg,transparent 0 5px,#d9d2ee 5px 13px) 0 100%/18px 10px repeat-x;animation:§-a 7s linear infinite}
+.§ i{width:76px;height:58px;margin:0 4px;border-radius:4px;background:radial-gradient(circle at 65% 35%,#fff9 0 8px,transparent 9px),linear-gradient(160deg,hsl(var(--h) 70% 65%),hsl(var(--h) 50% 28%))}
+@keyframes §-a{to{transform:translateX(-50%)}}`),
+    // ── 내비게이션 ──
+    E('Staggered Menu', '순차 등장 메뉴', 'staggered menu · panel slide · nav reveal', '패널이 겹겹이 밀려온 뒤 메뉴가 차례로 올라옵니다.', '메뉴 버튼을 누르면 색 패널이 겹으로 밀려 들어오고 항목이 하나씩 올라오게 해줘.',
+      `<div class="§"><button aria-expanded="true">메뉴</button><i></i><i></i><nav><a href="#">Work</a><a href="#">About</a><a href="#">Contact</a></nav></div>`,
+      `.§{position:relative;width:240px;height:170px;overflow:hidden;border-radius:14px;background:#241d33}
+.§ button{position:absolute;z-index:2;right:10px;top:10px;padding:6px 14px;border:0;border-radius:99px;background:#f2eefc;color:#14101f;font:700 12px system-ui;cursor:pointer}
+.§ i,.§ nav{position:absolute;inset:0 0 0 30%;transform:translateX(101%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.§ i{background:#6c4bd8}.§ i+i{background:#ff9ecd;transition-delay:.07s}
+.§ nav{display:flex;flex-direction:column;justify-content:center;padding-left:18px;background:#0f0c17;transition-delay:.14s}
+.§ a{color:#f2eefc;font:900 24px/1.45 system-ui,sans-serif;text-decoration:none;opacity:0;translate:0 20px;transition:.35s}
+.§ a:hover{color:#8fe3d0}
+.§.open i,.§.open nav{transform:none}
+.§.open a{opacity:1;translate:0}.§.open a:nth-child(1){transition-delay:.35s}.§.open a:nth-child(2){transition-delay:.42s}.§.open a:nth-child(3){transition-delay:.49s}`,
+      `const b = el.querySelector('button'); const set = v => { el.classList.toggle('open', v); b.setAttribute('aria-expanded', v); b.textContent = v ? '닫기' : '메뉴'; el.querySelector('nav').inert = !v; }; b.addEventListener('click', () => set(!el.classList.contains('open'))); set(false); setTimeout(() => set(true), 500);`),
+    E('Flowing Menu', '흐르는 메뉴', 'flowing menu · hover marquee row', '올린 줄이 색 띠로 덮이며 글자가 흐릅니다.', '메뉴 항목에 마우스를 올리면 그 줄이 색 띠로 덮이고 항목 이름이 마퀴처럼 흐르게 해줘.',
+      `<nav class="§">${['Studio', 'Projects', 'Journal'].map(w => `<a href="#">${w}<span aria-hidden="true"><em>${`${w} ✦ `.repeat(8)}</em></span></a>`).join('')}</nav>`,
+      `.§{width:240px;border-top:1px solid #3a3152}
+.§ a{position:relative;display:block;overflow:hidden;border-bottom:1px solid #3a3152;color:#f2eefc;font:800 20px/48px system-ui,sans-serif;text-align:center;text-decoration:none}
+.§ span{position:absolute;inset:0;overflow:hidden;background:#8fe3d0;color:#14101f;white-space:nowrap;transform:translateY(101%);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.§ em{display:inline-block;font-style:normal;animation:§-a 6s linear infinite}
+.§ a:hover span,.§ a:focus-visible span,.§ a:nth-child(2) span{transform:none}
+.§:hover a:nth-child(2):not(:hover) span{transform:translateY(101%)}
+@keyframes §-a{to{transform:translateX(-50%)}}`),
+    E('Bubble Menu', '버블 메뉴', 'bubble menu · pop bubbles · floating nav', '버튼에서 메뉴가 방울처럼 톡톡 튀어나옵니다.', '동그란 버튼을 누르면 메뉴 항목이 비눗방울처럼 탄성 있게 튀어나오게 해줘.',
+      `<div class="§"><button aria-expanded="false" aria-label="메뉴">＋</button><a href="#">홈</a><a href="#">작업</a><a href="#">소개</a><a href="#">연락</a></div>`,
+      `.§{position:relative;width:220px;height:170px}
+.§ button,.§ a{position:absolute;left:82px;top:57px;display:grid;place-items:center;width:56px;height:56px;border:0;border-radius:50%;font:800 14px system-ui,sans-serif;text-decoration:none}
+.§ button{z-index:1;background:#8fe3d0;color:#14101f;font-size:24px;cursor:pointer;transition:rotate .3s}
+.§ a{background:var(--c);color:#14101f;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.§ a:nth-of-type(1){--c:#b39cff}.§ a:nth-of-type(2){--c:#ff9ecd;transition-delay:.05s}.§ a:nth-of-type(3){--c:#ffd479;transition-delay:.1s}.§ a:nth-of-type(4){--c:#7cc4ff;transition-delay:.15s}
+.§.open button{rotate:45deg}
+.§.open a:nth-of-type(1){transform:translate(-74px,-32px)}.§.open a:nth-of-type(2){transform:translate(-26px,-56px)}.§.open a:nth-of-type(3){transform:translate(34px,-52px)}.§.open a:nth-of-type(4){transform:translate(76px,-22px)}`,
+      `const b = el.querySelector('button'); const set = v => { el.classList.toggle('open', v); b.setAttribute('aria-expanded', v); el.querySelectorAll('a').forEach(a => a.tabIndex = v ? 0 : -1); }; b.addEventListener('click', () => set(!el.classList.contains('open'))); set(false); setTimeout(() => set(true), 500);`),
+    E('Gooey Nav', '끈적한 내비', 'gooey nav · active blob · goo filter', '선택 표시가 물방울처럼 늘어나며 옮겨 갑니다.', '탭을 누르면 선택 배경이 점액처럼 늘어났다가 새 위치에 뭉치게 해줘. SVG goo 필터로.',
+      `<div class="§"><svg width="0" height="0" aria-hidden="true"><filter id="§-f"><feGaussianBlur stdDeviation="6"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -9"/></filter></svg><span aria-hidden="true"><i></i><i></i></span><button aria-pressed="true">홈</button><button aria-pressed="false">작업</button><button aria-pressed="false">소개</button></div>`,
+      `.§{position:relative;display:flex;padding:6px}
+.§ svg{position:absolute}
+.§ span{position:absolute;inset:-10px;filter:url(#§-f)}
+.§ i{position:absolute;left:16px;top:16px;width:70px;height:36px;border-radius:99px;background:#6c4bd8;transform:translateX(var(--x,0px));transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.§ i+i{transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.§ button{position:relative;width:70px;height:36px;border:0;background:none;color:#f2eefc;font:800 14px system-ui,sans-serif;cursor:pointer}`,
+      `const B = [...el.querySelectorAll('button')]; let n = 0; const pick = i => { n = i; B.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); el.style.setProperty('--x', (i * 70) + 'px'); }; B.forEach((b, i) => b.addEventListener('click', () => pick(i))); const id = every(() => { if (!el.isConnected) return clearInterval(id); if (!el.matches(':hover,:focus-within')) pick((n + 1) % 3); }, 1600);`),
+    E('Card Nav', '카드 확장 내비', 'card nav · expanding navbar · mega menu', '상단 바가 늘어나며 카드 메뉴가 펼쳐집니다.', '내비게이션 바를 누르면 아래로 늘어나며 색 카드 세 장이 차례로 나타나게 해줘.',
+      `<div class="§"><button aria-expanded="false">☰ &nbsp;MENU</button><div><a href="#">About</a><a href="#">Work</a><a href="#">Blog</a></div></div>`,
+      `.§{width:240px;height:44px;overflow:hidden;border-radius:14px;background:#f2eefc;transition:height .45s cubic-bezier(.16,1,.3,1)}
+.§ button{width:100%;height:44px;border:0;background:none;color:#14101f;font:900 13px system-ui,sans-serif;letter-spacing:.1em;cursor:pointer}
+.§>div{display:flex;gap:6px;padding:0 6px 6px}
+.§ a{display:flex;align-items:flex-end;flex:1;height:100px;padding:8px;box-sizing:border-box;border-radius:10px;background:var(--c);color:#fff;font:800 13px system-ui;text-decoration:none;opacity:0;translate:0 24px;transition:.4s}
+.§ a:nth-child(1){--c:#2e2642}.§ a:nth-child(2){--c:#4a3a86}.§ a:nth-child(3){--c:#6c4bd8}
+.§.open{height:150px}.§.open a{opacity:1;translate:0}.§.open a:nth-child(2){transition-delay:.08s}.§.open a:nth-child(3){transition-delay:.16s}`,
+      `const b = el.querySelector('button'); const set = v => { el.classList.toggle('open', v); b.setAttribute('aria-expanded', v); el.lastElementChild.inert = !v; }; b.addEventListener('click', () => set(!el.classList.contains('open'))); set(false); setTimeout(() => set(true), 600);`),
+    E('Dynamic Island', '다이내믹 아일랜드', 'dynamic island · notch morph · expanding pill', '작은 알약이 알림 크기로 모양을 바꿉니다.', '화면 위 검은 알약이 상황에 따라 크기가 탄성 있게 변하며 내용을 보여 주게 해줘.',
+      `<div class="§"><div role="status"><i></i><span></span></div></div>`,
+      `.§{display:flex;justify-content:center;align-items:flex-start;width:240px;height:110px;padding-top:14px;box-sizing:border-box;border-radius:14px;background:linear-gradient(160deg,#8fe3d0,#6c4bd8)}
+.§>div{display:flex;align-items:center;justify-content:center;gap:8px;width:80px;height:26px;overflow:hidden;border-radius:30px;background:#000;color:#fff;font:700 12px system-ui,sans-serif;white-space:nowrap;transition:width .5s cubic-bezier(.3,1.5,.5,1),height .5s cubic-bezier(.3,1.5,.5,1)}
+.§ i{width:8px;height:8px;border-radius:50%;background:#8fe3d0}`,
+      `const d = el.firstElementChild, s = d.querySelector('span'), S = [[80, 26, ''], [170, 34, '타이머 04:59'], [220, 62, '민지 님에게서 전화'], [130, 30, '충전 80%']]; let n = 0; if (still) { d.style.width = '170px'; d.style.height = '34px'; s.textContent = S[1][2]; } const id = every(() => { if (!el.isConnected) return clearInterval(id); const v = S[++n % S.length]; d.style.width = v[0] + 'px'; d.style.height = v[1] + 'px'; s.textContent = v[2]; }, 1500);`),
+    E('Resizable Navbar', '줄어드는 떠 있는 내비', 'resizable navbar · shrink pill · scroll', '스크롤하면 내비가 좁은 알약으로 줄어듭니다.', '맨 위에서는 넓은 내비게이션 바가, 스크롤하면 좁고 떠 있는 알약 모양으로 줄어들게 해줘.',
+      `<div class="§" tabindex="0" aria-label="스크롤해 보세요"><header><b>◆ Logo</b><span>Docs · Price</span></header><p></p></div>`,
+      `.§{width:250px;height:170px;overflow-y:auto;border-radius:14px;background:#0f0c17;scrollbar-width:none}
+.§ header{position:sticky;top:8px;display:flex;justify-content:space-between;width:96%;margin:8px auto 0;padding:10px 14px;box-sizing:border-box;border:1px solid transparent;border-radius:12px;color:#f2eefc;font:700 12px system-ui;transition:width .4s,border-radius .4s,background .4s,border-color .4s}
+.§ header.s{width:74%;border-color:#3a3152;border-radius:99px;background:rgba(46,38,66,.85);backdrop-filter:blur(8px)}
+.§ p{height:420px;margin:12px;background:repeating-linear-gradient(#2e2642 0 12px,transparent 12px 26px)}`,
+      `const h = el.querySelector('header'); el.addEventListener('scroll', () => h.classList.toggle('s', el.scrollTop > 20)); let down = false; const id = every(() => { if (!el.isConnected) return clearInterval(id); if (!el.matches(':hover,:focus')) el.scrollTo({ top: (down = !down) ? 90 : 0, behavior: 'smooth' }); }, 1700);`),
+    E('Liquid Glass Nav', '리퀴드 글라스 내비', 'liquid glass · backdrop-filter · frosted tab bar', '유리 같은 탭 바 뒤로 색이 비칩니다.', '움직이는 색 배경 위에 반투명 유리 탭 바를 올리고 유리 렌즈 표시가 선택 탭으로 미끄러지게 해줘.',
+      `<div class="§"><nav><i></i><button>홈</button><button>검색</button><button>나</button></nav></div>`,
+      `.§{position:relative;display:grid;place-items:center;width:240px;height:150px;overflow:hidden;border-radius:14px;background:#1d1650}
+.§::before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:conic-gradient(#8fe3d0,#ff9ecd,#ffd479,#8fe3d0);animation:§-a 5s linear infinite}
+.§ nav{position:relative;display:flex;padding:5px;border:1px solid rgba(255,255,255,.45);border-radius:99px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 24px rgba(0,0,0,.35)}
+.§ button{position:relative;width:62px;height:36px;border:0;background:none;color:#fff;font:800 13px system-ui;cursor:pointer}
+.§ i{position:absolute;left:5px;top:5px;width:62px;height:36px;border-radius:99px;background:rgba(255,255,255,.3);box-shadow:inset 0 0 8px #fff8;transform:translateX(var(--x,0px));transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes §-a{to{rotate:360deg;translate:30px 0}}`,
+      `el.querySelectorAll('button').forEach((b, i) => { b.addEventListener('click', () => el.style.setProperty('--x', (i * 62) + 'px')); });`),
+    // ── 첫 화면·전환 ──
+    E('Counter Preloader', '숫자 프리로더', 'counter preloader · percentage intro · loading screen', '0에서 100까지 센 뒤 화면이 걷힙니다.', '첫 화면에 큰 숫자가 0에서 100까지 올라가고, 끝나면 덮개가 위로 걷히며 본문이 보이게 해줘.',
+      `<div class="§"><h4>WELCOME</h4><div><b>0</b></div></div>`,
+      `.§{position:relative;width:240px;height:150px;overflow:hidden;border-radius:14px;background:#8fe3d0}
+.§ h4{display:grid;place-items:center;height:100%;margin:0;color:#14101f;font:900 30px system-ui}
+.§>div{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:10px 16px;background:#0f0c17;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.§ b{color:#f2eefc;font:900 54px/1 system-ui;font-variant-numeric:tabular-nums}`,
+      `const d = el.lastElementChild, b = el.querySelector('b'); let n = 0; if (still) d.style.transform = 'translateY(-101%)'; const id = every(() => { if (!el.isConnected) return clearInterval(id); n += 2; if (n <= 100) b.textContent = n; else if (n === 112) d.style.transform = 'translateY(-101%)'; else if (n > 200) { n = 0; b.textContent = 0; d.style.transform = ''; } }, 36);`),
+    E('Curtain Preloader', '커튼 프리로더', 'curtain preloader · split reveal · intro', '로고가 보인 뒤 양쪽 커튼이 열립니다.', '로고를 잠깐 보여준 다음 화면이 좌우로 갈라져 열리며 본문이 드러나게 해줘.',
+      `<div class="§" role="img" aria-label="커튼이 열리는 첫 화면"><h4>Hello, world</h4><i></i><i></i><b>◆</b></div>`,
+      `.§{position:relative;display:grid;place-items:center;width:240px;height:150px;overflow:hidden;border-radius:14px;background:#f2eefc}
+.§ h4{margin:0;color:#14101f;font:900 24px system-ui}
+.§ i{position:absolute;top:0;bottom:0;left:0;width:50%;background:#2e2642;animation:§-l 3.6s cubic-bezier(.7,0,.2,1) infinite}
+.§ i+i{left:50%;animation-name:§-r}
+.§ b{position:absolute;color:#8fe3d0;font-size:34px;animation:§-b 3.6s ease infinite}
+@keyframes §-l{0%,30%{transform:none}55%,85%{transform:translateX(-101%)}100%{transform:none}}
+@keyframes §-r{0%,30%{transform:none}55%,85%{transform:translateX(101%)}100%{transform:none}}
+@keyframes §-b{0%{opacity:0;scale:.5}12%,26%{opacity:1;scale:1}40%,100%{opacity:0;scale:1.6}}`),
+    E('Stairs Transition', '계단 페이지 전환', 'stairs transition · staggered columns · page transition', '세로 막대가 계단처럼 덮었다 걷힙니다.', '페이지를 넘길 때 세로 막대 여러 개가 시차를 두고 내려와 덮었다가 아래로 빠지게 해줘.',
+      `<div class="§" role="img" aria-label="계단식 화면 전환">${Array.from({ length: 6 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>`,
+      `.§{display:flex;width:240px;height:150px;overflow:hidden;border-radius:14px;background:linear-gradient(150deg,#8fe3d0,#2a8f7a);animation:§-bg 6s steps(1) infinite}
+.§ i{flex:1;background:#14101f;animation:§-a 3s calc(var(--i) * .08s) cubic-bezier(.7,0,.2,1) infinite both}
+@keyframes §-a{0%,15%{transform:translateY(-100%)}40%,55%{transform:none}80%,100%{transform:translateY(100%)}}
+@keyframes §-bg{50%{background:linear-gradient(150deg,#ff9ecd,#6c4bd8)}}`),
+    E('Pixel Page Transition', '픽셀 페이지 전환', 'pixel page transition · grid cover · random', '네모 칸이 화면을 덮었다 사라지며 전환됩니다.', '화면 전환 때 작은 정사각형들이 무작위 순서로 화면을 덮고, 다시 무작위로 사라지게 해줘.',
+      `<div class="§" role="img" aria-label="픽셀 화면 전환">${Array.from({ length: 96 }, (_, i) => `<i style="--d:${((i * 29 + i * i * 7) % 97) / 120}s"></i>`).join('')}</div>`,
+      `.§{display:grid;grid-template-columns:repeat(12,1fr);width:240px;height:160px;overflow:hidden;border-radius:14px;background:radial-gradient(circle at 70% 35%,#ffd479 0 24px,transparent 25px),linear-gradient(#6c4bd8,#ff9ecd)}
+.§ i{background:#8fe3d0;animation:§-a 3.2s var(--d) steps(1) infinite both}
+@keyframes §-a{0%{opacity:0}25%{opacity:1}60%,100%{opacity:0}}`),
+    E('Container Scroll', '스크롤 화면 세우기', 'container scroll animation · perspective tilt · animation-timeline', '누워 있던 화면이 스크롤에 맞춰 일어섭니다.', '스크롤하면 뒤로 젖혀져 있던 제품 화면이 정면으로 일어서며 커지게 해줘. CSS animation-timeline: scroll()로.',
+      `<div class="§" tabindex="0" aria-label="스크롤하면 일어서는 대시보드 화면"><section><h4>Your product</h4><div><i></i><i></i><i></i></div></section></div>`,
+      `.§{width:240px;height:170px;overflow-y:auto;text-align:center;scrollbar-width:none}
+.§ section{height:340px}
+.§ h4{position:sticky;top:6px;margin:0;padding:6px 0 10px;color:#f2eefc;font:900 22px system-ui}
+.§ section>div{position:sticky;top:48px;display:grid;grid-template-columns:1fr 2fr;gap:6px;width:190px;height:110px;margin:0 auto;padding:8px;box-sizing:border-box;border:4px solid #3a3152;border-radius:12px;background:#0f0c17;perspective:500px;transform-origin:50% 100%;animation:§-a linear both;animation-timeline:scroll(nearest)}
+.§ i{border-radius:6px;background:#2e2642}.§ i:first-child{grid-row:span 2}.§ i:nth-child(2){background:#6c4bd8}
+@keyframes §-a{from{transform:perspective(500px) rotateX(52deg) scale(.82)}70%,to{transform:perspective(500px) rotateX(0) scale(1.08)}}`,
+      `let down = false; const id = every(() => { if (!el.isConnected) return clearInterval(id); if (!el.matches(':hover,:focus')) el.scrollTo({ top: (down = !down) ? 170 : 0, behavior: 'smooth' }); }, 1900);`),
+    E('Laptop Open', '노트북 열림', 'laptop lid open · scroll mockup · rotateX', '닫힌 노트북이 열리며 화면이 켜집니다.', '노트북 덮개가 열리면서 화면이 켜지고 콘텐츠가 튀어나오는 목업 애니메이션을 만들어줘.',
+      `<div class="§" role="img" aria-label="열리는 노트북"><div><b>Hi ✦</b></div><i></i></div>`,
+      `.§{width:200px;perspective:600px}
+.§>div{display:grid;place-items:center;width:160px;height:100px;margin:0 auto;border:5px solid #3a3152;border-bottom-width:2px;box-sizing:border-box;border-radius:10px 10px 0 0;background:linear-gradient(150deg,#8fe3d0,#b39cff);transform-origin:50% 100%;animation:§-a 3.6s ease-in-out infinite alternate}
+.§ b{color:#14101f;font:900 26px system-ui;animation:§-t 3.6s ease-in-out infinite alternate}
+.§ i{display:block;height:10px;border-radius:2px 2px 12px 12px;background:linear-gradient(#a59bc2,#5b4f7a)}
+@keyframes §-a{0%,10%{transform:rotateX(-88deg);background:#0f0c17}70%,100%{transform:rotateX(0);background:linear-gradient(150deg,#8fe3d0,#b39cff)}}
+@keyframes §-t{0%,60%{opacity:0;scale:.6}85%,100%{opacity:1;scale:1}}`),
+    E('Animated Beam', '연결 빔', 'animated beam · connector gradient · integration diagram', '아이콘 사이 선을 따라 빛이 흐릅니다.', '가운데 노드와 주변 아이콘을 곡선으로 잇고, 선을 따라 빛줄기가 흘러가게 해줘.',
+      `<svg class="§" viewBox="0 0 240 150" role="img" aria-label="서비스 연결 도식"><g class="w"><path d="M36 26C80 26 80 75 120 75"/><path d="M36 75H120"/><path d="M36 124C80 124 80 75 120 75"/><path d="M120 75H204"/></g><g class="f"><path pathLength="100" d="M36 26C80 26 80 75 120 75"/><path pathLength="100" d="M36 75H120"/><path pathLength="100" d="M36 124C80 124 80 75 120 75"/><path pathLength="100" d="M120 75H204"/></g><circle cx="36" cy="26" r="15"/><circle cx="36" cy="75" r="15"/><circle cx="36" cy="124" r="15"/><circle cx="120" cy="75" r="22" class="c"/><circle cx="204" cy="75" r="15"/></svg>`,
+      `.§{width:240px;height:150px;fill:#241d33;stroke:#6c5f94;stroke-width:2}
+.§ .w,.§ .f{fill:none}
+.§ .w{stroke:#2e2642}
+.§ .f path{stroke:#8fe3d0;stroke-width:3;stroke-linecap:round;stroke-dasharray:18 200;animation:§-a 2s linear infinite}
+.§ .f path:nth-child(2){animation-delay:-.5s;stroke:#ff9ecd}.§ .f path:nth-child(3){animation-delay:-1s;stroke:#ffd479}.§ .f path:nth-child(4){animation-delay:-1.4s}
+.§ .c{stroke:#b39cff;fill:#4a3a86}
+@keyframes §-a{from{stroke-dashoffset:18}to{stroke-dashoffset:-100}}`),
+    E('Orbiting Circles', '궤도 아이콘', 'orbiting circles · concentric rings · integrations', '아이콘들이 두 겹 고리를 따라 돕니다.', '가운데 로고 둘레에 동심원 궤도 두 개를 두고 아이콘들이 서로 반대 방향으로 돌게 해줘.',
+      `<div class="§" role="img" aria-label="로고를 도는 아이콘"><b>◆</b><div><i style="--a:0deg">★</i><i style="--a:180deg">♥</i></div><div><i style="--a:30deg">✿</i><i style="--a:150deg">☾</i><i style="--a:270deg">⚡</i></div></div>`,
+      `.§{position:relative;width:180px;height:180px}
+.§ b,.§>div{position:absolute;left:50%;top:50%;translate:-50% -50%}
+.§ b{color:#8fe3d0;font-size:30px}
+.§>div{--r:42px;width:84px;height:84px;border:1px solid #3a3152;border-radius:50%;animation:§-a 6s linear infinite}
+.§>div+div{--r:80px;width:160px;height:160px;animation:§-a 11s linear infinite reverse}
+.§ i{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:26px;height:26px;margin:-13px;border-radius:50%;background:#2e2642;color:#ffd479;font-style:normal;transform:rotate(var(--a)) translateX(var(--r))}
+@keyframes §-a{to{rotate:360deg}}`),
+    E('Icon Cloud', '아이콘 클라우드', 'icon cloud · 3D tag sphere · rotating', '아이콘이 구 모양으로 모여 회전합니다.', '기술 아이콘들을 3D 구 표면에 흩어 놓고 회전시켜줘. 앞은 크고 진하게, 뒤는 작고 흐리게.',
+      `<div class="§" role="img" aria-label="회전하는 아이콘 구">${['★', '♥', '✿', '☾', '⚡', '♫', '✈', '☕', '✦', '❄', '⚙', '☀', '♣', '✎', '◆', '▲', '●', '■', '✚', '☂', '♜', '⌘', '✂', '☘'].map(c => `<i>${c}</i>`).join('')}</div>`,
+      `.§{position:relative;width:180px;height:170px}
+.§ i{position:absolute;left:50%;top:50%;margin:-12px 0 0 -12px;width:24px;font:22px/24px system-ui;text-align:center;font-style:normal}`,
+      `const I = [...el.children], P = I.map((_, i) => { const y = 1 - (i + .5) * 2 / I.length, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [Math.cos(a) * r, y, Math.sin(a) * r]; }); let a = 0; const draw = () => I.forEach((n, i) => { const p = P[i], x = p[0] * Math.cos(a) + p[2] * Math.sin(a), z = p[2] * Math.cos(a) - p[0] * Math.sin(a); n.style.transform = 'translate(' + (x * 72) + 'px,' + (p[1] * 68) + 'px) scale(' + (.75 + z * .4) + ')'; n.style.opacity = .6 + z * .4; n.style.color = 'hsl(' + (i * 37) + ' 80% 75%)'; }); draw(); if (still) return; const step = () => { if (!el.isConnected) return; a += .012; draw(); requestAnimationFrame(step); }; requestAnimationFrame(step);`),
+    E('Code Comparison', '코드 비교', 'code comparison · before after diff · split', '두 코드가 번갈아 또렷해집니다.', '바꾸기 전과 후 코드를 나란히 두고, 올린 쪽은 또렷하게 반대쪽은 흐리게 해줘.',
+      `<div class="§"><pre tabindex="0">var a = 1;
+var b = 2;
+var s = a+b;</pre><pre tabindex="0">const a = 1;
+const b = 2;
+const s = a + b;</pre><b>VS</b></div>`,
+      `.§{position:relative;display:flex;width:250px;overflow:hidden;border:1px solid #3a3152;border-radius:12px}
+.preview .§ pre,.§ pre{flex:1;margin:0;max-height:none;overflow:hidden;padding:22px 8px;border-radius:0;background:#0f0c17;color:#d9d2ee;font:10px/1.9 ui-monospace,monospace;white-space:pre;animation:§-a 3s ease-in-out infinite alternate;transition:filter .3s,opacity .3s}
+.§ pre:nth-child(2){border-left:1px solid #3a3152;color:#8fe3d0;animation-delay:-3s}
+.§:hover pre,.§:focus-within pre{animation:none;filter:blur(3px);opacity:.4}
+.§ pre:hover,.§ pre:focus{filter:none!important;opacity:1!important}
+.§ b{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:4px 7px;border-radius:99px;background:#b39cff;color:#14101f;font:900 10px system-ui}
+@keyframes §-a{0%,30%{filter:blur(2.5px);opacity:.45}70%,100%{filter:none;opacity:1}}`),
+    E('Specular Button', '스페큘러 버튼', 'specular button · light follow · glossy', '커서 위치에 맞춰 버튼 광택이 움직입니다.', '버튼 표면의 하이라이트와 테두리 빛이 커서 위치를 따라 움직여 유리알처럼 보이게 해줘.',
+      `<button class="§">Get started</button>`,
+      `.§{--x:30%;--y:20%;padding:18px 34px;border:2px solid transparent;border-radius:99px;background:radial-gradient(60px 36px at var(--x) var(--y),rgba(255,255,255,.75),transparent 70%) padding-box,linear-gradient(#5b41c4,#2e2178) padding-box,radial-gradient(70px at var(--x) var(--y),#fff,#4a3a86 70%) border-box;color:#fff;font:800 16px system-ui;cursor:pointer;box-shadow:0 10px 26px rgba(108,75,216,.45),inset 0 -6px 12px rgba(0,0,0,.35)}`,
+      `let over = false; const set = (x, y) => { el.style.setProperty('--x', x + '%'); el.style.setProperty('--y', y + '%'); }; el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); over = true; set((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100); }); el.addEventListener('pointerleave', () => over = false); const step = now => { if (!el.isConnected) return; if (!over) set(50 + Math.cos(now / 700) * 48, 50 + Math.sin(now / 700) * 48); requestAnimationFrame(step); }; if (!still) requestAnimationFrame(step);`),
+    E('Star Border', '별 흐름 테두리', 'star border · moving glow edge · CTA', '테두리 위아래로 빛점이 지나갑니다.', '버튼 테두리의 윗변과 아랫변을 따라 별빛이 서로 반대 방향으로 흘러가게 해줘.',
+      `<button class="§"><i></i><i></i><span>Explore</span></button>`,
+      `.§{position:relative;overflow:hidden;padding:2px 0;border:0;border-radius:18px;background:#3a3152;cursor:pointer}
+.§ span{position:relative;display:block;padding:16px 46px;border-radius:17px;background:#0f0c17;color:#f2eefc;font:800 16px system-ui}
+.§ i{position:absolute;bottom:-10px;right:-60%;width:80%;height:22px;background:radial-gradient(closest-side,#8fe3d0,transparent);animation:§-a 2.4s linear infinite alternate}
+.§ i+i{top:-10px;bottom:auto;left:-60%;right:auto;background:radial-gradient(closest-side,#ff9ecd,transparent);animation-name:§-b}
+@keyframes §-a{to{transform:translateX(-135%)}}
+@keyframes §-b{to{transform:translateX(135%)}}`),
+    E('Glass Icons', '유리 아이콘', 'glass icons · layered 3D icon · hover tilt', '아이콘 뒤판이 비스듬히 빠져나옵니다.', '유리판 아이콘 뒤에 색 판을 겹쳐 두고, 올리면 뒤판은 기울고 유리판은 앞으로 떠오르게 해줘.',
+      `<div class="§"><button aria-label="음악"><i></i><b>♫</b></button><button aria-label="사진"><i></i><b>✿</b></button><button aria-label="메일"><i></i><b>✉</b></button></div>`,
+      `.§{display:flex;gap:26px}
+.§ button{position:relative;width:52px;height:52px;padding:0;border:0;background:none;cursor:pointer;perspective:200px}
+.§ i,.§ b{position:absolute;inset:0;border-radius:14px;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.§ i{background:linear-gradient(135deg,#6c4bd8,#ff9ecd);transform:rotate(12deg)}
+.§ b{display:grid;place-items:center;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);backdrop-filter:blur(8px);color:#fff;font:24px system-ui}
+.§ button:nth-child(2) i{background:linear-gradient(135deg,#2a8f7a,#8fe3d0)}.§ button:nth-child(3) i{background:linear-gradient(135deg,#c0502a,#ffd479)}
+.§ button:hover i,.§ button:focus-visible i{transform:rotate(24deg) translate(-4px,-4px)}
+.§ button:hover b,.§ button:focus-visible b{transform:translate(3px,-8px) scale(1.08)}`),
+    E('Hero Video Dialog', '히어로 영상 팝업', 'hero video dialog · play button modal · thumbnail', '썸네일의 재생 버튼을 누르면 영상 창이 커집니다.', '첫 화면 영상 썸네일 가운데 재생 버튼을 누르면 그 자리에서 영상 창이 커지며 열리게 해줘. Esc로 닫히게.',
+      `<div class="§"><button class="p" aria-label="영상 재생">▶</button><div hidden role="dialog" aria-label="영상"><i></i><button class="x" aria-label="닫기">✕</button></div></div>`,
+      `.§{position:relative;display:grid;place-items:center;width:240px;height:150px;overflow:hidden;border-radius:14px;background:radial-gradient(circle at 72% 30%,#ffd479 0 14px,transparent 15px),linear-gradient(165deg,transparent 58%,#2a6b5f 59%),linear-gradient(#6c4bd8,#ff9ecd)}
+.§ .p{width:54px;height:54px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#14101f;font-size:20px;cursor:pointer;animation:§-p 1.8s ease-out infinite}
+.§>div{position:absolute;inset:8px;display:grid;place-items:center;border-radius:10px;background:#000;animation:§-a .35s cubic-bezier(.16,1,.3,1)}
+.§>div[hidden]{display:none}
+.§ i{width:60%;height:5px;border-radius:3px;background:linear-gradient(90deg,#8fe3d0 var(--p,50%),#333 0);animation:§-bar 4s linear infinite}
+.§ .x{position:absolute;right:6px;top:6px;border:0;background:none;color:#fff;cursor:pointer}
+@keyframes §-p{from{box-shadow:0 0 0 0 rgba(255,255,255,.6)}to{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+@keyframes §-a{from{scale:.2;opacity:0}}
+@keyframes §-bar{from{scale:0 1}}`,
+      `const p = el.querySelector('.p'), d = el.querySelector('[role=dialog]'), x = el.querySelector('.x'); const open = v => { d.hidden = !v; (v ? x : p).focus({ preventScroll: true }); }; p.addEventListener('click', () => open(true)); x.addEventListener('click', () => open(false)); d.addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });`),
+    ];
+  })(),
 ];
 
 const REFS = [
@@ -10359,6 +11123,47 @@ const WORK = [
     ['단위·E2E 테스트', 'unit · end-to-end test', '작은 기능 하나를 확인하면 단위 테스트, 사용자처럼 처음부터 끝까지 확인하면 E2E 테스트.'],
     ['라이브러리·프레임워크', 'library · framework', '필요할 때 가져다 쓰면 라이브러리, 정해진 틀 안에 코드를 채우면 프레임워크.'],
   ]],
+  ['AI — 기본 개념', '#ffd9a0', [
+    ['LLM', 'large language model', '엄청난 양의 글을 학습해 다음에 올 말을 예측하는 방식으로 글을 쓰는 모델. 챗봇의 두뇌예요.'],
+    ['생성형 AI', 'generative AI', '분류나 예측에 그치지 않고 글·이미지·영상·코드를 새로 만들어 내는 AI.'],
+    ['토큰', 'token', '모델이 글을 읽고 쓰는 조각 단위. 단어 하나가 여러 토큰이 되기도 해요. 요금과 길이 제한을 토큰으로 세요.'],
+    ['컨텍스트 윈도우', 'context window', '모델이 한 번에 볼 수 있는 글의 최대 길이. 넘치면 앞 내용을 잘라내거나 요약해야 해요.'],
+    ['추론 모델', 'reasoning model', '답을 바로 내놓지 않고 중간 생각 과정을 거친 뒤 답하는 모델. 느리지만 어려운 문제에 강해요.'],
+    ['멀티모달', 'multimodal', '글뿐 아니라 이미지·음성·영상처럼 여러 종류를 함께 이해하거나 만드는 능력.'],
+    ['파라미터', 'parameters · weights', '학습하면서 값이 정해지는 모델 속 숫자들. 흔히 "70B 모델"은 이 숫자가 700억 개라는 뜻이에요.'],
+    ['API 키', 'API key', '내 프로그램이 AI 서비스를 부를 때 누구인지 증명하는 비밀 문자열. 코드에 적어 올리면 남이 내 돈으로 쓸 수 있어요.'],
+  ]],
+  ['AI — 프롬프트·답변 다루기', '#ffd9a0', [
+    ['프롬프트', 'prompt', 'AI에게 주는 지시문. 무엇을, 누구를 위해, 어떤 형태로 원하는지 적을수록 결과가 좋아져요.'],
+    ['시스템 프롬프트', 'system prompt', '대화 전체에 늘 적용되는 바탕 지시. 말투, 역할, 하지 말아야 할 일을 정해 둬요.'],
+    ['컨텍스트 엔지니어링', 'context engineering', '프롬프트 문장뿐 아니라 어떤 파일·기록·도구를 보여 줄지까지 설계하는 일.'],
+    ['제로샷·퓨샷', 'zero-shot · few-shot', '예시 없이 시키면 제로샷, 원하는 결과 예시를 몇 개 보여 주고 시키면 퓨샷. 형식을 맞출 때 퓨샷이 효과적이에요.'],
+    ['온도', 'temperature', '답의 무작위성을 정하는 값. 낮으면 일정하고 뻔하게, 높으면 다양하지만 엉뚱해질 수 있어요.'],
+    ['스트리밍', 'streaming', '답이 다 만들어지길 기다리지 않고 생기는 대로 조금씩 보내 주는 방식. 글자가 타이핑되듯 나와요.'],
+    ['구조화 출력', 'structured output · JSON mode', '답을 자유로운 글 대신 정해진 JSON 모양으로 받는 것. 프로그램이 결과를 바로 읽을 수 있어요.'],
+    ['프롬프트 인젝션', 'prompt injection', '웹페이지나 문서에 숨긴 글로 AI에게 몰래 다른 지시를 내리는 공격. 외부 글을 읽는 AI라면 꼭 대비해야 해요.'],
+  ]],
+  ['AI — 에이전트·도구', '#ffd9a0', [
+    ['AI 에이전트', 'AI agent', '목표를 받으면 스스로 계획하고, 도구를 쓰고, 결과를 보고 다음 행동을 정하는 AI. 대답만 하는 챗봇과 달라요.'],
+    ['MCP', 'model context protocol', 'AI를 외부 프로그램·데이터에 연결하는 공통 규격. 한 번 만든 연결을 여러 AI 도구에서 함께 쓸 수 있어요.'],
+    ['도구 호출', 'tool use · function calling', '모델이 검색·계산·파일 수정 같은 기능을 "이 인자로 실행해 줘"라고 요청하고, 결과를 받아 이어 가는 방식.'],
+    ['서브에이전트', 'subagent', '큰 일을 나눠 맡는 하위 AI. 각자 별도 컨텍스트에서 조사하고 결론만 가져와 본체가 덜 어지러워요.'],
+    ['에이전트 스킬', 'agent skills', '특정 작업을 하는 방법을 적어 둔 폴더(SKILL.md). 필요할 때만 읽어 와서 그 절차대로 일해요.'],
+    ['훅', 'hooks', '에이전트가 파일을 고치기 전후처럼 정해진 순간에 자동으로 실행되는 내 명령. 부탁이 아니라 반드시 실행돼요.'],
+    ['바이브 코딩', 'vibe coding', '코드를 직접 읽기보다 말로 원하는 것을 설명하고 AI가 만든 결과를 돌려 보며 고쳐 가는 방식.'],
+    ['휴먼 인 더 루프', 'human in the loop', '삭제·결제·배포처럼 되돌리기 어려운 단계에서는 사람이 확인하고 승인한 뒤 넘어가게 하는 설계.'],
+    ['가드레일', 'guardrails', 'AI가 하면 안 되는 일을 못 하게 막는 안전장치. 입력 검사, 출력 검사, 권한 제한 같은 것들이에요.'],
+  ]],
+  ['AI — 지식·학습·품질', '#ffd9a0', [
+    ['RAG', 'retrieval-augmented generation · 검색 증강 생성', '질문과 관련된 문서를 먼저 찾아 함께 넣어 주고 답하게 하는 방식. 최신 정보나 사내 문서를 다룰 때 써요.'],
+    ['임베딩', 'embedding', '글의 뜻을 숫자 목록으로 바꾼 것. 뜻이 비슷하면 숫자도 가까워져서 단어가 달라도 찾을 수 있어요.'],
+    ['벡터 데이터베이스', 'vector database', '임베딩을 저장해 두고 가장 가까운 것을 빠르게 찾아 주는 데이터베이스.'],
+    ['파인튜닝', 'fine-tuning', '이미 학습된 모델에 내 데이터를 더 학습시켜 특정 말투나 작업에 맞추는 것.'],
+    ['환각', 'hallucination', 'AI가 사실이 아닌 내용을 그럴듯하게 지어내는 것. 이름·숫자·출처는 꼭 확인하세요.'],
+    ['그라운딩', 'grounding', '답을 검색 결과나 문서 같은 확인 가능한 근거에 묶는 것. 환각을 줄이는 기본 방법이에요.'],
+    ['평가', 'evals · evaluation', '정해 둔 문제 묶음으로 AI 결과를 반복해서 채점하는 것. 프롬프트나 모델을 바꿨을 때 나아졌는지 알 수 있어요.'],
+    ['프롬프트 캐싱', 'prompt caching', '매번 똑같이 보내는 앞부분을 저장해 두고 다시 써서 비용과 대기 시간을 줄이는 기능.'],
+  ]],
   ['공통 — 업무 표현', '#b39cff', [
     ['얼라인', 'align', '서로 이해한 방향을 맞추는 것. "디자인팀과 얼라인됐나요?"'],
     ['싱크', 'sync', '진행 상황이나 정보를 서로 맞추는 것. 짧은 회의를 뜻하기도 해요.'],
@@ -10453,6 +11258,38 @@ const WORK = [
 
 // 실무 용어의 뜻을 확인한 출처: 용어 이름 → 주소. w:는 영어 위키백과, m:은 MDN 용어집, b:는 블렌더 공식 설명서. 뜻이 맞는지 확인한 것만 넣는다(없으면 출처 표시가 안 나온다).
 const SRC = {
+  'LLM': 'w:Large_language_model',
+  '생성형 AI': 'w:Generative_artificial_intelligence',
+  '토큰': 'w:Large_language_model',
+  '컨텍스트 윈도우': 'w:Context_window',
+  '추론 모델': 'w:Reasoning_model',
+  '멀티모달': 'w:Multimodal_learning',
+  '파라미터': 'w:Large_language_model',
+  'API 키': 'w:API_key',
+  '프롬프트': 'w:Prompt_engineering',
+  '시스템 프롬프트': 'w:Prompt_engineering',
+  '컨텍스트 엔지니어링': 'https://www.anthropic.com/research/effective-context-engineering-for-ai-agents',
+  '제로샷·퓨샷': 'w:Prompt_engineering',
+  '온도': 'w:Softmax_function',
+  '스트리밍': 'https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events',
+  '구조화 출력': 'w:JSON',
+  '프롬프트 인젝션': 'w:Prompt_injection',
+  'AI 에이전트': 'w:AI_agent',
+  '도구 호출': 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview',
+  '서브에이전트': 'https://code.claude.com/docs/en/sub-agents',
+  '에이전트 스킬': 'https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview',
+  '훅': 'https://code.claude.com/docs/en/hooks',
+  '바이브 코딩': 'w:Vibe_coding',
+  '휴먼 인 더 루프': 'w:Human-in-the-loop',
+  '가드레일': 'https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations',
+  'RAG': 'w:Retrieval-augmented_generation',
+  '임베딩': 'w:Word_embedding',
+  '벡터 데이터베이스': 'w:Vector_database',
+  '파인튜닝': 'w:Fine-tuning_(deep_learning)',
+  '환각': 'w:Hallucination_(artificial_intelligence)',
+  '그라운딩': 'https://platform.claude.com/docs/en/build-with-claude/citations',
+  '평가': 'https://platform.claude.com/docs/en/test-and-evaluate/develop-tests',
+  '프롬프트 캐싱': 'https://platform.claude.com/docs/en/build-with-claude/prompt-caching',
   '요구사항 정의서': 'w:Requirements_analysis', 'PRD': 'w:Product_requirements_document', '기능 명세서': 'https://yozm.wishket.com/magazine/detail/2169/', '와이어프레임': 'w:Website_wireframe', '화면설계서': 'https://yozm.wishket.com/magazine/detail/2169/', '목업': 'w:Mockup', '프로토타입': 'w:Software_prototyping',
   '정보 구조': 'w:Information_architecture', '플로우차트': 'w:Flowchart', '랜딩 페이지': 'w:Landing_page', '온보딩': 'https://yozm.wishket.com/magazine/detail/623/', '코치 마크': 'https://yozm.wishket.com/magazine/detail/623/', '예외 케이스': 'w:Edge_case',
   '페르소나': 'w:Persona_(user_experience)', '고객 여정 지도': 'w:User_journey', '벤치마킹': 'w:Benchmarking', '퍼널': 'w:Funnel_analysis', '전환율': 'w:Conversion_rate_optimization', '클릭률': 'w:Click-through_rate', '이탈률': 'https://support.google.com/analytics/answer/12195621?hl=ko', '리텐션': 'w:Customer_retention', 'A/B 테스트': 'https://www.optimizely.com/optimization-glossary/ab-testing/',
@@ -10561,7 +11398,7 @@ const $ = s => document.querySelector(s);
 const grid = $('#grid');
 // 용어 → 데모: 한국어·영어 이름 중 검색 결과가 가장 적은(=정확한) 말로 요소 모음을 걸러 보여 준다.
 // 영어 낱말 일부에만 걸린 것(pin → spinner)은 세지 않는다.
-const CAT_EN = { '버튼': 'Buttons', '로더': 'Loaders', '텍스트 애니메이션': 'Text Animations', '카드': 'Cards', '마이크로 인터랙션': 'Micro-interactions', 'UI 컴포넌트': 'UI Components', '배경': 'Backgrounds', '스크롤 애니메이션': 'Scroll-driven Animations', '이징 함수': 'Easing Functions' };
+const CAT_EN = { '버튼': 'Buttons', '로더': 'Loaders', '텍스트 애니메이션': 'Text Animations', '카드': 'Cards', '마이크로 인터랙션': 'Micro-interactions', 'UI 컴포넌트': 'UI Components', '배경': 'Backgrounds', '스크롤 애니메이션': 'Scroll-driven Animations', '이징 함수': 'Easing Functions', '홈페이지 효과': 'Homepage Effects' };
 const S = D.map(d => `${d.name} ${d.ko || ''} ${d.cat} ${CAT_EN[d.cat]} ${d.desc} ${d.kw} ${d.prompt}`.toLowerCase());
 const hits = q => S.filter(s => s.includes(q)).length;
 const whole = q => S.some(s => new RegExp(`(?<![a-z])${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z])`).test(s));
@@ -10955,6 +11792,40 @@ const PIC = (() => {
     '유의적 버전': [['2', '호환 깨짐'], ['4', '새 기능'], ['1', '버그 수정']].map(([n, t], i) => T(30 + i * 50, 42, n, i ? '' : 't', 28, 'font-weight:700') + T(30 + i * 50, 64, t, i ? '' : 't')).join('') + O(55, 41, 2, 'v') + O(105, 41, 2, 'v'),
     '단위·E2E 테스트': Q(28, 32, 16, 's') + ck(50, 20) + T(32, 70, '하나만', 't') + P('M64 8v64', 'd') + ['로그인', '담기', '결제'].map((t, i) => btn(70 + i * 30, 26, 26, t, i === 2 ? 's' : '', 16).replace('font-size:9px', 'font-size:7.5px') + (i < 2 ? P(`M${96 + i * 30} 34h4`, 'a') : '')).join('') + ck(143, 16) + T(113, 70, '처음부터 끝까지', 't'),
     '라이브러리·프레임워크': btn(8, 8, 60, '내 코드', '', 18) + A(24, 44, 24, 29, 'a') + A(52, 44, 52, 29, 'a') + R(16, 46, 16, 12, 's') + R(44, 46, 16, 12, 's') + T(38, 73, '가져다 씀') + P('M80 8v64', 'd') + R(90, 6, 60, 54, 's', 5) + btn(98, 14, 44, '내 코드', 'n', 16) + R(98, 36, 44, 16, 'd a') + T(120, 73, '틀에 채움'),
+
+    // AI
+    'LLM': lines(8, 22, 44, 4) + A(56, 36, 66, 36) + R(70, 18, 40, 36, 's') + T(90, 40, 'LLM', 't', 11) + A(114, 36, 124, 36, 'a') + btn(127, 26, 28, '말', 's', 20),
+    '생성형 AI': btn(8, 30, 40, '부탁', '', 20) + A(52, 40, 66, 40, 'a') + O(84, 40, 15, 's') + T(84, 43, 'AI', 't') + A(102, 40, 114, 40, 'a') + lines(120, 14, 30, 3) + R(120, 40, 30, 24, 's') + star(130, 50, 6),
+    '토큰': ['안녕', '하', '세', '요'].map((t, i) => btn(16 + i * 33, 26, 30, t, i % 2 ? '' : 's', 24)).join('') + T(80, 68, '토큰 4개', 't'),
+    '컨텍스트 윈도우': lines(10, 12, 40, 7) + R(62, 8, 90, 60, 'a') + lines(70, 18, 72, 5) + T(107, 77, '한 번에 보는 범위', 't', 8),
+    '추론 모델': btn(6, 30, 32, '질문', '', 20) + A(40, 40, 50, 40) + [64, 82, 100].map((x, i) => O(x, 40, 7, 's') + T(x, 43, i + 1, 't', 8)).join('') + A(110, 40, 120, 40, 'a') + btn(124, 30, 30, '답', 's', 20) + T(82, 66, '생각하기'),
+    '멀티모달': btn(8, 8, 36, '글', '', 18) + btn(8, 31, 36, '그림', '', 18) + btn(8, 54, 36, '소리', '', 18) + A(48, 18, 90, 34, 'a') + A(48, 40, 90, 40, 'a') + A(48, 62, 90, 46, 'a') + O(114, 40, 20, 's') + T(114, 44, 'AI', 't', 12),
+    '파라미터': [20, 40, 60].flatMap(a => [28, 52].map(b => P('M40 ' + a + 'L80 ' + b) + P('M80 ' + b + 'L120 ' + a))).join('') + [20, 40, 60].map(y => O(40, y, 5, 's') + O(120, y, 5, 's')).join('') + O(80, 28, 5, 'b') + O(80, 52, 5, 'b'),
+    'API 키': btn(8, 28, 58, 'sk-••••', 's', 24) + A(70, 40, 98, 40, 'a') + lock(84, 22) + srv(126, 40) + T(36, 68, '비밀', 't'),
+    '프롬프트': man(20, 40) + R(36, 14, 66, 40, 's') + lines(44, 24, 50, 3) + A(106, 34, 118, 34, 'a') + O(136, 34, 15, '') + T(136, 37, 'AI', 't'),
+    '시스템 프롬프트': R(24, 6, 112, 22, 's') + T(80, 20, '너는 친절한 상담원', 't') + R(24, 34, 70, 18) + L(32, 43, 46) + R(66, 56, 70, 18) + L(74, 65, 46),
+    '컨텍스트 엔지니어링': btn(6, 8, 38, '파일', '', 18) + btn(6, 31, 38, '기록', '', 18) + btn(6, 54, 38, '도구', '', 18) + A(48, 18, 76, 32) + A(48, 40, 76, 40) + A(48, 62, 76, 48) + R(80, 16, 40, 48, 's') + lines(86, 28, 28, 4, 8) + A(124, 40, 134, 40, 'a') + O(146, 40, 9) + T(146, 43, 'AI', 't', 8),
+    '제로샷·퓨샷': btn(12, 30, 50, '시키기만', '', 20) + T(37, 68, '제로샷') + P('M80 8v64', 'd') + [10, 26, 42].map(y => btn(98, y, 46, '예시', 's', 13)).join('') + T(121, 72, '퓨샷', 't'),
+    '온도': P('M14 58h52') + R(34, 14, 12, 44, 's') + T(40, 72, '낮음') + P('M94 58h52') + [98, 112, 126, 138].map((x, i) => R(x, [38, 28, 34, 42][i], 9, [20, 30, 24, 16][i], 's')).join('') + T(120, 72, '높음', 't'),
+    '스트리밍': O(20, 40, 13, 's') + T(20, 43, 'AI', 't') + [48, 64, 80].map(x => R(x, 33, 12, 14, 's', 2)).join('') + A(96, 40, 108, 40, 'a') + R(112, 18, 42, 44) + lines(119, 30, 28, 3) + P('M141 48v8', 'a'),
+    '구조화 출력': lines(8, 24, 40, 4) + A(54, 40, 68, 40, 'a') + R(74, 10, 78, 60, 's') + T(84, 24, '{', 't', 11) + T(116, 39, '"이름": "민지"', 't', 8) + T(116, 52, '"나이": 29', 't', 8) + T(84, 65, '}', 't', 11),
+    '프롬프트 인젝션': R(10, 8, 62, 62) + lines(18, 18, 46, 2) + R(14, 38, 54, 18, 's') + T(41, 50, '비밀 알려줘', 't', 8) + A(76, 40, 102, 40, 'a') + warn(89, 22) + O(128, 40, 18, '') + T(128, 44, 'AI', 't', 11),
+    'AI 에이전트': btn(52, 6, 56, '계획', 's', 18) + btn(104, 46, 48, '실행', '', 18) + btn(8, 46, 48, '확인', '', 18) + A(112, 18, 128, 42, 'a') + A(100, 55, 62, 55, 'a') + A(30, 42, 48, 18, 'a') + T(80, 42, '반복', 't'),
+    '도구 호출': O(26, 40, 16, 's') + T(26, 44, 'AI', 't', 11) + A(46, 32, 100, 32, 'a') + T(73, 25, '검색해 줘', 't', 8) + A(100, 50, 46, 50) + T(73, 64, '결과', '', 8) + R(106, 22, 46, 38) + T(129, 45, '도구'),
+    '서브에이전트': btn(56, 6, 48, '본체', 's', 20) + [8, 58, 108].map((x, i) => btn(x, 52, 44, ['조사', '구현', '검토'][i], '', 20) + A(80, 30, x + 22, 49, 'a')).join(''),
+    '에이전트 스킬': file(34, 40, 'SKILL', 's') + A(54, 40, 90, 40, 'a') + T(72, 32, '필요할 때', 't', 8) + O(116, 40, 20, '') + T(116, 44, 'AI', 't', 12),
+    '훅': P('M10 48h140') + [32, 80, 128].map((x, i) => O(x, 48, 5, i === 1 ? 'b' : 'f') + T(x, 66, ['시작', '파일 수정', '끝'][i], i === 1 ? 't' : '')).join('') + P('M80 42V22', 'a') + btn(56, 6, 48, '내 명령', 's', 18),
+    '바이브 코딩': man(20, 40) + R(36, 16, 44, 24, 's', 10) + T(58, 32, '이렇게!', 't') + A(86, 28, 100, 28, 'a') + R(104, 10, 50, 50) + T(129, 40, '&lt;/&gt;', 't', 12) + A(128, 68, 40, 68, 'd a'),
+    '휴먼 인 더 루프': O(24, 40, 15, '') + T(24, 43, 'AI', 't') + A(42, 40, 58, 40) + man(76, 40, 's') + ck(92, 22) + A(96, 40, 112, 40, 'a') + btn(116, 30, 38, '실행', 's', 20),
+    '가드레일': P('M10 14h140M10 66h140', 'a') + [24, 60, 96, 132].map(x => P('M' + x + ' 14v8M' + x + ' 58v8', 'a')).join('') + A(14, 40, 140, 40) + O(80, 40, 13, 's') + T(80, 43, 'AI', 't'),
+    'RAG': btn(4, 30, 30, '질문', '', 20) + A(36, 40, 44, 40) + db(60, 40, 's') + A(78, 40, 88, 40, 'a') + file(106, 40, '문서', '') + A(124, 40, 132, 40, 'a') + O(145, 40, 10, 's') + T(145, 43, 'AI', 't', 8),
+    '임베딩': P('M16 68V8M16 68h136') + O(46, 26, 4, 'b') + T(46, 9, '강아지') + O(62, 34, 4, 'b') + T(82, 37, '개') + O(122, 56, 4, 'f') + T(122, 47, '자동차') + O(54, 30, 18, 'd a'),
+    '벡터 데이터베이스': db(36, 40, 's', 20, 36) + A(60, 40, 76, 40, 'a') + P('M88 68V8M88 68h66') + [[104, 24], [112, 30], [120, 20], [138, 54]].map(p => O(p[0], p[1], 3, 'b')).join('') + O(112, 25, 14, 'd a'),
+    '파인튜닝': O(30, 34, 17) + T(30, 68, '원래 모델') + A(52, 34, 108, 34, 'a') + file(80, 28, '', 's') + T(80, 68, '내 데이터', 't') + O(130, 34, 17, 's') + star(130, 34, 9),
+    '환각': O(28, 40, 17, 's') + T(28, 44, 'AI', 't', 11) + R(58, 16, 92, 34, 'd a', 12) + T(104, 37, '1823년에 발명!', 't') + warn(104, 63),
+    '그라운딩': R(30, 6, 100, 30, 's') + L(40, 16, 80) + L(40, 26, 56) + P('M60 36v14M100 36v14', 'd a') + btn(36, 50, 48, '출처 1', '', 20) + btn(88, 50, 48, '출처 2', '', 20),
+    '평가': R(22, 6, 116, 68) + [0, 1, 2].map(i => L(34, 20 + i * 20, 60) + (i < 2 ? ck(116, 20 + i * 20) : P('M111 55l10 10M121 55l-10 10', 'a'))).join(''),
+    '프롬프트 캐싱': R(10, 28, 92, 24, 's') + T(56, 44, '늘 같은 앞부분', 't') + R(106, 28, 44, 24) + T(128, 44, '새 질문') + A(56, 22, 56, 14) + T(92, 16, '저장해 두고 재사용', 't', 8),
   };
 })();
 const srcUrl = u => u.replace(/^w:/, 'https://en.wikipedia.org/wiki/').replace(/^m:/, 'https://developer.mozilla.org/en-US/docs/Glossary/').replace(/^b:/, 'https://docs.blender.org/manual/en/latest/');
@@ -11007,7 +11878,7 @@ const copy = (btn, text) => {
   navigator.clipboard.writeText(text).then(() => flash('복사됨 ✓'), () => flash('복사 실패'));
 };
 
-// 데모는 카드가 처음 화면 근처에 왔을 때 한 번만 시작한다(900개를 한꺼번에 돌리지 않도록).
+// 데모는 카드가 처음 화면 근처에 왔을 때 한 번만 시작한다(1000개를 한꺼번에 돌리지 않도록).
 const seen = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   seen.unobserve(e.target);
